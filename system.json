@@ -2,7 +2,7 @@
   "id": "marvel-multiverso-rpg",
   "type": "system",
   "title": "Marvel Multiverso RPG",
-  "description": "Sistema Marvel Multiverso RPG em Português (BR) para Foundry VTT v14+ (baseado na base MIT de mjording/marvel-multiverse).",
+  "description": "Sistema Marvel Multiverso RPG em Português (BR) para Foundry VTT v14+.",
   "version": "0.0.1",
   "compatibility": {
     "minimum": "14",
