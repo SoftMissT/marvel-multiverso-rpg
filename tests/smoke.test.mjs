@@ -39,8 +39,16 @@ describe("Marvel Multiverso RPG — Contrato de Infraestrutura Foundry v14+", ()
       (r) => r.id === "dice-so-nice" && r.type === "module"
     );
     assert.ok(requiresDsn, "dice-so-nice deve estar em relationships.requires");
-    assert.equal(manifest.manifest, undefined, "manifest remoto não deve apontar para upstream");
-    assert.equal(manifest.download, undefined, "download remoto não deve apontar para upstream");
+    assert.equal(
+      manifest.manifest,
+      "https://github.com/SoftMissT/marvel-multiverso-rpg/releases/latest/download/system.json",
+      "manifest deve apontar para releases/latest/download/system.json de SoftMissT"
+    );
+    assert.equal(
+      manifest.download,
+      `https://github.com/SoftMissT/marvel-multiverso-rpg/releases/download/v${manifest.version}/marvel-multiverso-rpg.zip`,
+      "download deve apontar para o zip da versão atual no GitHub Releases"
+    );
   });
 
   it("package.json e system.json possuem a mesma versão", () => {

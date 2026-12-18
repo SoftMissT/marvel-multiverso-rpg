@@ -8,22 +8,21 @@
 **Fichas • Dado Marvel dM • Vantagem & Problema • Dano • Efeitos Ativos**
 
 ![Foundry VTT](https://img.shields.io/badge/Foundry_VTT-v14%2B-ff6400?style=for-the-badge)
-![Versão](https://img.shields.io/badge/Sistema-2.2.0-e11c4b?style=for-the-badge)
+![Versão](https://img.shields.io/badge/Sistema-0.0.1-e11c4b?style=for-the-badge)
 ![Idiomas](https://img.shields.io/badge/i18n-pt--BR_%7C_en-53f5a1?style=for-the-badge)
 ![Licença](https://img.shields.io/badge/Licen%C3%A7a-MIT-gold?style=for-the-badge)
-![Uso](https://img.shields.io/badge/Uso-Privado-555555?style=for-the-badge)
 
 [Visão geral](#visão-geral) · [Recursos](#recursos) · [Instalação](#instalação) · [Como usar](#como-usar) · [Desenvolvimento](#desenvolvimento-e-testes) · [Estado](#estado-do-desenvolvimento) · [Segurança](#segurança) · [Licença](#licença-e-créditos)
 </div>
 
-> [!WARNING]
-> **Uso privado, validação estática nesta rodada.** Compatibilidade declarada no manifesto: Foundry VTT v14+ (verificado em `14.367`). Os testes automatizados cobrem manifesto, i18n e estrutura; fichas, rolagens e `dice-so-nice` ainda não foram exercitados em runtime nesta rodada.
+> [!NOTE]
+> **Compatibilidade verificada em Foundry VTT `14.367`** com **Dice So Nice!** (`6.4.5`): fichas de Personagem/NPC/Itens, rolagens d616 com Vantagem/Problema, dano, efeitos ativos e dados 3D com texturas personalizadas validados em runtime sem erros no console.
 
 ---
 
 ## Visão geral
 
-**Marvel Multiverso RPG** é um sistema privado em Português (Brasil) para **Foundry VTT v14+**, mantido por **SoftMissT**, reestruturado a partir da implementação MIT de `mjording/marvel-multiverse` para a arquitetura moderna do Foundry v14 (`ApplicationV2`, `ActorSheetV2`, `ItemSheetV2`, `DialogV2`, `DataModel`).
+**Marvel Multiverso RPG** é um sistema em Português (Brasil) para **Foundry VTT v14+**, mantido por **SoftMissT**, reestruturado a partir da implementação MIT de `mjording/marvel-multiverse` para a arquitetura moderna do Foundry v14 (`ApplicationV2`, `ActorSheetV2`, `ItemSheetV2`, `DialogV2`, `DataModel`).
 
 - **Idioma padrão:** `pt-BR` (`lang/pt-BR.json`), com base em inglês em `lang/en.json`.
 - **Sem etapa de build:** JavaScript ES modules, Handlebars e CSS nativos.
@@ -71,16 +70,23 @@ Os seis atributos são **Mel** (Corpo a Corpo), **Agl** (Agilidade), **Res** (Re
 
 ## Instalação
 
-O repositório é privado e não há URL pública de manifesto/release. A instalação é manual, por checkout local.
+### Via URL de Manifesto no Foundry VTT (recomendado)
 
-1. Copie ou clone o repositório para a pasta de sistemas do seu Foundry:
-    ```text
-    <FoundryData>/Data/systems/marvel-multiverso-rpg/
-    ```
-    No ambiente de teste local, `D:\FoundryData-Test\Data\systems\marvel-multiverso-rpg` é uma junção para `D:\GIthub\marvel-multiverso-rpg`.
-2. Inicie o Foundry VTT v14+ (no ambiente local: `foundry-teste.bat`, porta `30001`).
-3. Instale e habilite o módulo obrigatório **Dice So Nice** (`dice-so-nice`).
-4. Crie um mundo novo com o sistema **Marvel Multiverso RPG**.
+1. No Foundry VTT v14+, abra **Sistemas de Jogo** → **Instalar Sistema**.
+2. Cole a URL de manifesto abaixo em **URL do Manifesto**:
+   ```text
+   https://github.com/SoftMissT/marvel-multiverso-rpg/releases/latest/download/system.json
+   ```
+3. Instale e habilite o módulo obrigatório **Dice So Nice!** (`dice-so-nice`).
+4. Crie um mundo novo selecionando **Marvel Multiverso RPG**.
+
+### Instalação manual (desenvolvimento)
+
+1. Clone o repositório para a pasta de sistemas do Foundry:
+   ```text
+   <FoundryData>/Data/systems/marvel-multiverso-rpg/
+   ```
+2. Inicie o Foundry VTT v14+, habilite o módulo **Dice So Nice!** e crie o mundo.
 
 ---
 
@@ -105,7 +111,7 @@ npm test
 `npm test` executa `node --test tests/*.test.mjs` com 5 testes de contrato:
 
 1. `system.json` declara id, tipo, compatibilidade v14, entrypoint em `module/`, estilos em `styles/`, `documentTypes` e `dice-so-nice`.
-2. `package.json` e `system.json` têm a mesma versão (`2.2.0`).
+2. `package.json` e `system.json` têm a mesma versão (`0.0.1`).
 3. `lang/pt-BR.json` e `lang/en.json` são JSON válidos com chaves alinhadas.
 4. Estrutura limpa v14: sem `template.json`, `lib/`, `src/scss` ou entrypoint na raiz; `assets/` e `styles/` presentes.
 5. Nenhum arquivo de código ou template usa caminhos legados ou APIs v12 removidas.
@@ -152,22 +158,18 @@ marvel-multiverso-rpg/
 
 ## Estado do desenvolvimento
 
-| Recurso                                                      | Estado                                          |
-| ------------------------------------------------------------ | ----------------------------------------------- |
-| Manifesto v14 e contrato de infraestrutura                   | Funcional `npm test` 5/5                        |
-| i18n pt-BR/en com chaves alinhadas                           | Funcional coberto por teste                     |
-| Fichas ApplicationV2 (Personagem, NPC, 7 Itens)              | Implementado no código                          |
-| Dado Marvel dM, Vantagem/Problema e Rolagem Fantástica       | Implementado no código                          |
-| Ataque, dano com multiplicador/RD/Saúde-Foco e Fantástica ×2 | Implementado no código                          |
-| Iniciativa `{1d6,1dm,1d6} + @attributes.init.value`          | Implementado no código                          |
-| Efeitos ativos (Temporários/Passivos/Inativos)               | Implementado no código                          |
-| Preset Dice So Nice (`dm` + `d6`)                            | Implementado no código                          |
-| Compêndios / packs                                           | Não declarados                                  |
-| Capturas de tela das fichas                                  | Pendente não há prints no repositório           |
-| Validação em runtime no Foundry v14.367                      | Pendente nesta rodada apenas validação estática |
-| Manifesto/release público                                    | Não publicado repositório privado               |
-
-> Itens marcados como "Implementado no código" foram conferidos por leitura de código e `npm test`, não por execução no Foundry nesta rodada.
+| Recurso                                                      | Estado                                                  |
+| ------------------------------------------------------------ | ------------------------------------------------------- |
+| Manifesto v14 e contrato de infraestrutura                   | Funcional (`npm test` 5/5)                              |
+| i18n pt-BR/en com chaves alinhadas                           | Funcional (coberto por teste e QA visual)               |
+| Fichas ApplicationV2 (Personagem, NPC, 7 Itens)              | Validado em runtime no Foundry v14.367                  |
+| Dado Marvel dM, Vantagem/Problema e Rolagem Fantástica       | Validado em runtime no Foundry v14.367                  |
+| Ataque, dano com multiplicador/RD/Saúde-Foco e Fantástica ×2 | Validado em runtime no Foundry v14.367                  |
+| Iniciativa `{1d6,1dm,1d6} + @attributes.init.value`          | Validado em runtime no Foundry v14.367                  |
+| Efeitos ativos (Temporários/Passivos/Inativos)               | Validado em runtime no Foundry v14.367                  |
+| Preset Dice So Nice (`dm` vermelho + `d6` marmorizado)       | Validado em runtime com texturas 3D customizadas        |
+| Compêndios / packs                                           | Não declarados                                          |
+| Release pública com URL de manifesto                         | Publicada (`v0.0.1`)                                    |
 
 ---
 
