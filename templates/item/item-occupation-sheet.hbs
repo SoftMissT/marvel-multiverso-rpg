@@ -1,0 +1,35 @@
+<div class="{{cssClass}}" autocomplete="off">
+  <header class="sheet-header">
+    <div class="mm-styled-field -lg -img">
+      <img class="profile-img" src="{{item.img}}" data-action="editImage" data-edit="img" title="{{item.name}}" />
+      <div class="mm-styled-input">
+        <input name="name" type="text" value="{{item.name}}" placeholder="{{localize 'MARVEL_MULTIVERSE.Sheet.Name'}}"/>
+      </div>
+    </div>
+  </header>
+
+  {{!-- Sheet Tab Navigation --}}
+  <nav class="sheet-tabs tabs mm-tabs -two" data-group="primary">
+    <a class="item" data-tab="description">{{localize "MARVEL_MULTIVERSE.Sheet.Description"}}</a>
+    <a class="item" data-tab="effects">{{localize "MARVEL_MULTIVERSE.Sheet.Effects"}}</a>
+  </nav>
+
+  {{!-- Sheet Body --}}
+  <section class="sheet-body">
+    {{!-- Description Tab --}}
+    <div class="tab" data-group="primary" data-tab="description">
+      <div class="mm-styled-field -fill">
+        <label class="mm-styled-label -align-left rollable" for="system.description" data-label="description"><span>{{localize "MARVEL_MULTIVERSE.Sheet.Description"}}</span></label>
+        <div class="mm-styled-input">
+          <prose-mirror name="system.description" value="{{system.description}}" toggled>{{{system.description}}}</prose-mirror>
+        </div>
+      </div>
+    </div>
+
+    {{!-- Effects Tab --}}
+    <div class="tab effects" data-group="primary" data-tab="effects">
+      {{> "systems/marvel-multiverso-rpg/templates/item/parts/item-effects.hbs"}}
+    </div>
+  </section>
+
+</div>

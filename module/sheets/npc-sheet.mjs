@@ -1,0 +1,23 @@
+import { MarvelMultiverseActorSheetBase } from './actor-sheet-base.mjs';
+
+/**
+ * NPC sheet extending the shared ActorSheetV2 base.
+ * @extends {MarvelMultiverseActorSheetBase}
+ */
+export class MarvelMultiverseNPCSheet extends MarvelMultiverseActorSheetBase {
+    /** @override */
+    static DEFAULT_OPTIONS = {
+        position: {
+            width: 690,
+            height: 500,
+        },
+    };
+
+    /** @override */
+    static PARTS = {
+        sheet: {
+            template: 'systems/marvel-multiverso-rpg/templates/actor/actor-npc-sheet.hbs',
+            scrollable: ['.sheet-body'],
+        },
+    };
+}

@@ -1,0 +1,22 @@
+# Node & Logs
+node_modules/
+npm-debug.log*
+
+# IDE & Editor
+.idea/
+.nova/
+.vs/
+.vscode/
+*.code-workspace
+*.iml
+
+# OS Specific
+.DS_Store
+Thumbs.db
+
+# Local Agents, Memory & QA Artifacts
+AGENTS.md
+CLAUDE.md
+.claude/
+.ai-memory.toml
+.playwright-cli/

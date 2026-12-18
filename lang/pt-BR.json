@@ -1,0 +1,213 @@
+{
+  "MARVEL_MULTIVERSE": {
+    "fantasticRoll": "Rolagem Fantástica",
+    "Issues": "Problemas / Suporte",
+    "Wiki": "Documentação",
+    "AdditionalControls": "Controles Adicionais",
+    "edgeMode": {
+      "trouble": "Problema",
+      "edge": "Vantagem",
+      "normal": "Normal"
+    },
+    "MarvelResult": {
+      "M": "M",
+      "2": "2",
+      "3": "3",
+      "4": "4",
+      "5": "5",
+      "6": "6"
+    },
+    "DiceResult": {
+      "1": "1",
+      "2": "2",
+      "3": "3",
+      "4": "4",
+      "5": "5",
+      "6": "6"
+    },
+    "Size": {
+      "Microscopic": "Microscópico",
+      "Miniature": "Miniatura",
+      "Tiny": "Minúsculo",
+      "Little": "Pequeno",
+      "Small": "Pequeno (Small)",
+      "Average": "Médio",
+      "Big": "Grande",
+      "Huge": "Enorme",
+      "Gargantuan": "Gigantesco",
+      "Titanic": "Titânico",
+      "Gigantic": "Colossal"
+    },
+    "Ability": {
+      "Mel": {
+        "long": "Corpo a Corpo",
+        "abbr": "cac"
+      },
+      "Agl": {
+        "long": "Agilidade",
+        "abbr": "agl"
+      },
+      "Res": {
+        "long": "Resiliência",
+        "abbr": "res"
+      },
+      "Vig": {
+        "long": "Vigilância",
+        "abbr": "vig"
+      },
+      "Ego": {
+        "long": "Ego",
+        "abbr": "ego"
+      },
+      "Log": {
+        "long": "Lógica",
+        "abbr": "log"
+      }
+    },
+    "SheetLabels": {
+      "Actor": "Ficha de Personagem Marvel Multiverso",
+      "Item": "Ficha de Item Marvel Multiverso",
+      "NPC": "Ficha de NPC Marvel Multiverso"
+    },
+    "Sheet": {
+      "Rank": "Ranque",
+      "Karma": "Karma",
+      "Damage": "Dano",
+      "Codename": "Codinome",
+      "Name": "Nome",
+      "TeamManeuver": "Manobra em Equipe",
+      "Health": "Saúde",
+      "Focus": "Foco",
+      "DamageReduction": "Redução de Dano",
+      "DR": "RD",
+      "Speed": "Desloc.",
+      "Initiative": "Iniciativa",
+      "Abilities": "Atributos",
+      "AbilityScore": "Valor",
+      "DefenseScore": "Defesa",
+      "NonCombatChecks": "Testes Fora\nde Combate",
+      "Biography": "Biografia",
+      "GearWeapons": "Equip. & Armas",
+      "Gear": "Equipamento",
+      "Weapons": "Armas",
+      "Items": "Itens",
+      "Powers": "Poderes",
+      "TraitsTags": "Traços & Tags",
+      "Traits": "Traços",
+      "Tags": "Tags",
+      "DefaultElement": "Elemento Padrão",
+      "History": "História",
+      "Personality": "Personalidade",
+      "Features": "Características",
+      "Occupation": "Ocupação",
+      "Origin": "Origem",
+      "RealName": "Nome Real",
+      "Gender": "Gênero",
+      "Size": "Tamanho",
+      "Height": "Altura",
+      "Weight": "Peso",
+      "Eyes": "Olhos",
+      "Hair": "Cabelo",
+      "Teams": "Equipes",
+      "Base": "Base",
+      "Description": "Descrição",
+      "Attributes": "Atributos",
+      "Effects": "Efeitos",
+      "Quantity": "Quantidade",
+      "RollFormula": "Fórmula de Rolagem",
+      "Element": "Elemento",
+      "Effect": "Efeito",
+      "PowerSet": "Conjunto de Poderes",
+      "Prerequisites": "Pré-requisitos",
+      "Action": "Ação",
+      "Trigger": "Gatilho",
+      "Duration": "Duração",
+      "Range": "Alcance",
+      "Cost": "Custo",
+      "AttackRange": "Alcance do Ataque",
+      "AttackTarget": "Defesa Alvo",
+      "AttackMultiplier": "Multiplicador de Ataque",
+      "AttackAbility": "Atributo de Ataque",
+      "AttackKind": "Tipo de Ataque",
+      "AttackEdgeMode": "Vantagem / Problema",
+      "DamageType": "Tipo de Dano",
+      "DamageMultiplierBonus": "Bônus de Multiplicador",
+      "Ability": "Atributo",
+      "VsDefense": "Vs Defesa",
+      "Equipped": "Equipado",
+      "Restriction": "Restrição",
+      "Rarity": "Raridade",
+      "CreateItem": "Criar item"
+    },
+    "AttackKind": {
+      "ranged": "À Distância",
+      "close": "Corpo a Corpo"
+    },
+    "DamageType": {
+      "health": "Saúde",
+      "focus": "Foco"
+    },
+    "Item": {
+      "Power": {
+        "PowerSET": "{set}",
+        "AddPWR": "Poder"
+      }
+    },
+    "Effect": {
+      "Source": "Fonte",
+      "Toggle": "Alternar Efeito",
+      "Temporary": "Efeitos Temporários",
+      "Passive": "Efeitos Passivos",
+      "Inactive": "Efeitos Inativos"
+    },
+    "Movement": {
+      "Run": "Correr",
+      "Jump": "Saltar",
+      "Climb": "Escalar",
+      "Swim": "Nadar",
+      "Flight": "Voo",
+      "Glide": "Planar",
+      "Swingline": "Teia",
+      "Levitation": "Levitar"
+    },
+    "Element": {
+      "Air": "Ar",
+      "Earth": "Terra",
+      "Electricity": "Eletricidade",
+      "Energy": "Energia",
+      "Fire": "Fogo",
+      "Force": "Força",
+      "Hellfire": "Fogo Infernal",
+      "Ice": "Gelo",
+      "Iron": "Ferro",
+      "Sound": "Som",
+      "Water": "Água",
+      "Chemical": "Químico",
+      "Toxin": "Toxina",
+      "Swarm": "Enxame"
+    },
+    "Formula": "Fórmula",
+    "AbilityModifier": "Modificador de Atributo",
+    "RollSituationalBonus": "Bônus Situacional",
+    "RollMode": "Modo de Rolagem",
+    "Roll": "Rolar",
+    "DamageMultiplier": "Multiplicador de Dano",
+    "Bonus": "bônus"
+  },
+  "InitiativeRoll": "Rolagem de Iniciativa",
+  "TYPES": {
+    "Actor": {
+      "character": "Personagem",
+      "npc": "NPC"
+    },
+    "Item": {
+      "item": "Item",
+      "weapon": "Arma",
+      "trait": "Traço",
+      "tag": "Tag",
+      "origin": "Origem",
+      "occupation": "Ocupação",
+      "power": "Poder"
+    }
+  }
+}

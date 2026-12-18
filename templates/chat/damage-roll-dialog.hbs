@@ -1,0 +1,14 @@
+<form>
+    <div class="form-group">
+        <div class="six-one-six-die">
+            <img src="systems/marvel-multiverso-rpg/assets/icons/6.svg" title="{{localize 'MARVEL_MULTIVERSE.MarvelResult.6'}}" alt="6">
+            <img src="systems/marvel-multiverso-rpg/assets/icons/marvel-1.svg" title="{{localize 'MARVEL_MULTIVERSE.MarvelResult.M'}}" alt="1">
+            <img src="systems/marvel-multiverso-rpg/assets/icons/6.svg" title="{{localize 'MARVEL_MULTIVERSE.MarvelResult.6'}}" alt="6">
+        </div>
+        <label>{{localize "MARVEL_MULTIVERSE.DamageMultiplier"}}</label>
+        * <input type="number" name="damageMultiplier" value="{{damageMultiplier}}" data-dtype="Number"/>
+        + {{ability}} {{localize "MARVEL_MULTIVERSE.Bonus"}}
+        <input type="text" name="ability" value="{{ability}}" hidden>
+        <input type="number" name="abilityValue" value="{{abilityValue}}" hidden>
+    </div>
+</form>

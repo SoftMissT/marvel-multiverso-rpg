@@ -1,0 +1,85 @@
+{
+  "id": "marvel-multiverso-rpg",
+  "type": "system",
+  "title": "Marvel Multiverso RPG",
+  "description": "Sistema Marvel Multiverso RPG em Português (BR) para Foundry VTT v14+ (baseado na base MIT de mjording/marvel-multiverse).",
+  "version": "2.2.0",
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14.367"
+  },
+  "authors": [
+    {
+      "name": "SoftMissT",
+      "url": "https://github.com/SoftMissT/marvel-multiverso-rpg"
+    }
+  ],
+  "url": "https://github.com/SoftMissT/marvel-multiverso-rpg",
+  "readme": "README.md",
+  "bugs": "https://github.com/SoftMissT/marvel-multiverso-rpg/issues",
+  "media": [
+    {
+      "type": "setup",
+      "url": "systems/marvel-multiverso-rpg/assets/ui/mmrgp-setup.png",
+      "thumbnail": "systems/marvel-multiverso-rpg/assets/ui/mmrpg-setup-thumbnail.png"
+    },
+    {
+      "type": "cover",
+      "url": "systems/marvel-multiverso-rpg/assets/ui/mmrpg-background.webp",
+      "caption": "Marvel Multiverso RPG"
+    }
+  ],
+  "esmodules": ["module/marvel-multiverso-rpg.mjs"],
+  "styles": ["styles/marvel-multiverso.css"],
+  "languages": [
+    {
+      "lang": "pt-BR",
+      "name": "Português (Brasil)",
+      "path": "lang/pt-BR.json"
+    },
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ],
+  "documentTypes": {
+    "Actor": {
+      "character": {
+        "htmlFields": ["history", "personality", "distinguishingFeatures"]
+      },
+      "npc": {}
+    },
+    "Item": {
+      "item": { "htmlFields": ["description"] },
+      "weapon": { "htmlFields": ["description"] },
+      "trait": { "htmlFields": ["description"] },
+      "tag": { "htmlFields": ["description"] },
+      "origin": { "htmlFields": ["description"] },
+      "occupation": { "htmlFields": ["description"] },
+      "power": { "htmlFields": ["description", "effect"] }
+    }
+  },
+  "relationships": {
+    "requires": [
+      {
+        "id": "dice-so-nice",
+        "type": "module"
+      }
+    ]
+  },
+  "socket": false,
+  "background": "systems/marvel-multiverso-rpg/assets/ui/mmrpg-background.webp",
+  "grid": {
+    "distance": 1.5,
+    "units": "m"
+  },
+  "primaryTokenAttribute": "health",
+  "secondaryTokenAttribute": "focus",
+  "flags": {
+    "hotReload": {
+      "extensions": ["css", "hbs", "json"],
+      "paths": ["styles/marvel-multiverso.css", "templates", "lang"]
+    }
+  }
+}

@@ -1,0 +1,36 @@
+<ol class="mm-item-list">
+  <li class="flexrow item mm-item-header">
+    <span>{{localize "MARVEL_MULTIVERSE.Sheet.Items"}}</span>
+    <hr />
+    <div class="item-controls">
+      <a
+        class="item-control item-create" data-action="itemCreate"
+        title="{{localize 'DOCUMENT.Create' type="Item"}}"
+        data-type="item"
+      >
+        <i class="fas fa-plus"></i>
+      </a>
+    </div>
+  </li>
+  {{#each gear as |item id|}}
+    <li class="flexrow item mm-item" data-item-id='{{item._id}}'>
+      <div class="item-name mm-item-name">
+        <span>{{item.name}}</span>
+      </div>
+      <div class="item-controls">
+        <a
+          class="item-control item-edit" data-action="itemEdit"
+          title="{{localize 'DOCUMENT.Update' type="Item"}}"
+        >
+          <i class="fas fa-edit"></i>
+        </a>
+        <a
+          class="item-control item-delete" data-action="itemDelete"
+          title="{{localize 'DOCUMENT.Delete' type="Item"}}"
+        >
+          <i class="fas fa-trash"></i>
+        </a>
+      </div>
+    </li>
+  {{/each}}
+</ol>

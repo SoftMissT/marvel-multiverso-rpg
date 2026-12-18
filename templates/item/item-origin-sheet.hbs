@@ -1,0 +1,22 @@
+<div class="{{cssClass}}" autocomplete="off">
+  <header class="sheet-header">
+    <div class="mm-styled-field -lg -img">
+      <img class="profile-img" src="{{item.img}}" data-action="editImage" data-edit="img" title="{{item.name}}" />
+      <div class="mm-styled-input">
+        <input name="name" type="text" value="{{item.name}}" placeholder="{{localize 'MARVEL_MULTIVERSE.Sheet.Name'}}"/>
+      </div>
+    </div>
+  </header>
+
+  {{!-- Sheet Body --}}
+  <section class="sheet-body">
+    {{!-- Description --}}
+    <div class="mm-styled-field -fill">
+      <label class="mm-styled-label -align-left rollable" for="system.description" data-label="description"><span>{{localize "MARVEL_MULTIVERSE.Sheet.Description"}}</span></label>
+      <div class="mm-styled-input">
+        <prose-mirror name="system.description" value="{{system.description}}" toggled>{{{system.description}}}</prose-mirror>
+      </div>
+    </div>
+  </section>
+
+</div>

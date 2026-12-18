@@ -1,0 +1,93 @@
+<div class="{{cssClass}}" autocomplete="off">
+  <header class="sheet-header">
+    <div class="mm-styled-field -lg -img">
+      <img class="profile-img" src="{{item.img}}" data-action="editImage" data-edit="img" title="{{item.name}}" />
+      <div class="mm-styled-input">
+        <input name="name" type="text" value="{{item.name}}" placeholder="{{localize 'MARVEL_MULTIVERSE.Sheet.Name'}}"/>
+      </div>
+    </div>
+  </header>
+
+  {{!-- Sheet Tab Navigation --}}
+  <nav class="sheet-tabs tabs mm-tabs -two" data-group="primary">
+    <a class="item" data-tab="attributes">{{localize "MARVEL_MULTIVERSE.Sheet.Attributes"}}</a>
+    <a class="item" data-tab="effects">{{localize "MARVEL_MULTIVERSE.Sheet.Effects"}}</a>
+  </nav>
+
+  {{!-- Sheet Body --}}
+  <section class="sheet-body">
+    {{!-- Attributes Tab --}}
+    <div class="tab weapon-attributes" data-group="primary" data-tab="attributes">
+      {{!-- As you add new fields, add them in here! --}}
+      <div class="mm-styled-field -fill">
+        <label class="mm-styled-label -align-left rollable" for="system.description" data-label="description"><span>{{localize "MARVEL_MULTIVERSE.Sheet.Description"}}</span></label>
+        <div class="mm-styled-input">
+          <prose-mirror name="system.description" value="{{system.description}}" toggled>{{{system.description}}}</prose-mirror>
+        </div>
+      </div>
+      <div class="mm-styled-field -fill">
+        <label class="mm-styled-label -align-left"><span>{{localize "MARVEL_MULTIVERSE.Sheet.Equipped"}}</span></label>
+        <div class="mm-styled-input">
+          <input type="checkbox" id="equipped" name="system.equipped"  {{ checked system.equipped }}>
+        </div>
+      </div>
+      <div class="mm-styled-field -fill">
+        <label class="mm-styled-label -align-left rollable" for="system.range" data-label="range"><span>{{localize "MARVEL_MULTIVERSE.Sheet.Range"}}</span></label>
+        <div class="mm-styled-input">
+          <input type="text" name="system.range" value="{{system.range}}" data-dtype="String"/>
+        </div>
+      </div>
+      {{!-- As you add new fields, add them in here! --}}
+      <div class="flexcol gap-sm">
+        <div class="mm-styled-field -fill">
+          <label class="mm-styled-label -align-left"><span>{{localize "MARVEL_MULTIVERSE.Sheet.RollFormula"}}</span></label>
+          <div class="mm-styled-input">
+            <input type="text" name="system.formula" value="{{system.formula}}" data-dtype="String"/>
+          </div>
+        </div>
+      </div>
+      <div class="mm-styled-field -fill">
+        <label class="mm-styled-label -align-left"><span>{{localize "MARVEL_MULTIVERSE.Sheet.DamageMultiplierBonus"}}</span></label>
+        <div class="mm-styled-input">
+          <input type="text" name="system.damageMultiplierBonus" value="{{system.damageMultiplierBonus}}" data-dtype="String"/>
+        </div>
+      </div>
+      <div class="mm-styled-field -sm">
+        <label class="mm-styled-label -align-left"><span>{{localize "MARVEL_MULTIVERSE.Sheet.Ability"}}</span></label>
+        <div class="mm-styled-input">
+          <select name="system.ability">
+            {{selectOptions abilities selected=system.ability labelAttr="label" blank=""}}
+          </select>
+        </div>
+      </div>
+      <div class="mm-styled-field -sm">
+        <label class="mm-styled-label -align-left"><span>{{localize "MARVEL_MULTIVERSE.Sheet.VsDefense"}}</span></label>
+        <div class="mm-styled-input">
+          <select name="system.attackTarget">
+            {{selectOptions abilities selected=system.attackTarget labelAttr="label" blank=""}}
+          </select>
+        </div>
+      </div>
+      <div class="mm-styled-field -sm">
+        <label class="mm-styled-label -align-left"><span>{{localize "MARVEL_MULTIVERSE.Sheet.AttackKind"}}</span></label>
+        <div class="mm-styled-input">
+          <select name="system.attackKind">
+            {{selectOptions attackKinds selected=system.attackKind labelAttr="label" blank=""}}
+          </select>
+        </div>
+      </div>
+      <div class="mm-styled-field -sm">
+        <label class="mm-styled-label -align-left"><span>{{localize "MARVEL_MULTIVERSE.Sheet.DamageType"}}</span></label>
+        <div class="mm-styled-input">
+          <select name="system.damageType">
+            {{selectOptions damageTypes selected=system.damageType labelAttr="label" blank=""}}
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="tab weapon-effects" data-group="primary" data-tab="effects">
+        {{> "systems/marvel-multiverso-rpg/templates/item/parts/item-effects.hbs"}}
+    </div>
+  </section>
+
+</div>
