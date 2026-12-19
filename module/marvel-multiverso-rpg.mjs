@@ -18,6 +18,7 @@ import {
   openPowerTrees,
   openRulesHub,
 } from "./helpers/rules-tools.mjs";
+import { errorLogger, openErrorLog } from "./helpers/error-logger.mjs";
 import { MARVEL_MULTIVERSE } from "./config.mjs";
 // Import DataModel classes
 import * as models from './data/_module.mjs';
@@ -43,6 +44,8 @@ globalThis.MarvelMultiverse = {
   openCombatBalancer,
   openPowerTrees,
   openRulesHub,
+  errorLogger,
+  openErrorLog,
   ChatMessageMarvel,
 };
 
@@ -78,6 +81,7 @@ Hooks.once('init', () => {
 
     // Record Configuration Values
     CONFIG.MARVEL_MULTIVERSE = MARVEL_MULTIVERSE;
+    errorLogger.init();
     CONFIG.statusEffects = MARVEL_MULTIVERSE.statusEffects;
     CONFIG.specialStatusEffects.DEFEATED = 'dead';
     CONFIG.specialStatusEffects.BLIND = 'blind';

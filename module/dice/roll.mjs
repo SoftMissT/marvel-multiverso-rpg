@@ -175,7 +175,7 @@ export class MarvelMultiverseRoll extends Roll {
         // Evaluate the roll now so we have the results available to determine edge mode
         if (!this._evaluated) await this.evaluate({});
 
-        // Add appropriate edge mode message flavor and mmrpg roll flags
+        // Preserve roll flavor and attach the system flags.
         messageData.flavor = messageData.flavor || this.options.flavor;
         messageData.fantastic = this.isFantastic;
         if (options.itemId) {
@@ -186,10 +186,6 @@ export class MarvelMultiverseRoll extends Roll {
             );
         }
 
-        if (this.hasEdge)
-            messageData.flavor += ` (${game.i18n.localize('MARVEL_MULTIVERSE.edgeMode.edge')})`;
-        else if (this.hasTrouble)
-            messageData.flavor += ` (${game.i18n.localize('MARVEL_MULTIVERSE.edgeMode.trouble')})`;
         // Record the preferred rollMode
         options.rollMode = options.rollMode ?? this.options.rollMode;
         return super.toMessage(messageData, options);

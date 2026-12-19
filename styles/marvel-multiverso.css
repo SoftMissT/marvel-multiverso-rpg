@@ -429,12 +429,12 @@
 }
 
 .mm-styled-container {
-    background: var(--mm-accent, #e41d18);
-    clip-path: polygon(0% 0%, 114px 0%, 145px 28px, 100% 28px, 100% 100%, 0% 100%);
+    background: none;
+    clip-path: none;
     display: flex;
     flex: 0 0 auto;
     flex-flow: column;
-    padding: 3px;
+    padding: 0;
     position: relative;
     width: 100%;
 }
@@ -442,20 +442,25 @@
     clip-path: initial;
 }
 .mm-styled-container h3 {
+    align-self: flex-start;
     background: var(--mm-accent-dark, #8b0502);
     border-block-end: 1px solid var(--mm-accent-dark, #8b0502);
-    clip-path: polygon(0% 0%, calc(100% - 30px) 0%, 100% 100%, 0% 100%);
+    clip-path: polygon(0% 0%, calc(100% - 26px) 0%, 100% 100%, 0% 100%);
     color: white;
     font-family: 'Roboto', serif;
-    font-size: 18px;
+    font-size: 16px;
     font-weight: 600;
     margin: 0;
-    padding-block-start: 4px;
-    padding-inline-end: 4px;
-    padding-inline-start: 8px;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    padding: 4px 34px 4px 10px;
     position: relative;
-    top: 1px;
-    width: 140px;
+    top: 0;
+    width: fit-content;
+}
+.mm-styled-container > .mm-styled-container-body,
+.mm-styled-container > .mm-input {
+    border: 3px solid var(--mm-accent, #e41d18);
 }
 
 .mm-npc-styled-container {
@@ -620,13 +625,15 @@
     background: #fff2ec;
     border-block-start: 2px solid var(--mm-accent, #e41d18);
     bottom: -4px;
+    color: #000101;
     display: inline-flex;
     font-size: 10px;
     font-weight: 700;
     margin: auto;
     min-height: 15px;
-    padding: 0 2px;
+    padding: 1px 6px;
     position: relative;
+    text-shadow: none;
     text-transform: uppercase;
     z-index: 1;
 }
@@ -671,9 +678,11 @@
 .mm-styled-input {
     background: var(--mm-accent, #e41d18);
     border-radius: 2px;
+    color: #000101;
     min-height: 24px;
     padding: 2px;
     position: relative;
+    text-shadow: none;
 }
 .mm-styled-input.-no-bg::before {
     display: none;
@@ -703,9 +712,14 @@
     height: auto;
     padding: 4px 8px;
     position: relative;
+    text-shadow: none;
     text-transform: uppercase;
     width: 100%;
     z-index: 1;
+}
+.mm-styled-input > select option {
+    background: #fff2ec;
+    color: #000101;
 }
 .mm-styled-input > input:focus,
 .mm-styled-input > select:focus,
@@ -735,22 +749,25 @@
 }
 
 .mm-label {
-    color: #575757;
+    color: #222222;
     flex: 0 0 auto;
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 700;
-    line-height: 1;
+    line-height: 1.05;
     position: relative;
+    text-shadow: none;
     text-transform: uppercase;
     z-index: 1;
 }
 .mm-label.-sm {
-    font-size: 10px;
+    font-size: 9px;
 }
 
 .mm-input {
+    color: #000101;
     flex: 1 1 auto;
     position: relative;
+    text-shadow: none;
     z-index: 1;
 }
 .mm-input.-lg {
@@ -878,23 +895,32 @@
 }
 
 .mm-item-name {
+    color: #000101;
     flex: 1 1 auto;
     font-weight: 600;
-    padding: 8px;
-    padding-inline-start: 16px;
+    min-width: 0;
+    padding: 8px 10px 8px 18px;
     position: relative;
+    text-shadow: none;
     text-transform: uppercase;
     z-index: 1;
 }
 .mm-item-name > a {
+    color: #000101;
     display: inline-flex;
     flex-direction: column;
     gap: 2px;
+    text-shadow: none;
     width: 100%;
 }
 .mm-item-name > a span:nth-of-type(2) {
-    color: #575757;
+    color: #3a3a3a;
     font-size: 10px;
+}
+.mm-item .item-control,
+.mm-item .item-control i {
+    color: #000101;
+    text-shadow: none;
 }
 
 .mm-input-item {
@@ -1104,8 +1130,10 @@
 }
 
 .marvel-multiverse.sheet.actor .mm-karma-block input {
-    font-size: 28px;
-    width: 50%;
+    color: #000101;
+    font-size: 24px;
+    text-align: center;
+    width: 100%;
 }
 
 .marvel-multiverse.sheet.actor .mm-rank-block {
@@ -1121,17 +1149,24 @@
         0% calc(100% - 12px),
         0% 12px
     );
+    color: #000101;
     display: flex;
     flex-direction: column;
     flex: 0 0 60px;
     height: 60px;
     left: 0;
     margin: 0;
-    padding: 4px 2px;
+    padding: 6px 6px 4px;
     position: absolute;
     text-align: center;
     top: 4px;
     width: 60px;
+}
+
+.marvel-multiverse.sheet.actor .mm-rank-block .mm-label,
+.marvel-multiverse.sheet.actor .mm-karma-block .mm-label {
+    font-size: 9px;
+    letter-spacing: -0.02em;
 }
 
 .marvel-multiverse.sheet.actor .mm-rank-block::before {
@@ -1155,8 +1190,10 @@
 }
 
 .marvel-multiverse.sheet.actor .mm-rank-block input {
-    font-size: 28px;
-    width: 50%;
+    color: #000101;
+    font-size: 24px;
+    text-align: center;
+    width: 100%;
 }
 
 .marvel-multiverse.sheet.actor .mm-npchealth-block,
@@ -1331,14 +1368,15 @@
         0% calc(100% - 8px),
         0% 8px
     );
+    color: #000101;
     display: flex;
     flex-direction: column;
     justify-content: center;
     min-height: 90px;
-    padding: 8px 4px;
-    padding-inline-end: 72px;
+    padding: 8px 76px 8px 12px;
     position: relative;
     text-align: center;
+    text-shadow: none;
     width: 100%;
 }
 
@@ -1398,14 +1436,16 @@
 .marvel-multiverse.sheet.actor .mm-stat-corner-block {
     background: var(--mm-accent-dark, #8b0502);
     clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 12px 100%, 0% calc(100% - 12px));
+    color: #000101;
     display: flex;
     flex-direction: column;
     height: 54px;
     justify-content: center;
-    padding: 4px 2px;
+    padding: 4px 6px 6px 8px;
     position: absolute;
     right: -2px;
     text-align: center;
+    text-shadow: none;
     top: -4px;
     width: 72px;
 }
@@ -1423,39 +1463,49 @@
 
 .marvel-multiverse.sheet.actor .mm-stat-corner-block .mm-input {
     align-items: center;
+    color: #000101;
     display: flex;
     font-size: 20px;
     justify-content: center;
     line-height: 1;
+    text-shadow: none;
 }
 
 .marvel-multiverse.sheet.actor .mm-speed-fields {
-    align-self: unset;
-    display: inline-flex;
+    align-self: stretch;
+    color: #000101;
+    display: flex;
     flex-direction: column;
     font-size: 11px;
-    height: 100%;
-    justify-content: end;
-    line-height: 1.15;
-    padding-block-start: 1px;
-    padding-inline-start: 4px;
+    gap: 2px;
+    height: auto;
+    justify-content: center;
+    line-height: 1.2;
+    margin: 0;
+    padding: 2px 0 0;
     text-align: left;
-    width: 120%;
+    text-shadow: none;
+    width: 100%;
     z-index: 1;
 }
 
 .marvel-multiverse.sheet.actor .mm-speed-fields .flexrow {
-    overflow: hidden;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) max-content;
+    gap: 4px;
+    overflow: visible;
 }
 
 .marvel-multiverse.sheet.actor .mm-speed-fields span {
+    color: #000101;
     display: inline-block;
-    overflow: hidden;
+    overflow: visible;
+    text-shadow: none;
 }
 
 .marvel-multiverse.sheet.actor .mm-speed-fields span:first-child {
     flex: 0 0 auto;
-    max-width: 84px;
+    max-width: none;
     white-space: nowrap;
 }
 
@@ -1708,6 +1758,12 @@
     color: #111111;
     background: #ffffff;
     padding: 6px 8px;
+    text-shadow: none;
+}
+.marvel-multiverse .window-content prose-mirror .editor-content,
+.marvel-multiverse .window-content prose-mirror .editor-content :is(p, span, li, strong, em, a, h1, h2, h3, h4) {
+    color: #111111;
+    text-shadow: none;
 }
 
 .marvel-multiverse
@@ -1726,12 +1782,8 @@
 
 .marvel-multiverse.sheet.actor .npc .mm-abilities-block .mm-ability-rows li {
     display: grid;
-    grid-template-columns: 112px 1fr 1fr 1.15fr;
+    grid-template-columns: minmax(0, 1.45fr) repeat(2, minmax(0, 1fr)) minmax(0, 1.15fr);
     align-items: center;
-}
-
-.marvel-multiverse.sheet.actor .mm-npc-sheet .mm-abilities-block > h3 {
-    display: none;
 }
 
 .marvel-multiverse.sheet.actor .npc .mm-npc-ability-name {
@@ -2395,6 +2447,41 @@
     min-width: 0;
 }
 
+.marvel-multiverse.sheet.actor .mm-npc-vitals {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));
+    gap: 4px;
+    align-items: stretch;
+}
+
+.marvel-multiverse.sheet.actor .mm-npc-speed-block {
+    padding-inline: 10px 76px;
+}
+
+.marvel-multiverse.sheet.actor .mm-npc-speed-block .mm-speed-fields {
+    gap: 2px;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+}
+
+.marvel-multiverse.sheet.actor .mm-npc-speed-field {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) max-content;
+    gap: 4px;
+    overflow-wrap: anywhere;
+}
+
+.marvel-multiverse.sheet.actor .mm-npc-speed-field > :is(dt, dd) {
+    color: #000101;
+    text-shadow: none;
+}
+
+.marvel-multiverse.sheet.actor .mm-npc-speed-field > dd {
+    margin: 0;
+}
+
 .marvel-multiverse.sheet.actor .mm-npc-toolbar {
     display: flex;
     align-items: center;
@@ -2444,6 +2531,49 @@
     flex-direction: column;
     gap: 10px;
     min-width: 0;
+}
+
+.marvel-multiverse.sheet.actor .mm-npc-col > .mm-styled-container {
+    background: none;
+    box-shadow: none;
+    clip-path: none;
+    padding: 0;
+}
+
+.marvel-multiverse.sheet.actor .mm-npc-col > .mm-styled-container > h3 {
+    align-self: flex-start;
+    width: fit-content;
+    max-width: 100%;
+    padding: 4px 34px 4px 8px;
+    overflow-wrap: anywhere;
+    top: auto;
+}
+
+.marvel-multiverse.sheet.actor .mm-npc-col > .mm-styled-container > .mm-styled-container-body {
+    border: 3px solid var(--mm-accent, #e41d18);
+}
+
+.marvel-multiverse.sheet.actor .mm-npc-col .mm-ability-rows {
+    position: relative;
+}
+
+.marvel-multiverse.sheet.actor .mm-npc-col .mm-ability-rows::before {
+    inset-block: 0;
+    inset-inline-end: 0;
+}
+
+.marvel-multiverse.sheet.actor .mm-npc-col .mm-ability-rows li > div {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.marvel-multiverse.sheet.actor .mm-npc-col .mm-ability-rows li > .mm-ability-name {
+    font-size: 14px;
+    white-space: normal;
+}
+
+.marvel-multiverse.sheet.actor .mm-npc-col .mm-ability-rows li > div > :is(div, input, span) {
+    max-width: 100%;
 }
 
 .marvel-multiverse.sheet.actor .mm-npc-sheet .mm-damage-block {

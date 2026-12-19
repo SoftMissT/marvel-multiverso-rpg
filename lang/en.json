@@ -9,6 +9,10 @@
       "edge": "Edge",
       "normal": "Normal"
     },
+    "chatEdgeMode": {
+      "edge": "Edge",
+      "trouble": "Trouble"
+    },
     "MarvelResult": {
       "M": "M",
       "2": "2",

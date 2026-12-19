@@ -104,7 +104,10 @@ export class ChatMessageMarvel extends ChatMessage {
         const avatar = document.createElement('div');
         const name = document.createElement('span');
         name.classList.add('name-stacked');
-        name.innerHTML = `<span class="title">${nameText}</span>`;
+        const title = document.createElement('span');
+        title.classList.add('title');
+        title.textContent = nameText ?? '';
+        name.replaceChildren?.(title);
 
         const sender = html.querySelector('.message-sender');
         sender?.replaceChildren(avatar, name);
@@ -148,6 +151,17 @@ export class ChatMessageMarvel extends ChatMessage {
             html.querySelector('.message-content').insertAdjacentElement('afterbegin', chatCard);
 
             const flavorText = html.querySelector('span.flavor-text');
+            const edgeModes = this.#getRollEdgeModes(roll);
+            const rollResult = html.querySelector('.dice-result');
+            if (rollResult && edgeModes.length) {
+                const label = document.createElement('div');
+                label.classList.add('roll-edge-mode');
+                label.textContent = edgeModes
+                    .map((mode) => game.i18n.localize(`MARVEL_MULTIVERSE.chatEdgeMode.${mode}`))
+                    .join(' · ');
+                rollResult.prepend(label);
+            }
+
             const isInitiative = /(?:initiative|iniciativa)/i.test(flavorText?.textContent ?? '');
             for (const el of html.querySelectorAll('button.retroEdgeMode')) {
                 if (isInitiative) {
@@ -168,6 +182,32 @@ export class ChatMessageMarvel extends ChatMessage {
 
             this._enrichAttackTargets(html);
         }
+    }
+
+    #getRollEdgeModes(roll) {
+        const modes = new Set();
+        if (roll?.hasEdge) modes.add('edge');
+        if (roll?.hasTrouble) modes.add('trouble');
+
+        let pool = roll?.terms?.[0];
+        if (pool instanceof foundry.dice.terms.ParentheticalTerm) pool = pool.roll.terms[0];
+        if (pool instanceof foundry.dice.terms.PoolTerm && pool.rolls.length === 3) {
+            const dice = pool.rolls.map((entry) => entry.terms.length === 1 ? entry.terms[0] : null);
+            const [left, middle, right] = dice;
+            const MarvelDie = game.MarvelMultiverse.dice.MarvelDie;
+            const isNormalD6 = (die) =>
+                die instanceof foundry.dice.terms.Die && die.faces === 6 && !(die instanceof MarvelDie);
+            if (isNormalD6(left) && middle instanceof MarvelDie && isNormalD6(right)) {
+                // Chat rerolls persist the selected keep modifier on the rerolled die.
+                for (const die of dice) {
+                    if (die.number !== 2) continue;
+                    if (die.modifiers.includes('kh')) modes.add('edge');
+                    if (die.modifiers.includes('kl')) modes.add('trouble');
+                }
+            }
+        }
+
+        return ['edge', 'trouble'].filter((mode) => modes.has(mode));
     }
 
     /* -------------------------------------------- */
@@ -192,6 +232,7 @@ export class ChatMessageMarvel extends ChatMessage {
         );
         const evaluation = document.createElement('ul');
         evaluation.classList.add('marvel-multiverse', 'evaluation', 'mm-target-eval');
+        const esc = (v) => foundry.utils?.escapeHTML?.(String(v ?? '')) ?? String(v ?? '');
         evaluation.innerHTML = targets
             .map(({ name, img, ac, autoHit, uuid }) => {
                 const isHit = autoHit || attackRoll.total >= ac;
@@ -204,16 +245,16 @@ export class ChatMessageMarvel extends ChatMessage {
                         : game.i18n.localize('MARVEL_MULTIVERSE.AttackResult.Hit');
                 const cls = !isHit ? 'miss' : isFantastic ? 'hit fantastic' : 'hit';
                 const acHtml = game.user.isGM
-                    ? `<div class="ac"><i class="fas fa-shield-halved"></i><span>${ac}</span></div>`
+                    ? `<div class="ac"><i class="fas fa-shield-halved"></i><span>${esc(ac)}</span></div>`
                     : '';
                 return [
                     `
-        <li data-uuid="${uuid}" class="target ${cls}">
-          <img src="${img}" alt="${name}">
+        <li data-uuid="${esc(uuid)}" class="target ${cls}">
+          <img src="${esc(img)}" alt="${esc(name)}">
           <div class="name-stacked">
-            <span class="title">${name}</span>
+            <span class="title">${esc(name)}</span>
           </div>
-          <span class="mm-verdict-badge ${cls}">${verdict}</span>
+          <span class="mm-verdict-badge ${cls}">${esc(verdict)}</span>
           ${acHtml}
         </li>
       `,

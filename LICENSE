@@ -1,7 +1,59 @@
-MIT License
+Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)
 
 Copyright (c) 2026 SoftMissT
-Based on marvel-multiverse — Copyright (c) 2024 Rollbones Projects (mjording/marvel-multiverse)
+https://github.com/SoftMissT/marvel-multiverso-rpg
+
+========================================================================
+TERMOS DA LICENÇA (CC BY-NC-SA 4.0)
+========================================================================
+
+Este trabalho ("Marvel Multiverso RPG" para Foundry VTT v14+, incluindo
+tradução PT-BR, reestruturação para v14+, fichas, estilos, automações,
+macros, compêndios e documentação produzidos por SoftMissT) é licenciado
+sob a licença Creative Commons Atribuição-NãoComercial-CompartilhaIgual
+4.0 Internacional (CC BY-NC-SA 4.0).
+
+Você tem o direito de:
+
+- Compartilhar copiar e redistribuir o material em qualquer suporte ou
+  formato.
+- Adaptar remixar, transformar e criar a partir do material.
+
+De acordo com os termos seguintes (OBRIGATÓRIOS):
+
+1. Atribuição (BY) Você DEVE dar o crédito apropriado a SoftMissT,
+   fornecer um link para o repositório original
+   (https://github.com/SoftMissT/marvel-multiverso-rpg) e para esta
+   licença, e indicar se foram feitas alterações. Você não pode remover
+   os avisos de autoria e atribuição.
+2. NãoComercial (NC) Você NÃO pode usar o material para fins comerciais.
+3. CompartilhaIgual (SA) Se você remixar, transformar ou criar a
+   partir deste material, tem de distribuir as suas contribuições sob a
+   mesma licença (CC BY-NC-SA 4.0) que o original.
+4. Sem restrições adicionais Você não pode aplicar termos jurídicos
+   ou medidas de caráter tecnológico que restrinjam legalmente outros de
+   fazerem algo que a licença permita.
+
+Texto jurídico integral (Legal Code):
+https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+
+Resumo legível (Deed):
+https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br
+
+ESTE MATERIAL É FORNECIDO "NO ESTADO EM QUE SE ENCONTRA" ("AS IS"), SEM
+GARANTIAS DE QUALQUER TIPO, EXPRESSAS OU IMPLÍCITAS.
+
+========================================================================
+AVISO DE BASE UPSTREAM (MIT LICENSE OBRIGATÓRIO)
+========================================================================
+
+Partes estruturais iniciais derivam da implementação aberta
+mjording/marvel-multiverse, originalmente distribuída sob a licença MIT,
+cujo aviso abaixo é preservado integralmente conforme exigido:
+
+MIT License
+
+Copyright (c) 2024 Rollbones Projects (mjording/marvel-multiverse)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

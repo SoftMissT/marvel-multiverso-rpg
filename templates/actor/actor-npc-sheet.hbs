@@ -41,7 +41,7 @@
         </div>
 
         {{!-- Combat Vitals: Health/DR, Focus/DR, Speed, Initiative --}}
-        <div class="flexrow -gap-sm">
+        <div class="mm-npc-vitals">
           <div class="flexrow -relative">
             <div class="mm-stat-block">
               <label class="mm-label" for="system.health.value">{{localize "MARVEL_MULTIVERSE.Sheet.Health"}}</label>
@@ -77,17 +77,18 @@
           </div>
 
           <div class="flexrow -relative">
-            <div class="mm-stat-block">
+            <div class="mm-stat-block mm-npc-speed-block">
               <label class="mm-label">{{localize "MARVEL_MULTIVERSE.Sheet.Speed"}}</label>
-              <div class="mm-speed-fields">
+              <dl class="mm-speed-fields">
                 {{#each system.movement as |mvmnt|}}
                   {{#if mvmnt.active}}
-                    <div class="flexrow -gap-sm">
-                      <span>{{mvmnt.label}}:</span><span>{{mvmnt.value}}</span>
+                    <div class="mm-npc-speed-field">
+                      <dt>{{mvmnt.label}}:</dt>
+                      <dd>{{mvmnt.value}}</dd>
                     </div>
                   {{/if}}
                 {{/each}}
-              </div>
+              </dl>
             </div>
             <div class="mm-stat-corner-block rollable roll-initiative" data-action="rollInitiative" title="{{localize 'InitiativeRoll'}}">
               <label class="mm-label -sm">{{localize "MARVEL_MULTIVERSE.Sheet.Initiative"}}</label>
