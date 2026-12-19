@@ -51,7 +51,7 @@ export class MarvelMultiverseCharacterWizard extends HandlebarsApplicationMixin(
     this.step = 1;
 
     const sys = actor.system;
-    const rank = Math.min(6, Math.max(1, Number(sys.attributes?.rank?.value) || 1));
+    const rank = Math.min(10, Math.max(1, Number(sys.attributes?.rank?.value) || 1));
     const abilities = {};
     for (const key of ABILITY_KEYS) {
       abilities[key] = Number(sys.abilities?.[key]?.value) || 0;
@@ -83,7 +83,7 @@ export class MarvelMultiverseCharacterWizard extends HandlebarsApplicationMixin(
    * Compute derived budgets and preview stats from current wizard state.
    */
   _computeStats() {
-    const rank = Math.min(6, Math.max(1, Number(this.wizardData.rank) || 1));
+    const rank = Math.min(10, Math.max(1, Number(this.wizardData.rank) || 1));
     const abilityPointsMax = rank * 5;
     const abilityCap = rank + 3;
     const powersMax = rank * 4;
@@ -184,7 +184,7 @@ export class MarvelMultiverseCharacterWizard extends HandlebarsApplicationMixin(
     if (sheetColor !== undefined) this.wizardData.sheetColor = sheetColor;
     const rank = getVal('select[name="rank"]');
     if (rank !== undefined) {
-      this.wizardData.rank = Math.min(6, Math.max(1, Number(rank) || 1));
+      this.wizardData.rank = Math.min(10, Math.max(1, Number(rank) || 1));
     }
     const defaultElement = getVal('select[name="defaultElement"]');
     if (defaultElement !== undefined) this.wizardData.defaultElement = defaultElement;
@@ -218,12 +218,15 @@ export class MarvelMultiverseCharacterWizard extends HandlebarsApplicationMixin(
       ])
     );
 
-    const rankOptions = Object.fromEntries(
-      [1, 2, 3, 4, 5, 6].map((r) => [
-        r,
-        `${game.i18n.localize("MARVEL_MULTIVERSE.Sheet.Rank")} ${r}`,
-      ])
-    );
+    const rankOptions = {
+      ...Object.fromEntries(
+        [1, 2, 3, 4, 5, 6].map((r) => [
+          r,
+          `${game.i18n.localize("MARVEL_MULTIVERSE.Sheet.Rank")} ${r}`,
+        ])
+      ),
+      10: `${game.i18n.localize("MARVEL_MULTIVERSE.Sheet.Rank")} X (Cósmico — p. 305)`,
+    };
 
     const elementOptions = Object.fromEntries(
       Object.keys(CONFIG.MARVEL_MULTIVERSE.elements).map((k) => [

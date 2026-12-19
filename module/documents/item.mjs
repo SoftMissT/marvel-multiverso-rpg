@@ -132,8 +132,75 @@ export class MarvelMultiverseItem extends Item {
             // Retrieve roll data and use derived formula (includes + @ability.value).
             const rollData = this.getRollData();
             const formula = this.formula || `${this.system.formula} + @${this.system.ability}.value`;
-            const roll = new CONFIG.Dice.MarvelMultiverseRoll(formula, rollData.actor);
+            const isCloseAttack = Boolean(this.system.attack && this.system.attackKind === 'close');
+            const isRangedAttack = Boolean(this.system.attack && this.system.attackKind === 'ranged');
+            const targetActors = Array.from(game.user?.targets ?? [])
+                .map((t) => t.actor)
+                .filter(Boolean);
+            const condInfo = this.actor?.getRollConditionInfo?.({
+                abilityKey: this.system.ability,
+                isCloseAttack,
+                isRangedAttack,
+                targetActors,
+            }) ?? { troubleReasons: [], edgeReasons: [], reminders: [], incapacitated: [], edgeMode: 0 };
+            const rollOptions = condInfo.edgeMode ? { edgeMode: condInfo.edgeMode } : {};
+            if (condInfo.edgeReasons.length > 0) {
+                label += `<br/><em>${game.i18n.format('MARVEL_MULTIVERSE.StatusEffectNote.Edge', { status: condInfo.edgeReasons.join(', ') })}</em>`;
+            }
+            if (condInfo.troubleReasons.length > 0) {
+                label += `<br/><em>${game.i18n.format('MARVEL_MULTIVERSE.StatusEffectNote.Trouble', { status: condInfo.troubleReasons.join(', ') })}</em>`;
+            }
+            if (condInfo.reminders.length > 0) {
+                label += `<br/><em>${game.i18n.format('MARVEL_MULTIVERSE.StatusEffectNote.Reminder', { status: condInfo.reminders.join(', ') })}</em>`;
+            }
+            if (condInfo.incapacitated.length > 0) {
+                label += `<br/><strong>${game.i18n.format('MARVEL_MULTIVERSE.StatusEffectNote.Incapacitated', { actor: this.actor.name, status: condInfo.incapacitated.join(', ') })}</strong>`;
+            }
+            const roll = new CONFIG.Dice.MarvelMultiverseRoll(formula, rollData.actor, rollOptions);
+            await roll.evaluate();
+            // Core Rulebook p. 38: Offensive Team Maneuver Lv.3 turns Marvel die into a Fantastic Success.
+            if (this.system.attack && this.actor?.getFlag('marvel-multiverso-rpg', 'forceFantastic')) {
+                await this.actor.unsetFlag('marvel-multiverso-rpg', 'forceFantastic');
+                const pool = roll.terms?.[0];
+                const marvelInner = pool?.rolls?.[1];
+                const mDie = marvelInner?.dice?.[0] ?? roll.dice?.[1];
+                if (mDie?.results?.length) {
+                    mDie.results[0].result = 1;
+                    mDie.results[0].count = 6;
+                    mDie.results[0].active = true;
+                    mDie.results[0].discarded = false;
+                    roll.options.forceFantastic = true;
+                    if (marvelInner) marvelInner._total = 6;
+                    if (pool?.results?.[1]) pool.results[1].result = 6;
+                    roll.options.configured = false;
+                    roll.configureModifiers();
+                    roll._total = roll._evaluateTotal();
+                    label += `<br/><strong>${game.i18n.localize('MARVEL_MULTIVERSE.fantasticRoll')}! (Ofensiva Nv. 3)</strong>`;
+                }
+            }
             const modLabel = `${label}, [ability] ${this.system.ability}`;
+
+            const targetDefKey = this.system.attackTarget || this.system.ability || 'mle';
+            const targets = Array.from(game.user?.targets ?? [])
+                .map((token) => {
+                    const targetActor = token.actor;
+                    if (!targetActor) return null;
+                    const ac = Number(targetActor.system?.abilities?.[targetDefKey]?.defense) || 10;
+                    const autoHit = Boolean(
+                        isCloseAttack &&
+                            (targetActor.statuses?.has('unconscious') ||
+                                targetActor.statuses?.has('paralyzed'))
+                    );
+                    return {
+                        name: token.name || targetActor.name,
+                        img: token.document?.texture?.src || targetActor.img,
+                        ac,
+                        autoHit,
+                        uuid: token.document?.uuid || targetActor.uuid,
+                        defenseAbility: targetDefKey,
+                    };
+                })
+                .filter(Boolean);
 
             await roll.toMessage(
                 {
@@ -145,6 +212,7 @@ export class MarvelMultiverseItem extends Item {
                         'marvel-multiverso-rpg': {
                             itemId: this.id,
                             actorId: this.actor?.id ?? null,
+                            targets,
                         },
                     },
                 },

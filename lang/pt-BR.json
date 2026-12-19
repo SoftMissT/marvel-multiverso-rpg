@@ -67,7 +67,7 @@
     "SheetLabels": {
       "Actor": "Ficha de Personagem Marvel Multiverso",
       "Item": "Ficha de Item Marvel Multiverso",
-      "NPC": "Ficha de NPC Marvel Multiverso"
+      "NPC": "Ficha de Inimigo / NPC Marvel Multiverso"
     },
     "Sheet": {
       "Rank": "Ranque",
@@ -157,7 +157,14 @@
       "StatusShattered": "Despedaçado",
       "HoldingBack": "Contenção Heroica",
       "ThematicBonusHint": "4×Ranque + Bônus Temático (Ranque − conjuntos não-Básicos)",
-      "TraitsRankHint": "Total de Traços (+1 extra por Ranque além de Origem/Ocupação)"
+      "TraitsRankHint": "Total de Traços (+1 extra por Ranque além de Origem/Ocupação)",
+      "GmTactics": "Táticas & Notas do Mestre",
+      "RestoreResources": "Restaurar",
+      "RestoreResourcesHint": "Restaurar Saúde, Foco e Karma ao máximo",
+      "EnemyBadge": "INIMIGO / NPC",
+      "Rest": "Descanso",
+      "RestHint": "Recuperar Saúde, Foco e Karma ao máximo",
+      "EffectsTab": "Efeitos"
     },
     "Wizard": {
       "Title": "Assistente de Criação de Personagem",
@@ -260,7 +267,57 @@
     "TeamManeuver": {
       "offensive": "Ofensiva",
       "defensive": "Defensiva",
-      "rally": "Reagrupar"
+      "rally": "Reagrupar",
+      "Activate": "Ativar Manobra",
+      "SelectFirst": "Selecione o tipo e o nível da Manobra em Equipe antes de ativar.",
+      "Activated": "Manobra em Equipe: {type} (Nível {level})",
+      "FocusInsufficient": "{actor} precisa de {cost} de Foco (mín. 1 restante) para ativar esta Manobra em Equipe."
+    },
+    "Karma": {
+      "SpendBtn": "Karma",
+      "DialogTitle": "Gastar 1 Ponto de Karma",
+      "NoKarma": "{actor} não possui pontos de Karma disponíveis.",
+      "RecoveryHealth": "Recuperação Rápida (Saúde)",
+      "RecoveryFocus": "Recuperação Rápida (Foco)",
+      "GrantEdge": "Conceder Vantagem / Problema",
+      "RecoveryResult": "{actor} gastou 1 Karma e recuperou +{amount} de {resource} ({current}/{max}).",
+      "EdgeGranted": "{actor} gastou 1 Karma para ganhar Vantagem (ou impor Problema a um inimigo)!"
+    },
+    "AttackResult": {
+      "Hit": "ACERTOU",
+      "AutoHit": "ACERTO AUTO",
+      "FantasticHit": "FANTÁSTICO",
+      "Miss": "ERROU"
+    },
+    "StatusEffectNote": {
+      "Trouble": "Condição ({status}): Problema automático",
+      "Edge": "Alvo ({status}): Vantagem automática",
+      "Reminder": "Atenção ({status}): verifique se exige visão/audição/fonte do medo",
+      "Incapacitated": "Aviso: {actor} está {status} (não pode agir)",
+      "AblazeTick": "{actor} está Incendiado e perde 5 de Saúde no fim do turno ({prev} → {next}). Para apagar: Ação + Agilidade TN 10.",
+      "BleedingTick": "{actor} está Sangrando e perde 5 de Saúde no fim do turno ({prev} → {next}). Para estancar: Ação + Lógica TN 10 ou recuperar Saúde."
+    },
+    "Status": {
+      "Dead": "Morto / Destruído",
+      "Prone": "Caído",
+      "Stunned": "Atordoado",
+      "Blinded": "Cego",
+      "Deafened": "Ensurdecido",
+      "Paralyzed": "Paralisado",
+      "Pinned": "Imobilizado",
+      "Grabbed": "Agarrado",
+      "Ablaze": "Incendiado",
+      "Frightened": "Amedrontado",
+      "Surprised": "Surpreendido",
+      "Invisible": "Invisível",
+      "Bleeding": "Sangrando",
+      "Unconscious": "Inconsciente",
+      "Demoralized": "Desmoralizado",
+      "Shattered": "Despedaçado"
+    },
+    "Macro": {
+      "OnlyOwnedItems": "Você só pode criar botões de macro para itens pertencentes a um personagem.",
+      "ItemNotFound": "Não foi possível encontrar o item {name}. Exclua e recrie esta macro."
     },
     "AttackKind": {
       "ranged": "À Distância",
@@ -278,6 +335,7 @@
     },
     "Effect": {
       "Source": "Fonte",
+      "Duration": "Duração",
       "Toggle": "Alternar Efeito",
       "Temporary": "Efeitos Temporários",
       "Passive": "Efeitos Passivos",
@@ -349,7 +407,7 @@
   "TYPES": {
     "Actor": {
       "character": "Personagem",
-      "npc": "NPC"
+      "npc": "NPC / Inimigo"
     },
     "Item": {
       "item": "Item",

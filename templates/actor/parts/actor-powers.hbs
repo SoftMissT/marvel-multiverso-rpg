@@ -1,7 +1,7 @@
 {{#each powerGroups as |group|}}
     <ol class="mm-item-list">
       <li class="flexrow item mm-item-header">
-        <span>{{localize "MARVEL_MULTIVERSE.Item.Power.PowerSET" set=group.label}}</span>
+        <span>{{localize "MARVEL_MULTIVERSE.Item.Power.PowerSET" set=group.label}} ({{group.count}})</span>
         <hr />
         <div class="item-controls">
           <a

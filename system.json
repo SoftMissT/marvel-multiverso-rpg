@@ -3,7 +3,7 @@
   "type": "system",
   "title": "Marvel Multiverso RPG",
   "description": "Sistema Marvel Multiverso RPG em Português (BR) para Foundry VTT v14+.",
-  "version": "0.0.4",
+  "version": "0.1.0",
   "compatibility": {
     "minimum": "14",
     "verified": "14.367"
@@ -16,7 +16,7 @@
   ],
   "url": "https://github.com/SoftMissT/marvel-multiverso-rpg",
   "manifest": "https://github.com/SoftMissT/marvel-multiverso-rpg/releases/latest/download/system.json",
-  "download": "https://github.com/SoftMissT/marvel-multiverso-rpg/releases/download/v0.0.4/marvel-multiverso-rpg.zip",
+  "download": "https://github.com/SoftMissT/marvel-multiverso-rpg/releases/download/v0.1.0/marvel-multiverso-rpg.zip",
   "readme": "README.md",
   "bugs": "https://github.com/SoftMissT/marvel-multiverso-rpg/issues",
   "media": [
@@ -122,6 +122,28 @@
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       }
+    },
+    {
+      "name": "objetos",
+      "label": "Objetos & Cenário",
+      "path": "packs/objetos",
+      "type": "Item",
+      "system": "marvel-multiverso-rpg",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "inimigos",
+      "label": "Inimigos & Vilões",
+      "path": "packs/inimigos",
+      "type": "Actor",
+      "system": "marvel-multiverso-rpg",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      }
     }
   ],
   "packFolders": [
@@ -136,7 +158,9 @@
         "tracos",
         "tags",
         "poderes",
-        "armas"
+        "armas",
+        "objetos",
+        "inimigos"
       ]
     }
   ],
@@ -145,7 +169,9 @@
       "character": {
         "htmlFields": ["history", "personality", "distinguishingFeatures"]
       },
-      "npc": {}
+      "npc": {
+        "htmlFields": ["history"]
+      }
     },
     "Item": {
       "item": { "htmlFields": ["description"] },

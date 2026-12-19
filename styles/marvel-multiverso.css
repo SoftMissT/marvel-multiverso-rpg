@@ -1,1542 +1,1683 @@
-@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap");
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
 .flex-group-center,
 .flex-group-left,
 .flex-group-right {
-  justify-content: center;
-  align-items: center;
-  text-align: center;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
 }
 
 .flex-group-left {
-  justify-content: flex-start;
-  text-align: left;
+    justify-content: flex-start;
+    text-align: left;
 }
 
 .flex-group-right {
-  justify-content: flex-end;
-  text-align: right;
+    justify-content: flex-end;
+    text-align: right;
 }
 
 .flexshrink {
-  flex: 0;
+    flex: 0;
 }
 
 .flex-between {
-  justify-content: space-between;
+    justify-content: space-between;
 }
 
 .flexlarge {
-  flex: 2;
+    flex: 2;
 }
 
 .flexwrap {
-  flex-wrap: wrap;
+    flex-wrap: wrap;
 }
 
 .align-left {
-  justify-content: flex-start;
-  text-align: left;
+    justify-content: flex-start;
+    text-align: left;
 }
 
 .align-right {
-  justify-content: flex-end;
-  text-align: right;
+    justify-content: flex-end;
+    text-align: right;
 }
 
 .align-center {
-  justify-content: center;
-  text-align: center;
+    justify-content: center;
+    text-align: center;
 }
 
 .flexcol.-gap-xs,
 .flexrow.-gap-xs {
-  gap: 2px;
+    gap: 2px;
 }
 .flexcol.-gap-sm,
 .flexrow.-gap-sm {
-  gap: 4px;
+    gap: 4px;
 }
 .flexcol.-gap-md,
 .flexrow.-gap-md {
-  gap: 8px;
+    gap: 8px;
 }
 .flexcol.-nowrap,
 .flexrow.-nowrap {
-  flex-wrap: nowrap;
+    flex-wrap: nowrap;
 }
 .flexcol.-space-between,
 .flexrow.-space-between {
-  justify-content: space-between;
+    justify-content: space-between;
 }
 .flexcol.-space-evenly,
 .flexrow.-space-evenly {
-  justify-content: space-evenly;
+    justify-content: space-evenly;
 }
 .flexcol.-grow-2,
 .flexrow.-grow-2 {
-  flex-grow: 2;
+    flex-grow: 2;
 }
 .flexcol.-relative,
 .flexrow.-relative {
-  position: relative;
+    position: relative;
 }
 .flexcol.-static,
 .flexrow.-static {
-  flex: 0 0 auto;
+    flex: 0 0 auto;
 }
 .flexcol.-static-children > *,
 .flexrow.-static-children > * {
-  flex: 0 0 auto;
+    flex: 0 0 auto;
 }
 
 .grid,
 .grid-2col {
-  display: grid;
-  grid-column: span 2 / span 2;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  margin: 5px 0;
-  padding: 0;
+    display: grid;
+    grid-column: span 2 / span 2;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 5px 0;
+    padding: 0;
 }
 
 .grid-3col {
-  grid-column: span 3 / span 3;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-column: span 3 / span 3;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .grid-4col {
-  grid-column: span 4 / span 4;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-column: span 4 / span 4;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
 .grid-5col {
-  grid-column: span 5 / span 5;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-column: span 5 / span 5;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
 }
 
 .grid-6col {
-  grid-column: span 6 / span 6;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-column: span 6 / span 6;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
 }
 
 .grid-7col {
-  grid-column: span 7 / span 7;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
+    grid-column: span 7 / span 7;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
 }
 
 .grid-8col {
-  grid-column: span 8 / span 8;
-  grid-template-columns: repeat(8, minmax(0, 1fr));
+    grid-column: span 8 / span 8;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
 }
 
 .grid-9col {
-  grid-column: span 9 / span 9;
-  grid-template-columns: repeat(9, minmax(0, 1fr));
+    grid-column: span 9 / span 9;
+    grid-template-columns: repeat(9, minmax(0, 1fr));
 }
 
 .grid-10col {
-  grid-column: span 10 / span 10;
-  grid-template-columns: repeat(10, minmax(0, 1fr));
+    grid-column: span 10 / span 10;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
 }
 
 .grid-11col {
-  grid-column: span 11 / span 11;
-  grid-template-columns: repeat(11, minmax(0, 1fr));
+    grid-column: span 11 / span 11;
+    grid-template-columns: repeat(11, minmax(0, 1fr));
 }
 
 .grid-12col {
-  grid-column: span 12 / span 12;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-column: span 12 / span 12;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
 }
 
 .grid-start-2 {
-  grid-column-start: 2;
+    grid-column-start: 2;
 }
 
 .grid-start-3 {
-  grid-column-start: 3;
+    grid-column-start: 3;
 }
 
 .grid-start-4 {
-  grid-column-start: 4;
+    grid-column-start: 4;
 }
 
 .grid-start-5 {
-  grid-column-start: 5;
+    grid-column-start: 5;
 }
 
 .grid-start-6 {
-  grid-column-start: 6;
+    grid-column-start: 6;
 }
 
 .grid-start-7 {
-  grid-column-start: 7;
+    grid-column-start: 7;
 }
 
 .grid-start-8 {
-  grid-column-start: 8;
+    grid-column-start: 8;
 }
 
 .grid-start-9 {
-  grid-column-start: 9;
+    grid-column-start: 9;
 }
 
 .grid-start-10 {
-  grid-column-start: 10;
+    grid-column-start: 10;
 }
 
 .grid-start-11 {
-  grid-column-start: 11;
+    grid-column-start: 11;
 }
 
 .grid-start-12 {
-  grid-column-start: 12;
+    grid-column-start: 12;
 }
 
 .grid-span-2 {
-  grid-column-end: span 2;
+    grid-column-end: span 2;
 }
 
 .grid-span-3 {
-  grid-column-end: span 3;
+    grid-column-end: span 3;
 }
 
 .grid-span-4 {
-  grid-column-end: span 4;
+    grid-column-end: span 4;
 }
 
 .grid-span-5 {
-  grid-column-end: span 5;
+    grid-column-end: span 5;
 }
 
 .grid-span-6 {
-  grid-column-end: span 6;
+    grid-column-end: span 6;
 }
 
 .grid-span-7 {
-  grid-column-end: span 7;
+    grid-column-end: span 7;
 }
 
 .grid-span-8 {
-  grid-column-end: span 8;
+    grid-column-end: span 8;
 }
 
 .grid-span-9 {
-  grid-column-end: span 9;
+    grid-column-end: span 9;
 }
 
 .grid-span-10 {
-  grid-column-end: span 10;
+    grid-column-end: span 10;
 }
 
 .grid-span-11 {
-  grid-column-end: span 11;
+    grid-column-end: span 11;
 }
 
 .grid-span-12 {
-  grid-column-end: span 12;
+    grid-column-end: span 12;
 }
 
 .chat-message {
-  background: #e5e5e6;
+    background: #e5e5e6;
 }
 
 #chat-form textarea {
-  background: #fff2ec;
+    background: #fff2ec;
 }
 #chat-form textarea:focus {
-  box-shadow: inset 0 0 0 2px var(--mm-accent, #e41d18), inset 0 0 0 3px white, 0 1px 2px 0 RGBA(0, 0, 0, 0.3);
-  text-shadow: none;
-  outline: none;
+    box-shadow:
+        inset 0 0 0 2px var(--mm-accent, #e41d18),
+        inset 0 0 0 3px white,
+        0 1px 2px 0 RGBA(0, 0, 0, 0.3);
+    text-shadow: none;
+    outline: none;
 }
 
 .marvel-roll .dice-formula,
 .marvel-roll .dice-total,
 .marvel-roll .damage {
-  box-shadow: inset 0 0 0 2px var(--mm-accent, #e41d18), inset 0 0 0 3px white, 0 1px 2px 0 RGBA(0, 0, 0, 0.3);
-  text-shadow: none;
-  outline: none;
+    box-shadow:
+        inset 0 0 0 2px var(--mm-accent, #e41d18),
+        inset 0 0 0 3px white,
+        0 1px 2px 0 RGBA(0, 0, 0, 0.3);
+    text-shadow: none;
+    outline: none;
 }
 .marvel-roll .dice-formula,
 .marvel-roll .dice-total {
-  align-items: center;
-  background: var(--mm-accent, #e41d18);
-  border-radius: 0;
-  border: none;
-  box-shadow: none;
-  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 100%, 10px 100%);
-  color: #000101;
-  display: flex;
-  font-size: 12px;
-  font-weight: 600;
-  gap: 8px;
-  justify-content: center;
-  line-height: 1;
-  margin: 0;
-  overflow: hidden;
-  padding: 8px;
-  position: relative;
-  text-transform: uppercase;
-  transition: all cubic-bezier(0.075, 0.82, 0.165, 1) 0.3s;
-  width: 100%;
+    align-items: center;
+    background: var(--mm-accent, #e41d18);
+    border-radius: 0;
+    border: none;
+    box-shadow: none;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 100%, 10px 100%);
+    color: #000101;
+    display: flex;
+    font-size: 12px;
+    font-weight: 600;
+    gap: 8px;
+    justify-content: center;
+    line-height: 1;
+    margin: 0;
+    overflow: hidden;
+    padding: 8px;
+    position: relative;
+    text-transform: uppercase;
+    transition: all cubic-bezier(0.075, 0.82, 0.165, 1) 0.3s;
+    width: 100%;
 }
 .marvel-roll .dice-formula::before,
 .marvel-roll .dice-total::before {
-  background-color: #fff2ec;
-  bottom: 2px;
-  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 100%, 10px 100%);
-  content: "";
-  left: 2px;
-  position: absolute;
-  right: 2px;
-  top: 2px;
+    background-color: #fff2ec;
+    bottom: 2px;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 100%, 10px 100%);
+    content: '';
+    left: 2px;
+    position: absolute;
+    right: 2px;
+    top: 2px;
 }
 .marvel-roll .dice-formula span,
 .marvel-roll .dice-total span {
-  cursor: text;
-  user-select: auto;
-  z-index: 1;
+    cursor: text;
+    user-select: auto;
+    z-index: 1;
 }
 .marvel-roll .dice-total {
-  font-size: 18px;
+    font-size: 18px;
 }
 .marvel-roll .damage,
 .marvel-roll .roll-edge,
 .marvel-roll .roll-trouble {
-  background: var(--mm-accent, #e41d18);
-  border-radius: 2px;
-  box-shadow: none;
-  color: white;
-  font-weight: 700;
-  line-height: 1;
-  margin: 0;
-  text-decoration: none;
-  text-transform: uppercase;
-  transition: all cubic-bezier(0.075, 0.82, 0.165, 1) 0.3s;
+    background: var(--mm-accent, #e41d18);
+    border-radius: 2px;
+    box-shadow: none;
+    color: white;
+    font-weight: 700;
+    line-height: 1;
+    margin: 0;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: all cubic-bezier(0.075, 0.82, 0.165, 1) 0.3s;
 }
 .marvel-roll .damage:hover,
 .marvel-roll .roll-edge:hover,
 .marvel-roll .roll-trouble:hover {
-  background: var(--mm-accent-dark, #8b0502);
+    background: var(--mm-accent-dark, #8b0502);
 }
 .marvel-roll .damage {
-  border: 2px solid var(--mm-accent, #e41d18);
-  font-size: 16px;
-  margin-block-start: 8px;
-  padding: 8px;
+    border: 2px solid var(--mm-accent, #e41d18);
+    font-size: 16px;
+    margin-block-start: 8px;
+    padding: 8px;
 }
 .marvel-roll .dice-tooltip {
-  display: flex !important;
-  gap: 4px;
-  height: initial !important;
-  margin: 0 !important;
-  padding: 8px !important;
+    display: flex !important;
+    gap: 4px;
+    height: initial !important;
+    margin: 0 !important;
+    padding: 8px !important;
 }
 .marvel-roll .dice-tooltip.expanded {
-  display: flex !important;
+    display: flex !important;
 }
 .marvel-roll .dice-tooltip .tooltip-part {
-  flex: 1 1 auto;
+    flex: 1 1 auto;
 }
 .marvel-roll .dice {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  height: 100%;
-  justify-content: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    height: 100%;
+    justify-content: center;
 }
 .marvel-roll .dice .dice-rolls {
-  align-items: center;
-  align-self: start;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  margin: 0;
-  padding: 0;
-  position: relative;
+    align-items: center;
+    align-self: start;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    position: relative;
 }
 .marvel-roll .dice .dice-rolls:hover .roll + .roll {
-  margin-block-start: 4px;
+    margin-block-start: 4px;
 }
 .marvel-roll .dice .dice-rolls .roll {
-  align-items: center;
-  background-image: url("../assets/ui/marvel-default-die.png");
-  background-repeat: no-repeat;
-  background-size: 50px;
-  color: #000101;
-  display: flex;
-  font-size: 16px;
-  font-size: 26px;
-  font-weight: 700;
-  height: 50px;
-  justify-content: center;
-  margin: 0;
-  position: relative;
-  text-shadow: 1px 1px 1px white;
-  transition: all cubic-bezier(0.77, 0, 0.175, 1) 0.3s;
-  width: 50px;
-  z-index: 1;
+    align-items: center;
+    background-image: url('../assets/ui/marvel-default-die.png');
+    background-repeat: no-repeat;
+    background-size: 50px;
+    color: #000101;
+    display: flex;
+    font-size: 16px;
+    font-size: 26px;
+    font-weight: 700;
+    height: 50px;
+    justify-content: center;
+    margin: 0;
+    position: relative;
+    text-shadow: 1px 1px 1px white;
+    transition: all cubic-bezier(0.77, 0, 0.175, 1) 0.3s;
+    width: 50px;
+    z-index: 1;
 }
 .marvel-roll .dice .dice-rolls .roll + .roll {
-  margin-block-start: -42px;
-  z-index: 1;
+    margin-block-start: -42px;
+    z-index: 1;
 }
 .marvel-roll .dice .dice-rolls .roll + .roll.discarded {
-  z-index: 0;
+    z-index: 0;
 }
 .marvel-roll .dice .dice-rolls .roll.discarded {
-  filter: initial;
-  opacity: 0.3 !important;
-  z-index: 0;
+    filter: initial;
+    opacity: 0.3 !important;
+    z-index: 0;
 }
-.marvel-roll .dice .dice-rolls .roll.min, .marvel-roll .dice .dice-rolls .roll.max {
-  filter: initial;
+.marvel-roll .dice .dice-rolls .roll.min,
+.marvel-roll .dice .dice-rolls .roll.max {
+    filter: initial;
 }
 .marvel-roll .dice .dice-rolls .roll.marvel-roll {
-  background-image: url("../assets/ui/marvel-special-die.png");
-  color: white;
-  text-shadow: 1px 1px 1px black;
+    background-image: url('../assets/ui/marvel-special-die.png');
+    color: white;
+    text-shadow: 1px 1px 1px black;
 }
 .marvel-roll .dice .dice-rolls .roll.marvel-roll.fantastic {
-  background-image: url("../assets/ui/marvel-special-die-with-logo.png");
+    background-image: url('../assets/ui/marvel-special-die-with-logo.png');
 }
 .marvel-roll .dice .dice-rolls .roll.marvel-roll.fantastic span {
-  visibility: hidden;
+    visibility: hidden;
 }
 .marvel-roll .reroll-buttons {
-  align-self: end;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+    align-self: end;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
 }
 .marvel-roll .roll-edge,
 .marvel-roll .roll-trouble {
-  background: var(--mm-accent-dark, #8b0502);
-  border: 1px solid var(--mm-accent, #e41d18);
-  font-size: 12px;
-  padding: 4px;
+    background: var(--mm-accent-dark, #8b0502);
+    border: 1px solid var(--mm-accent, #e41d18);
+    font-size: 12px;
+    padding: 4px;
 }
 .marvel-roll .roll-edge:hover,
 .marvel-roll .roll-trouble:hover {
-  background: var(--mm-accent, #e41d18);
+    background: var(--mm-accent, #e41d18);
 }
 
 .mm-styled-container {
-  background: var(--mm-accent, #e41d18);
-  clip-path: polygon(0% 0%, 114px 0%, 145px 28px, 100% 28px, 100% 100%, 0% 100%);
-  display: flex;
-  flex: 0 0 auto;
-  flex-flow: column;
-  padding: 3px;
-  position: relative;
-  width: 100%;
+    background: var(--mm-accent, #e41d18);
+    clip-path: polygon(0% 0%, 114px 0%, 145px 28px, 100% 28px, 100% 100%, 0% 100%);
+    display: flex;
+    flex: 0 0 auto;
+    flex-flow: column;
+    padding: 3px;
+    position: relative;
+    width: 100%;
 }
 .mm-styled-container.-no-header {
-  clip-path: initial;
+    clip-path: initial;
 }
 .mm-styled-container h3 {
-  background: var(--mm-accent-dark, #8b0502);
-  border-block-end: 1px solid var(--mm-accent-dark, #8b0502);
-  clip-path: polygon(0% 0%, calc(100% - 30px) 0%, 100% 100%, 0% 100%);
-  color: white;
-  font-family: "Roboto", serif;
-  font-size: 18px;
-  font-weight: 600;
-  margin: 0;
-  padding-block-start: 4px;
-  padding-inline-end: 4px;
-  padding-inline-start: 8px;
-  position: relative;
-  top: 1px;
-  width: 140px;
+    background: var(--mm-accent-dark, #8b0502);
+    border-block-end: 1px solid var(--mm-accent-dark, #8b0502);
+    clip-path: polygon(0% 0%, calc(100% - 30px) 0%, 100% 100%, 0% 100%);
+    color: white;
+    font-family: 'Roboto', serif;
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0;
+    padding-block-start: 4px;
+    padding-inline-end: 4px;
+    padding-inline-start: 8px;
+    position: relative;
+    top: 1px;
+    width: 140px;
 }
 
 .mm-npc-styled-container {
-  background: var(--mm-accent, #e41d18);
-  clip-path: polygon(0% 0%, 114px 0%, 145px 28px, 100% 28px, 100% 100%, 0% 100%);
-  display: flex;
-  flex: 0 0 auto;
-  flex-flow: column;
-  padding: 3px;
-  width: 100%;
+    background: var(--mm-accent, #e41d18);
+    clip-path: polygon(0% 0%, 114px 0%, 145px 28px, 100% 28px, 100% 100%, 0% 100%);
+    display: flex;
+    flex: 0 0 auto;
+    flex-flow: column;
+    padding: 3px;
+    width: 100%;
 }
 .mm-npc-styled-container.-no-header {
-  clip-path: initial;
+    clip-path: initial;
 }
 .mm-npc-styled-container h3 {
-  background: var(--mm-accent-dark, #8b0502);
-  border-block-end: 1px solid var(--mm-accent-dark, #8b0502);
-  clip-path: polygon(0% 0%, calc(100% - 30px) 0%, 100% 100%, 0% 100%);
-  color: white;
-  font-family: "Roboto", serif;
-  font-size: 18px;
-  font-weight: 600;
-  margin: 0;
-  padding-block-start: 4px;
-  padding-inline-end: 4px;
-  padding-inline-start: 8px;
-  position: relative;
-  top: 1px;
-  width: 140px;
+    background: var(--mm-accent-dark, #8b0502);
+    border-block-end: 1px solid var(--mm-accent-dark, #8b0502);
+    clip-path: polygon(0% 0%, calc(100% - 30px) 0%, 100% 100%, 0% 100%);
+    color: white;
+    font-family: 'Roboto', serif;
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0;
+    padding-block-start: 4px;
+    padding-inline-end: 4px;
+    padding-inline-start: 8px;
+    position: relative;
+    top: 1px;
+    width: 140px;
 }
 .mm-npc-styled-container .mm-styled-container-body {
-  background-color: var(--mm-accent-deep, #230606);
-  background-image:
-    radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
-    linear-gradient(165deg, var(--mm-accent-dark, #8b0502) 0%, var(--mm-accent-deep, #230606) 100%);
-  background-size: 12px 12px, 100% 100%;
-  background-position: 0 0, top center;
-  background-repeat: repeat, no-repeat;
-  background-size: 1920px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  height: 100%;
-  list-style: none;
-  margin: 0;
-  overflow: unset;
-  padding: 8px 8px 4px;
-  width: 100%;
+    background-color: var(--mm-accent-deep, #230606);
+    background-image:
+        radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(
+            165deg,
+            var(--mm-accent-dark, #8b0502) 0%,
+            var(--mm-accent-deep, #230606) 100%
+        );
+    background-size:
+        12px 12px,
+        100% 100%;
+    background-position:
+        0 0,
+        top center;
+    background-repeat: repeat, no-repeat;
+    background-size: 1920px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    height: 100%;
+    list-style: none;
+    margin: 0;
+    overflow: unset;
+    padding: 8px 8px 4px;
+    width: 100%;
 }
 
 .mm-styled-container-body {
-  background-color: var(--mm-accent-deep, #230606);
-  background-image:
-    radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
-    linear-gradient(165deg, var(--mm-accent-dark, #8b0502) 0%, var(--mm-accent-deep, #230606) 100%);
-  background-size: 12px 12px, 100% 100%;
-  background-position: 0 0, top center;
-  background-repeat: repeat, no-repeat;
-  background-size: 1920px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  height: 100%;
-  list-style: none;
-  margin: 0;
-  overflow: auto;
-  padding: 8px 8px 4px;
-  width: 100%;
+    background-color: var(--mm-accent-deep, #230606);
+    background-image:
+        radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(
+            165deg,
+            var(--mm-accent-dark, #8b0502) 0%,
+            var(--mm-accent-deep, #230606) 100%
+        );
+    background-size:
+        12px 12px,
+        100% 100%;
+    background-position:
+        0 0,
+        top center;
+    background-repeat: repeat, no-repeat;
+    background-size: 1920px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    height: 100%;
+    list-style: none;
+    margin: 0;
+    overflow: auto;
+    padding: 8px 8px 4px;
+    width: 100%;
 }
 
 .mmrpg-ul {
-  font-size: var(--font-size-16);
-  font-family: var(--font-h2);
+    font-size: var(--font-size-16);
+    font-family: var(--font-h2);
 }
 
 .mm-item-list.-effects .mm-item > *,
 .mm-item-list.-effects .mm-item-header > * {
-  flex: 1 1 auto;
+    flex: 1 1 auto;
 }
 .mm-item-list.-effects .mm-item .item-controls,
 .mm-item-list.-effects .mm-item-header .item-controls {
-  flex: 0 0 auto;
+    flex: 0 0 auto;
 }
 .mm-item-list.-effects .mm-item-header > div > span {
-  background: var(--mm-accent, #e41d18);
-  border-radius: 18px;
-  display: inline-flex;
-  flex: 0 0 auto;
-  font-size: 10px;
-  height: 18px;
-  padding: 2px 4px;
-  text-align: center;
-  text-transform: uppercase;
+    background: var(--mm-accent, #e41d18);
+    border-radius: 18px;
+    display: inline-flex;
+    flex: 0 0 auto;
+    font-size: 10px;
+    height: 18px;
+    padding: 2px 4px;
+    text-align: center;
+    text-transform: uppercase;
 }
 .mm-item-list.-effects .mm-item-name {
-  align-items: center;
-  display: flex;
-  gap: 4px;
+    align-items: center;
+    display: flex;
+    gap: 4px;
 }
 .mm-item-list.-effects .mm-item-name img {
-  background: var(--mm-accent, #e41d18);
-  border: none;
-  height: 18px;
-  width: 18px;
+    background: var(--mm-accent, #e41d18);
+    border: none;
+    height: 18px;
+    width: 18px;
 }
 
 .mm-styled-field {
-  align-self: unset;
-  display: inline-grid;
-  flex: 0 0 auto;
-  position: relative;
+    align-self: unset;
+    display: inline-grid;
+    flex: 0 0 auto;
+    position: relative;
 }
 .mm-styled-field.-flex-relative {
-  flex: 1 1 auto;
+    flex: 1 1 auto;
 }
 .mm-styled-field.-sm .mm-styled-input input,
 .mm-styled-field.-sm .mm-styled-input select {
-  font-size: 12px;
-  padding: 2px 4px;
+    font-size: 12px;
+    padding: 2px 4px;
 }
 .mm-styled-field.-lg .mm-styled-input input,
 .mm-styled-field.-lg .mm-styled-input select {
-  font-size: 22px;
-  padding: 8px;
+    font-size: 22px;
+    padding: 8px;
 }
 .mm-styled-field.-fill {
-  width: 100%;
+    width: 100%;
 }
 .sheet .mm-styled-field.-img {
-  display: flex;
-  gap: 4px;
+    display: flex;
+    gap: 4px;
 }
 .sheet .mm-styled-field.-img .mm-styled-input {
-  flex: 1 1 auto;
+    flex: 1 1 auto;
 }
 .sheet .mm-styled-field.-img > img {
-  background: var(--mm-accent-dark, #8b0502);
-  border: none;
-  flex: 0 0 auto;
-  height: 49px;
-  margin: 0;
-  max-width: 100px;
+    background: var(--mm-accent-dark, #8b0502);
+    border: none;
+    flex: 0 0 auto;
+    height: 49px;
+    margin: 0;
+    max-width: 100px;
 }
 
 .mm-styled-label {
-  background: #fff2ec;
-  border-block-start: 2px solid var(--mm-accent, #e41d18);
-  bottom: -4px;
-  display: inline-flex;
-  font-size: 10px;
-  font-weight: 700;
-  margin: auto;
-  min-height: 15px;
-  padding: 0 2px;
-  position: relative;
-  text-transform: uppercase;
-  z-index: 1;
+    background: #fff2ec;
+    border-block-start: 2px solid var(--mm-accent, #e41d18);
+    bottom: -4px;
+    display: inline-flex;
+    font-size: 10px;
+    font-weight: 700;
+    margin: auto;
+    min-height: 15px;
+    padding: 0 2px;
+    position: relative;
+    text-transform: uppercase;
+    z-index: 1;
 }
 .mm-styled-label.-align-left {
-  margin-inline-start: 14px;
+    margin-inline-start: 14px;
 }
 .mm-styled-label.-align-left ~ .mm-styled-input {
-  text-align: left;
+    text-align: left;
 }
 .mm-styled-label.-align-right {
-  margin-inline-end: 14px;
+    margin-inline-end: 14px;
 }
 .mm-styled-label.-align-right ~ .mm-styled-input {
-  text-align: right;
+    text-align: right;
 }
-.mm-styled-label::before, .mm-styled-label::after {
-  background: #fff2ec;
-  border-inline-start: 2px solid var(--mm-accent, #e41d18);
-  content: "";
-  height: 15px;
-  position: absolute;
-  top: 0;
-  width: 8px;
+.mm-styled-label::before,
+.mm-styled-label::after {
+    background: #fff2ec;
+    border-inline-start: 2px solid var(--mm-accent, #e41d18);
+    content: '';
+    height: 15px;
+    position: absolute;
+    top: 0;
+    width: 8px;
 }
 .mm-styled-label::before {
-  left: -7px;
-  transform: rotate(45deg);
+    left: -7px;
+    transform: rotate(45deg);
 }
 .mm-styled-label::after {
-  right: -7px;
-  transform: rotate(135deg);
+    right: -7px;
+    transform: rotate(135deg);
 }
 .mm-styled-label ~ .mm-styled-input {
-  text-align: center;
+    text-align: center;
 }
 .mm-styled-label span {
-  position: relative;
-  z-index: 1;
+    position: relative;
+    z-index: 1;
 }
 
 .mm-styled-input {
-  background: var(--mm-accent, #e41d18);
-  border-radius: 2px;
-  min-height: 24px;
-  padding: 2px;
-  position: relative;
+    background: var(--mm-accent, #e41d18);
+    border-radius: 2px;
+    min-height: 24px;
+    padding: 2px;
+    position: relative;
 }
 .mm-styled-input.-no-bg::before {
-  display: none;
+    display: none;
 }
 .mm-styled-input::before {
-  background: #fff2ec;
-  border-radius: 2px;
-  bottom: 2px;
-  content: "";
-  left: 2px;
-  position: absolute;
-  right: 2px;
-  top: 2px;
+    background: #fff2ec;
+    border-radius: 2px;
+    bottom: 2px;
+    content: '';
+    left: 2px;
+    position: absolute;
+    right: 2px;
+    top: 2px;
 }
 .mm-styled-input > img {
-  position: relative;
-  z-index: 1;
+    position: relative;
+    z-index: 1;
 }
 .mm-styled-input > input,
 .mm-styled-input > select,
 .mm-styled-input .plain-text {
-  background: none;
-  border: none;
-  color: #000101;
-  font-size: 14px;
-  font-weight: 600;
-  height: auto;
-  padding: 4px 8px;
-  position: relative;
-  text-transform: uppercase;
-  width: 100%;
-  z-index: 1;
+    background: none;
+    border: none;
+    color: #000101;
+    font-size: 14px;
+    font-weight: 600;
+    height: auto;
+    padding: 4px 8px;
+    position: relative;
+    text-transform: uppercase;
+    width: 100%;
+    z-index: 1;
 }
 .mm-styled-input > input:focus,
 .mm-styled-input > select:focus,
 .mm-styled-input .plain-text:focus {
-  box-shadow: inset 0 0 0 2px var(--mm-accent, #e41d18), inset 0 0 0 3px white, 0 1px 2px 0 RGBA(0, 0, 0, 0.3);
-  text-shadow: none;
-  outline: none;
+    box-shadow:
+        inset 0 0 0 2px var(--mm-accent, #e41d18),
+        inset 0 0 0 3px white,
+        0 1px 2px 0 RGBA(0, 0, 0, 0.3);
+    text-shadow: none;
+    outline: none;
 }
-.mm-styled-input > input[type=checkbox] {
-  width: auto;
+.mm-styled-input > input[type='checkbox'] {
+    width: auto;
 }
 .mm-styled-input .editor {
-  background: #fff2ec;
-  z-index: 2;
+    background: #fff2ec;
+    z-index: 2;
 }
 .mm-styled-input .editor > .editor-content {
-  padding: 4px;
+    padding: 4px;
 }
 .mm-styled-input .editor-menu {
-  border-radius: 0;
+    border-radius: 0;
 }
 .mm-styled-input .editor-container {
-  min-height: 70px;
+    min-height: 70px;
 }
 
 .mm-label {
-  color: #575757;
-  flex: 0 0 auto;
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 1;
-  position: relative;
-  text-transform: uppercase;
-  z-index: 1;
+    color: #575757;
+    flex: 0 0 auto;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1;
+    position: relative;
+    text-transform: uppercase;
+    z-index: 1;
 }
 .mm-label.-sm {
-  font-size: 10px;
+    font-size: 10px;
 }
 
 .mm-input {
-  flex: 1 1 auto;
-  position: relative;
-  z-index: 1;
+    flex: 1 1 auto;
+    position: relative;
+    z-index: 1;
 }
 .mm-input.-lg {
-  font-size: 18px;
+    font-size: 18px;
 }
 .mm-input input {
-  background: none;
-  border: none;
-  color: #000101;
-  font-size: 14px;
-  font-weight: 600;
-  height: 100%;
-  padding: 0;
-  position: relative;
-  text-transform: uppercase;
-  width: 100%;
-  z-index: 1;
+    background: none;
+    border: none;
+    color: #000101;
+    font-size: 14px;
+    font-weight: 600;
+    height: 100%;
+    padding: 0;
+    position: relative;
+    text-transform: uppercase;
+    width: 100%;
+    z-index: 1;
 }
 .mm-input input:focus {
-  box-shadow: inset 0 0 0 2px var(--mm-accent, #e41d18), inset 0 0 0 3px white, 0 1px 2px 0 RGBA(0, 0, 0, 0.3);
-  text-shadow: none;
-  outline: none;
+    box-shadow:
+        inset 0 0 0 2px var(--mm-accent, #e41d18),
+        inset 0 0 0 3px white,
+        0 1px 2px 0 RGBA(0, 0, 0, 0.3);
+    text-shadow: none;
+    outline: none;
 }
 .mm-input .editor {
-  background: #fff2ec;
+    background: #fff2ec;
 }
 .mm-input .editor-menu {
-  border-radius: 0;
+    border-radius: 0;
 }
 .mm-input .editor-container {
-  min-height: 120px;
+    min-height: 120px;
 }
 
 .mm-item-list {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  list-style: none;
-  margin: 0;
-  padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
 }
 .mm-item-list .item-controls {
-  display: flex;
-  flex: 0 0 auto;
-  gap: 2px;
-  padding-inline-end: 16px;
-  padding-inline-start: 4px;
-  z-index: 1;
+    display: flex;
+    flex: 0 0 auto;
+    gap: 2px;
+    padding-inline-end: 16px;
+    padding-inline-start: 4px;
+    z-index: 1;
 }
 .mm-item-list .item-control {
-  align-items: center;
-  border-radius: 2px;
-  border: 1px solid var(--mm-accent, #e41d18);
-  display: flex;
-  height: 18px;
-  justify-content: center;
-  padding: 2px;
-  transition: all cubic-bezier(0.075, 0.82, 0.165, 1) 0.3s;
-  width: 18px;
+    align-items: center;
+    border-radius: 2px;
+    border: 1px solid var(--mm-accent, #e41d18);
+    display: flex;
+    height: 18px;
+    justify-content: center;
+    padding: 2px;
+    transition: all cubic-bezier(0.075, 0.82, 0.165, 1) 0.3s;
+    width: 18px;
 }
 
 .mm-item-header {
-  align-items: center;
-  color: white;
-  display: flex;
-  flex: 0 0 auto;
-  width: 100%;
+    align-items: center;
+    color: white;
+    display: flex;
+    flex: 0 0 auto;
+    width: 100%;
 }
 .mm-item-header > span {
-  background: var(--mm-accent, #e41d18);
-  border-radius: 18px;
-  display: inline-flex;
-  flex: 0 0 auto;
-  font-size: 10px;
-  height: 18px;
-  padding: 2px 4px;
-  text-align: center;
-  text-transform: uppercase;
+    background: var(--mm-accent, #e41d18);
+    border-radius: 18px;
+    display: inline-flex;
+    flex: 0 0 auto;
+    font-size: 10px;
+    height: 18px;
+    padding: 2px 4px;
+    text-align: center;
+    text-transform: uppercase;
 }
 .mm-item-header > hr {
-  border: none;
-  border-block-end: 1px solid var(--mm-accent, #e41d18);
+    border: none;
+    border-block-end: 1px solid var(--mm-accent, #e41d18);
 }
 .mm-item-header .item-controls {
-  padding: 0;
+    padding: 0;
 }
 .mm-item-header .item-control:hover {
-  background: var(--mm-accent, #e41d18);
-  color: white;
-  text-shadow: none;
+    background: var(--mm-accent, #e41d18);
+    color: white;
+    text-shadow: none;
 }
 
 .mm-item {
-  align-items: center;
-  background: var(--mm-accent, #e41d18);
-  clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0% 100%);
-  color: #000101;
-  display: flex;
-  font-size: 12px;
-  gap: 8px;
-  line-height: 1;
-  overflow: hidden;
-  position: relative;
-  width: 100%;
+    align-items: center;
+    background: var(--mm-accent, #e41d18);
+    clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0% 100%);
+    color: #000101;
+    display: flex;
+    font-size: 12px;
+    gap: 8px;
+    line-height: 1;
+    overflow: hidden;
+    position: relative;
+    width: 100%;
 }
 .mm-item::before {
-  background-color: #fff2ec;
-  bottom: 2px;
-  clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0% 100%);
-  content: "";
-  left: 2px;
-  position: absolute;
-  right: 2px;
-  top: 2px;
+    background-color: #fff2ec;
+    bottom: 2px;
+    clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0% 100%);
+    content: '';
+    left: 2px;
+    position: absolute;
+    right: 2px;
+    top: 2px;
 }
 .mm-item .item-control {
-  border-color: transparent;
+    border-color: transparent;
 }
 .mm-item .item-control:hover {
-  color: var(--mm-accent, #e41d18);
-  text-shadow: none;
+    color: var(--mm-accent, #e41d18);
+    text-shadow: none;
 }
 
 .mm-item-name {
-  flex: 1 1 auto;
-  font-weight: 600;
-  padding: 8px;
-  padding-inline-start: 16px;
-  position: relative;
-  text-transform: uppercase;
-  z-index: 1;
+    flex: 1 1 auto;
+    font-weight: 600;
+    padding: 8px;
+    padding-inline-start: 16px;
+    position: relative;
+    text-transform: uppercase;
+    z-index: 1;
 }
 .mm-item-name > a {
-  display: inline-flex;
-  flex-direction: column;
-  gap: 2px;
-  width: 100%;
+    display: inline-flex;
+    flex-direction: column;
+    gap: 2px;
+    width: 100%;
 }
 .mm-item-name > a span:nth-of-type(2) {
-  color: #575757;
-  font-size: 10px;
+    color: #575757;
+    font-size: 10px;
 }
 
 .mm-input-item {
-  position: relative;
-  z-index: 1;
+    position: relative;
+    z-index: 1;
 }
 .mm-input-item h4 {
-  color: #000101;
-  display: flex;
-  font-size: 12px;
-  font-weight: 600;
-  height: auto;
-  margin: 0;
-  padding: 2px 4px;
-  position: relative;
-  text-transform: uppercase;
-  width: 100%;
-  z-index: 1;
+    color: #000101;
+    display: flex;
+    font-size: 12px;
+    font-weight: 600;
+    height: auto;
+    margin: 0;
+    padding: 2px 4px;
+    position: relative;
+    text-transform: uppercase;
+    width: 100%;
+    z-index: 1;
 }
 .mm-input-item h4 > .rollable {
-  flex: 1 1 auto;
+    flex: 1 1 auto;
 }
 .mm-input-item h4 .item-control {
-  border-color: transparent;
+    border-color: transparent;
 }
 .mm-input-item h4 .item-control:hover {
-  color: var(--mm-accent, #e41d18);
-  text-shadow: none;
+    color: var(--mm-accent, #e41d18);
+    text-shadow: none;
 }
 
 .sheet nav.mm-tabs {
-  align-items: center;
-  background: var(--mm-accent, #e41d18);
-  border: none;
-  clip-path: polygon(0% 20px, 20px 0%, 100% 0%, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0% 100%);
-  display: flex;
-  flex: 0 0 auto;
-  justify-content: center;
-  margin: 0;
-  padding: 4px;
-  width: 100%;
+    align-items: center;
+    background: var(--mm-accent, #e41d18);
+    border: none;
+    clip-path: polygon(
+        0% 20px,
+        20px 0%,
+        100% 0%,
+        100% calc(100% - 20px),
+        calc(100% - 20px) 100%,
+        0% 100%
+    );
+    display: flex;
+    flex: 0 0 auto;
+    justify-content: center;
+    margin: 0;
+    padding: 4px;
+    width: 100%;
 }
 .sheet nav.mm-tabs.-two .item:nth-of-type(1) {
-  flex-basis: calc(50% + 16px);
-  margin-inline-end: -10px;
-  padding-inline-end: 16px;
-  clip-path: polygon(0% 20px, 20px 0%, 100% 0%, calc(100% - 16px) 100%, 0% 100%);
+    flex-basis: calc(50% + 16px);
+    margin-inline-end: -10px;
+    padding-inline-end: 16px;
+    clip-path: polygon(0% 20px, 20px 0%, 100% 0%, calc(100% - 16px) 100%, 0% 100%);
 }
 .sheet nav.mm-tabs.-two .item:nth-of-type(2) {
-  flex-basis: calc(50% + 16px);
-  margin-inline-start: -10px;
-  padding-inline-start: 16px;
-  clip-path: polygon(0% 100%, 16px 0%, 100% 0%, 100% calc(100% - 20px), calc(100% - 20px) 100%);
+    flex-basis: calc(50% + 16px);
+    margin-inline-start: -10px;
+    padding-inline-start: 16px;
+    clip-path: polygon(0% 100%, 16px 0%, 100% 0%, 100% calc(100% - 20px), calc(100% - 20px) 100%);
 }
 .sheet nav.mm-tabs.-three .item:nth-of-type(1) {
-  flex-basis: calc(33% + 16px);
-  margin-inline-end: -10px;
-  padding-inline-end: 16px;
-  clip-path: polygon(0% 20px, 20px 0%, 100% 0%, calc(100% - 16px) 100%, 0% 100%);
+    flex-basis: calc(33% + 16px);
+    margin-inline-end: -10px;
+    padding-inline-end: 16px;
+    clip-path: polygon(0% 20px, 20px 0%, 100% 0%, calc(100% - 16px) 100%, 0% 100%);
 }
 .sheet nav.mm-tabs.-three .item:nth-of-type(2) {
-  flex-basis: calc(33% + 6px);
-  clip-path: polygon(16px 0%, 100% 0%, calc(100% - 16px) 100%, 0% 100%);
+    flex-basis: calc(33% + 6px);
+    clip-path: polygon(16px 0%, 100% 0%, calc(100% - 16px) 100%, 0% 100%);
 }
 .sheet nav.mm-tabs.-three .item:nth-of-type(3) {
-  flex-basis: calc(33% + 16px);
-  margin-inline-start: -10px;
-  padding-inline-start: 16px;
-  clip-path: polygon(0% 100%, 16px 0%, 100% 0%, 100% calc(100% - 20px), calc(100% - 20px) 100%);
+    flex-basis: calc(33% + 16px);
+    margin-inline-start: -10px;
+    padding-inline-start: 16px;
+    clip-path: polygon(0% 100%, 16px 0%, 100% 0%, 100% calc(100% - 20px), calc(100% - 20px) 100%);
 }
 .sheet nav.mm-tabs .sheet-tabs-wrapper {
-  display: flex;
-  width: 100%;
+    display: flex;
+    width: 100%;
 }
 .sheet nav.mm-tabs .item {
-  align-items: center;
-  background: var(--mm-accent-dark, #8b0502);
-  box-shadow: none;
-  color: white;
-  display: flex;
-  font-family: "Roboto Condensed", sans-serif;
-  font-size: 16px;
-  font-weight: 600;
-  height: 36px;
-  justify-content: center;
-  text-shadow: none;
-  text-transform: uppercase;
+    align-items: center;
+    background: var(--mm-accent-dark, #8b0502);
+    box-shadow: none;
+    color: white;
+    display: flex;
+    font-family: 'Roboto Condensed', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    height: 36px;
+    justify-content: center;
+    text-shadow: none;
+    text-transform: uppercase;
 }
 .sheet nav.mm-tabs .item.active {
-  background: white;
-  color: var(--mm-accent, #e41d18);
+    background: white;
+    color: var(--mm-accent, #e41d18);
 }
 
 .marvel-multiverse.sheet .window-content {
-  background-position: top -360px center;
-  background-repeat: no-repeat;
-  background-size: 2800px;
-  background-image: url("../assets/ui/mm-heroes-background.jpg");
-  color: #000101;
-  font-family: "Roboto Slab", sans-serif;
+    background-position: top -360px center;
+    background-repeat: no-repeat;
+    background-size: 2800px;
+    background-image: url('../assets/ui/mm-heroes-background.jpg');
+    color: #000101;
+    font-family: 'Roboto Slab', sans-serif;
 }
 
 .marvel-multiverse.sheet .window-content > form {
-  gap: 8px;
+    gap: 8px;
 }
 
 .marvel-multiverse.sheet.actor .mm-hero-portrait-block {
-  align-items: center;
-  display: flex;
-  flex: 0 0 auto;
-  height: 210px;
-  justify-content: center;
-  position: relative;
+    align-items: center;
+    display: flex;
+    flex: 0 0 auto;
+    height: 210px;
+    justify-content: center;
+    position: relative;
 }
 
 .marvel-multiverse.sheet.actor .mm-npc-portrait-block {
-  align-items: center;
-  display: flex;
-  flex: 0 0 auto;
-  height: 260px;
-  justify-content: center;
-  position: relative;
+    align-items: center;
+    display: flex;
+    flex: 0 0 auto;
+    height: 260px;
+    justify-content: center;
+    position: relative;
 }
 
 .marvel-multiverse.sheet.actor .mm-hero-portrait {
-  align-items: center;
-  background: var(--mm-accent, #e41d18);
-  clip-path: polygon(0 0, 70% 0%, 100% 30%, 100% 100%, 100% 100%, 30% 100%, 0% 70%, 0 0);
-  display: flex;
-  height: 90%;
-  justify-content: center;
-  position: relative;
-  width: 90%;
+    align-items: center;
+    background: var(--mm-accent, #e41d18);
+    clip-path: polygon(0 0, 70% 0%, 100% 30%, 100% 100%, 100% 100%, 30% 100%, 0% 70%, 0 0);
+    display: flex;
+    height: 90%;
+    justify-content: center;
+    position: relative;
+    width: 90%;
 }
 
 .marvel-multiverse.sheet.actor .mm-hero-portrait img {
-  border-radius: 2px;
-  border: none;
-  flex: 0 0 auto;
-  height: auto;
-  margin: 0;
-  max-height: 100%;
-  max-width: 100%;
-  position: relative;
-  z-index: 1;
+    border-radius: 2px;
+    border: none;
+    flex: 0 0 auto;
+    height: auto;
+    margin: 0;
+    max-height: 100%;
+    max-width: 100%;
+    position: relative;
+    z-index: 1;
 }
 
 .marvel-multiverse.sheet.actor .mm-karma-block {
-  align-items: center;
-  background: var(--mm-accent, #e41d18);
-  bottom: -4px;
-  clip-path: polygon(0% 0%, 100% 0%, 100% 7px, calc(100% - 5px) 12px, calc(100% - 5px) calc(100% - 12px), 100% calc(100% - 7px), 100% 100%, 0% 100%, 0% calc(100% - 7px), 5px calc(100% - 12px), 5px 12px, 0% 7px);
-  display: flex;
-  flex-direction: column;
-  flex: 0 0 70px;
-  height: 60px;
-  margin: 0;
-  padding: 4px 2px;
-  position: absolute;
-  right: 0;
-  text-align: center;
-  width: 70px;
+    align-items: center;
+    background: var(--mm-accent, #e41d18);
+    bottom: -4px;
+    clip-path: polygon(
+        0% 0%,
+        100% 0%,
+        100% 7px,
+        calc(100% - 5px) 12px,
+        calc(100% - 5px) calc(100% - 12px),
+        100% calc(100% - 7px),
+        100% 100%,
+        0% 100%,
+        0% calc(100% - 7px),
+        5px calc(100% - 12px),
+        5px 12px,
+        0% 7px
+    );
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 70px;
+    height: 60px;
+    margin: 0;
+    padding: 4px 2px;
+    position: absolute;
+    right: 0;
+    text-align: center;
+    width: 70px;
 }
 
 .marvel-multiverse.sheet.actor .mm-karma-block::before {
-  background: #fff2ec;
-  bottom: 2px;
-  clip-path: polygon(0% 0%, 100% 0%, 100% 5px, calc(100% - 5px) 10px, calc(100% - 5px) calc(100% - 10px), 100% calc(100% - 5px), 100% 100%, 0% 100%, 0% calc(100% - 5px), 5px calc(100% - 10px), 5px 10px, 0% 5px);
-  content: "";
-  left: 3px;
-  position: absolute;
-  right: 3px;
-  top: 2px;
+    background: #fff2ec;
+    bottom: 2px;
+    clip-path: polygon(
+        0% 0%,
+        100% 0%,
+        100% 5px,
+        calc(100% - 5px) 10px,
+        calc(100% - 5px) calc(100% - 10px),
+        100% calc(100% - 5px),
+        100% 100%,
+        0% 100%,
+        0% calc(100% - 5px),
+        5px calc(100% - 10px),
+        5px 10px,
+        0% 5px
+    );
+    content: '';
+    left: 3px;
+    position: absolute;
+    right: 3px;
+    top: 2px;
 }
 
 .marvel-multiverse.sheet.actor .mm-karma-block input {
-  font-size: 28px;
-  width: 50%;
+    font-size: 28px;
+    width: 50%;
 }
 
 .marvel-multiverse.sheet.actor .mm-rank-block {
-  align-items: center;
-  background: var(--mm-accent, #e41d18);
-  clip-path: polygon(12px 0%, calc(100% - 12px) 0%, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0% calc(100% - 12px), 0% 12px);
-  display: flex;
-  flex-direction: column;
-  flex: 0 0 60px;
-  height: 60px;
-  left: 0;
-  margin: 0;
-  padding: 4px 2px;
-  position: absolute;
-  text-align: center;
-  top: 4px;
-  width: 60px;
+    align-items: center;
+    background: var(--mm-accent, #e41d18);
+    clip-path: polygon(
+        12px 0%,
+        calc(100% - 12px) 0%,
+        100% 12px,
+        100% calc(100% - 12px),
+        calc(100% - 12px) 100%,
+        12px 100%,
+        0% calc(100% - 12px),
+        0% 12px
+    );
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 60px;
+    height: 60px;
+    left: 0;
+    margin: 0;
+    padding: 4px 2px;
+    position: absolute;
+    text-align: center;
+    top: 4px;
+    width: 60px;
 }
 
 .marvel-multiverse.sheet.actor .mm-rank-block::before {
-  background: #fff2ec;
-  bottom: 2px;
-  clip-path: polygon(12px 0%, calc(100% - 12px) 0%, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0% calc(100% - 12px), 0% 12px);
-  content: "";
-  left: 2px;
-  position: absolute;
-  right: 3px;
-  top: 2px;
+    background: #fff2ec;
+    bottom: 2px;
+    clip-path: polygon(
+        12px 0%,
+        calc(100% - 12px) 0%,
+        100% 12px,
+        100% calc(100% - 12px),
+        calc(100% - 12px) 100%,
+        12px 100%,
+        0% calc(100% - 12px),
+        0% 12px
+    );
+    content: '';
+    left: 2px;
+    position: absolute;
+    right: 3px;
+    top: 2px;
 }
 
 .marvel-multiverse.sheet.actor .mm-rank-block input {
-  font-size: 28px;
-  width: 50%;
+    font-size: 28px;
+    width: 50%;
 }
 
-.marvel-multiverse.sheet.actor .mm-npchealth-block, .marvel-multiverse.sheet.actor .mm-npcfocus-block {
-  align-items: center;
-  background: var(--mm-accent, #e41d18);
-  bottom: -20px;
-  clip-path: polygon(12px 0%, calc(100% - 12px) 0%, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0% calc(100% - 12px), 0% 12px);
-  display: flex;
-  flex-direction: row;
-  flex: 0 0 70px;
-  margin: 0;
-  padding: 4px 2px;
-  position: absolute;
-  text-align: center;
-  height: 60px;
+.marvel-multiverse.sheet.actor .mm-npchealth-block,
+.marvel-multiverse.sheet.actor .mm-npcfocus-block {
+    align-items: center;
+    background: var(--mm-accent, #e41d18);
+    bottom: -20px;
+    clip-path: polygon(
+        12px 0%,
+        calc(100% - 12px) 0%,
+        100% 12px,
+        100% calc(100% - 12px),
+        calc(100% - 12px) 100%,
+        12px 100%,
+        0% calc(100% - 12px),
+        0% 12px
+    );
+    display: flex;
+    flex-direction: row;
+    flex: 0 0 70px;
+    margin: 0;
+    padding: 4px 2px;
+    position: absolute;
+    text-align: center;
+    height: 60px;
 }
 
-.marvel-multiverse.sheet.actor .mm-npchealth-block::before, .marvel-multiverse.sheet.actor .mm-npcfocus-block::before {
-  background: #fff2ec;
-  clip-path: polygon(12px 0%, calc(100% - 12px) 0%, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0% calc(100% - 12px), 0% 12px);
-  content: "";
-  left: 3px;
-  position: absolute;
-  right: 3px;
+.marvel-multiverse.sheet.actor .mm-npchealth-block::before,
+.marvel-multiverse.sheet.actor .mm-npcfocus-block::before {
+    background: #fff2ec;
+    clip-path: polygon(
+        12px 0%,
+        calc(100% - 12px) 0%,
+        100% 12px,
+        100% calc(100% - 12px),
+        calc(100% - 12px) 100%,
+        12px 100%,
+        0% calc(100% - 12px),
+        0% 12px
+    );
+    content: '';
+    left: 3px;
+    position: absolute;
+    right: 3px;
 }
 
-.marvel-multiverse.sheet.actor .mm-npchealth-block .mm-stat-block, .marvel-multiverse.sheet.actor .mm-npcfocus-block .mm-stat-block {
-  padding-inline-end: unset;
-  min-height: unset;
+.marvel-multiverse.sheet.actor .mm-npchealth-block .mm-stat-block,
+.marvel-multiverse.sheet.actor .mm-npcfocus-block .mm-stat-block {
+    padding-inline-end: unset;
+    min-height: unset;
 }
 
-.marvel-multiverse.sheet.actor .mm-npchealth-block .mm-stat-block .mm-input, .marvel-multiverse.sheet.actor .mm-npcfocus-block .mm-stat-block .mm-input {
-  font-size: 14px;
-  padding: 0px 6px 0px 0px;
-  width: 85px;
+.marvel-multiverse.sheet.actor .mm-npchealth-block .mm-stat-block .mm-input,
+.marvel-multiverse.sheet.actor .mm-npcfocus-block .mm-stat-block .mm-input {
+    font-size: 14px;
+    padding: 0px 6px 0px 0px;
+    width: 85px;
 }
 
-.marvel-multiverse.sheet.actor .mm-npchealth-block .mm-stat-block .mm-input input, .marvel-multiverse.sheet.actor .mm-npchealth-block .mm-stat-block .mm-input span, .marvel-multiverse.sheet.actor .mm-npcfocus-block .mm-stat-block .mm-input input, .marvel-multiverse.sheet.actor .mm-npcfocus-block .mm-stat-block .mm-input span {
-  width: 30%;
+.marvel-multiverse.sheet.actor .mm-npchealth-block .mm-stat-block .mm-input input,
+.marvel-multiverse.sheet.actor .mm-npchealth-block .mm-stat-block .mm-input span,
+.marvel-multiverse.sheet.actor .mm-npcfocus-block .mm-stat-block .mm-input input,
+.marvel-multiverse.sheet.actor .mm-npcfocus-block .mm-stat-block .mm-input span {
+    width: 30%;
 }
 
 .marvel-multiverse.sheet.actor .mm-npchealth-block {
-  left: 2px;
+    left: 2px;
 }
 
 .marvel-multiverse.sheet.actor .mm-npcfocus-block {
-  right: 2px;
+    right: 2px;
 }
 
 .marvel-multiverse.sheet.actor .mm-damage-block .mm-damage-rows li {
-  align-items: center;
-  color: white;
-  display: flex;
-  padding: 0 8px;
-  position: relative;
-  z-index: 1;
+    align-items: center;
+    color: white;
+    display: flex;
+    padding: 0 8px;
+    position: relative;
+    z-index: 1;
 }
 
 .marvel-multiverse.sheet.actor .mm-damage-block .mm-damage-rows li > * {
-  display: inline-flex;
-  flex: 1 1 25%;
-  justify-content: center;
+    display: inline-flex;
+    flex: 1 1 25%;
+    justify-content: center;
 }
 
 .marvel-multiverse.sheet.actor .mm-damage-block .mm-damage-rows li > *:first-chld {
-  flex: 0 0 auto;
+    flex: 0 0 auto;
 }
 
 .marvel-multiverse.sheet.actor .mm-damage-block .mm-damage-rows li > span {
-  flex: 0 0 auto;
-  padding: 0 8px;
+    flex: 0 0 auto;
+    padding: 0 8px;
 }
 
 .marvel-multiverse.sheet.actor .mm-damage-block .mm-damage-rows h6 {
-  color: white;
-  flex: 0 0 auto;
-  font-size: 10px;
-  font-weight: 600;
-  margin: 0;
-  transform: rotate(-90deg);
-  width: 24px;
+    color: white;
+    flex: 0 0 auto;
+    font-size: 10px;
+    font-weight: 600;
+    margin: 0;
+    transform: rotate(-90deg);
+    width: 24px;
 }
 
 .marvel-multiverse.sheet.actor .mm-damage-block .mm-damage-multiply,
 .marvel-multiverse.sheet.actor .mm-damage-block .mm-damage-addition {
-  align-items: center;
-  background: #fff2ec;
-  border: 2px solid black;
-  color: #000101;
-  display: flex;
-  font-size: 18px;
-  font-weight: 600;
-  gap: 3px;
-  height: 36px;
-  justify-content: center;
-  line-height: 1;
-  padding: 4px 8px;
-  position: relative;
+    align-items: center;
+    background: #fff2ec;
+    border: 2px solid black;
+    color: #000101;
+    display: flex;
+    font-size: 18px;
+    font-weight: 600;
+    gap: 3px;
+    height: 36px;
+    justify-content: center;
+    line-height: 1;
+    padding: 4px 8px;
+    position: relative;
 }
 
 .marvel-multiverse.sheet.actor .mm-damage-block .mm-damage-multiply > *,
 .marvel-multiverse.sheet.actor .mm-damage-block .mm-damage-addition > * {
-  display: inline-flex;
+    display: inline-flex;
 }
 
 .marvel-multiverse.sheet.actor .mm-damage-block .mm-damage-multiply img,
 .marvel-multiverse.sheet.actor .mm-damage-block .mm-damage-addition img {
-  border: none;
-  flex: initial;
-  height: auto;
-  margin: 0;
-  max-height: 100%;
+    border: none;
+    flex: initial;
+    height: auto;
+    margin: 0;
+    max-height: 100%;
 }
 
-.marvel-multiverse.sheet.actor .mm-damage-block .mm-damage-multiply::before, .marvel-multiverse.sheet.actor .mm-damage-block .mm-damage-multiply::after {
-  align-items: center;
-  bottom: 0;
-  color: #000101;
-  display: flex;
-  font-size: 28px;
-  font-weight: 400;
-  position: absolute;
-  top: 0;
+.marvel-multiverse.sheet.actor .mm-damage-block .mm-damage-multiply::before,
+.marvel-multiverse.sheet.actor .mm-damage-block .mm-damage-multiply::after {
+    align-items: center;
+    bottom: 0;
+    color: #000101;
+    display: flex;
+    font-size: 28px;
+    font-weight: 400;
+    position: absolute;
+    top: 0;
 }
 
 .marvel-multiverse.sheet.actor .mm-damage-block .mm-damage-multiply::before {
-  content: "[";
-  left: -1px;
+    content: '[';
+    left: -1px;
 }
 
 .marvel-multiverse.sheet.actor .mm-damage-block .mm-damage-multiply::after {
-  content: "]";
-  right: -1px;
+    content: ']';
+    right: -1px;
 }
 
 .marvel-multiverse.sheet.actor .mm-stat-block {
-  align-items: center;
-  background: var(--mm-accent, #e41d18);
-  clip-path: polygon(8px 0%, calc(100% - 8px) 0%, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0% calc(100% - 8px), 0% 8px);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  min-height: 90px;
-  padding: 8px 4px;
-  padding-inline-end: 72px;
-  position: relative;
-  text-align: center;
-  width: 100%;
+    align-items: center;
+    background: var(--mm-accent, #e41d18);
+    clip-path: polygon(
+        8px 0%,
+        calc(100% - 8px) 0%,
+        100% 8px,
+        100% calc(100% - 8px),
+        calc(100% - 8px) 100%,
+        8px 100%,
+        0% calc(100% - 8px),
+        0% 8px
+    );
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 90px;
+    padding: 8px 4px;
+    padding-inline-end: 72px;
+    position: relative;
+    text-align: center;
+    width: 100%;
 }
 
 .marvel-multiverse.sheet.actor .mm-stat-block.-focus {
-  background: #0088cd;
+    background: #0088cd;
 }
 
 .marvel-multiverse.sheet.actor .mm-stat-block.-focus ~ .mm-dr-block {
-  background: #00599e;
+    background: #00599e;
 }
 
 .marvel-multiverse.sheet.actor .mm-stat-block.npc {
-  padding-inline-end: none;
+    padding-inline-end: none;
 }
 
 .marvel-multiverse.sheet.actor .mm-stat-block::before {
-  background: #fff2ec;
-  bottom: 2px;
-  clip-path: polygon(8px 0%, calc(100% - 8px) 0%, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0% calc(100% - 8px), 0% 8px);
-  content: "";
-  left: 2px;
-  position: absolute;
-  right: 3px;
-  top: 3px;
+    background: #fff2ec;
+    bottom: 2px;
+    clip-path: polygon(
+        8px 0%,
+        calc(100% - 8px) 0%,
+        100% 8px,
+        100% calc(100% - 8px),
+        calc(100% - 8px) 100%,
+        8px 100%,
+        0% calc(100% - 8px),
+        0% 8px
+    );
+    content: '';
+    left: 2px;
+    position: absolute;
+    right: 3px;
+    top: 3px;
 }
 
 .marvel-multiverse.sheet.actor .mm-stat-block hr {
-  border: none;
-  border-block-end: 1px solid #000101;
-  margin: 0;
-  width: 100%;
+    border: none;
+    border-block-end: 1px solid #000101;
+    margin: 0;
+    width: 100%;
 }
 
 .marvel-multiverse.sheet.actor .mm-stat-block .mm-input {
-  align-items: center;
-  display: inline-flex;
-  font-size: 20px;
-  justify-content: end;
+    align-items: center;
+    display: inline-flex;
+    font-size: 20px;
+    justify-content: end;
 }
 
 .marvel-multiverse.sheet.actor .mm-stat-block .mm-input input {
-  font-size: inherit;
-  height: 24px;
-  max-width: 40px;
-  width: auto;
+    font-size: inherit;
+    height: 24px;
+    max-width: 40px;
+    width: auto;
 }
 
 .marvel-multiverse.sheet.actor .mm-stat-corner-block {
-  background: var(--mm-accent-dark, #8b0502);
-  clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 12px 100%, 0% calc(100% - 12px));
-  display: flex;
-  flex-direction: column;
-  height: 54px;
-  justify-content: center;
-  padding: 4px 2px;
-  position: absolute;
-  right: -2px;
-  text-align: center;
-  top: -4px;
-  width: 72px;
+    background: var(--mm-accent-dark, #8b0502);
+    clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 12px 100%, 0% calc(100% - 12px));
+    display: flex;
+    flex-direction: column;
+    height: 54px;
+    justify-content: center;
+    padding: 4px 2px;
+    position: absolute;
+    right: -2px;
+    text-align: center;
+    top: -4px;
+    width: 72px;
 }
 
 .marvel-multiverse.sheet.actor .mm-stat-corner-block::before {
-  background: white;
-  bottom: 2px;
-  clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 12px 100%, 0% calc(100% - 12px));
-  content: "";
-  left: 2px;
-  position: absolute;
-  right: 2px;
-  top: 2px;
+    background: white;
+    bottom: 2px;
+    clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 12px 100%, 0% calc(100% - 12px));
+    content: '';
+    left: 2px;
+    position: absolute;
+    right: 2px;
+    top: 2px;
 }
 
 .marvel-multiverse.sheet.actor .mm-stat-corner-block .mm-input {
-  align-items: center;
-  display: flex;
-  font-size: 20px;
-  justify-content: center;
-  line-height: 1;
+    align-items: center;
+    display: flex;
+    font-size: 20px;
+    justify-content: center;
+    line-height: 1;
 }
 
 .marvel-multiverse.sheet.actor .mm-speed-fields {
-  align-self: unset;
-  display: inline-flex;
-  flex-direction: column;
-  font-size: 11px;
-  height: 100%;
-  justify-content: end;
-  line-height: 1.15;
-  padding-block-start: 1px;
-  padding-inline-start: 4px;
-  text-align: left;
-  width: 120%;
-  z-index: 1;
+    align-self: unset;
+    display: inline-flex;
+    flex-direction: column;
+    font-size: 11px;
+    height: 100%;
+    justify-content: end;
+    line-height: 1.15;
+    padding-block-start: 1px;
+    padding-inline-start: 4px;
+    text-align: left;
+    width: 120%;
+    z-index: 1;
 }
 
 .marvel-multiverse.sheet.actor .mm-speed-fields .flexrow {
-  overflow: hidden;
+    overflow: hidden;
 }
 
 .marvel-multiverse.sheet.actor .mm-speed-fields span {
-  display: inline-block;
-  overflow: hidden;
+    display: inline-block;
+    overflow: hidden;
 }
 
 .marvel-multiverse.sheet.actor .mm-speed-fields span:first-child {
-  flex: 0 0 auto;
-  max-width: 84px;
-  white-space: nowrap;
+    flex: 0 0 auto;
+    max-width: 84px;
+    white-space: nowrap;
 }
 
 .marvel-multiverse.sheet.actor .mm-abilities-block .mm-ability-rows::before {
-  background: #fff2ec;
-  bottom: 4px;
-  content: "";
-  position: absolute;
-  right: 4px;
-  top: 31px;
-  width: 25%;
+    background: #fff2ec;
+    bottom: 4px;
+    content: '';
+    position: absolute;
+    right: 4px;
+    top: 31px;
+    width: 25%;
 }
 
 .marvel-multiverse.sheet.actor .mm-abilities-block .mm-ability-rows li {
-  display: flex;
-  z-index: 1;
+    display: flex;
+    z-index: 1;
 }
 
 .marvel-multiverse.sheet.actor .mm-abilities-block .mm-ability-rows li:first-of-type {
-  font-size: 10px;
-  font-weight: 600;
-  text-transform: uppercase;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
 }
 
-.marvel-multiverse.sheet.actor .mm-abilities-block .mm-ability-rows li:first-of-type div:nth-of-type(4) {
-  color: #000101;
+.marvel-multiverse.sheet.actor
+    .mm-abilities-block
+    .mm-ability-rows
+    li:first-of-type
+    div:nth-of-type(4) {
+    color: #000101;
 }
 
 .marvel-multiverse.sheet.actor .mm-abilities-block .mm-ability-rows li > div {
-  align-items: flex-end;
-  color: white;
-  display: inline-flex;
-  flex: 1 1 25%;
-  justify-content: center;
-  text-align: center;
+    align-items: flex-end;
+    color: white;
+    display: inline-flex;
+    flex: 1 1 25%;
+    justify-content: center;
+    text-align: center;
 }
 
 .marvel-multiverse.sheet.actor .mm-abilities-block .mm-ability-rows li > div:first-child {
-  justify-content: start;
-  text-align: start;
+    justify-content: start;
+    text-align: start;
 }
 
 .marvel-multiverse.sheet.actor .mm-abilities-block .mm-ability-rows li > div.mm-ability-name {
-  align-items: center;
+    align-items: center;
 }
 
 .marvel-multiverse.sheet.actor .mm-abilities-block .mm-ability-rows li > div.mm-npc-ability-name {
-  align-items: center;
-  min-width: 5em;
+    align-items: center;
+    min-width: 5em;
 }
 
 .marvel-multiverse.sheet.actor .mm-abilities-block .mm-ability-rows li > div > div,
 .marvel-multiverse.sheet.actor .mm-abilities-block .mm-ability-rows li > div > input {
-  align-items: center;
-  background: #fff2ec;
-  border: 2px solid black;
-  color: #000101;
-  display: flex;
-  font-size: 18px;
-  font-weight: 600;
-  height: 28px;
-  justify-content: center;
-  line-height: 1;
-  min-width: initial;
-  padding: 0;
-  width: 54px;
+    align-items: center;
+    background: #fff2ec;
+    border: 2px solid black;
+    color: #000101;
+    display: flex;
+    font-size: 18px;
+    font-weight: 600;
+    height: 28px;
+    justify-content: center;
+    line-height: 1;
+    min-width: initial;
+    padding: 0;
+    width: 54px;
 }
 
 .marvel-multiverse.sheet.actor .mm-abilities-block .mm-ability-rows li > div > span {
-  align-items: center;
-  background: var(--mm-accent-dark, #8b0502);
-  clip-path: polygon(8px 0%, calc(100% - 8px) 0%, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0% calc(100% - 8px), 0% 8px);
-  color: white;
-  display: flex;
-  font-size: 18px;
-  font-weight: 600;
-  height: 28px;
-  justify-content: center;
-  line-height: 1;
-  min-width: initial;
-  padding: 0;
-  transition: all cubic-bezier(0.075, 0.82, 0.165, 1) 0.3s;
-  width: 54px;
+    align-items: center;
+    background: var(--mm-accent-dark, #8b0502);
+    clip-path: polygon(
+        8px 0%,
+        calc(100% - 8px) 0%,
+        100% 8px,
+        100% calc(100% - 8px),
+        calc(100% - 8px) 100%,
+        8px 100%,
+        0% calc(100% - 8px),
+        0% 8px
+    );
+    color: white;
+    display: flex;
+    font-size: 18px;
+    font-weight: 600;
+    height: 28px;
+    justify-content: center;
+    line-height: 1;
+    min-width: initial;
+    padding: 0;
+    transition: all cubic-bezier(0.075, 0.82, 0.165, 1) 0.3s;
+    width: 54px;
 }
 
 .marvel-multiverse.sheet.actor .mm-abilities-block .mm-ability-rows li > div > span:hover {
-  background: white;
+    background: white;
 }
 
 .marvel-multiverse.sheet.actor .mm-abilities-block .mm-ability-name {
-  color: white;
-  font-size: 18px;
-  padding-inline-start: 8px;
-  transition: all cubic-bezier(0.075, 0.82, 0.165, 1) 0.3s;
+    color: white;
+    font-size: 18px;
+    padding-inline-start: 8px;
+    transition: all cubic-bezier(0.075, 0.82, 0.165, 1) 0.3s;
 }
 
 .marvel-multiverse.sheet.actor .mm-abilities-block .mm-ability-name:hover {
-  background: var(--mm-accent, #e41d18);
-  color: white !important;
+    background: var(--mm-accent, #e41d18);
+    color: white !important;
 }
 
 .marvel-multiverse.sheet.actor .mm-bio-block {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  height: 100%;
-  overflow: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    height: 100%;
+    overflow: auto;
 }
 
 .marvel-multiverse.sheet.actor .window-content {
-  min-width: 690px;
-  overflow-x: auto;
-  overflow-y: auto;
+    min-width: 690px;
+    overflow-x: auto;
+    overflow-y: auto;
 }
 
 .marvel-multiverse.sheet.item .window-content {
-  overflow-y: auto;
+    overflow-y: auto;
 }
 
 .marvel-multiverse.sheet.actor .window-content > form {
-  height: 100%;
+    height: 100%;
 }
 
 .marvel-multiverse.sheet.actor .sheet-header {
-  flex: 0 0 auto;
-  display: block;
+    flex: 0 0 auto;
+    display: block;
 }
 
 .marvel-multiverse.sheet.actor .sheet-header .header-fields .flexrow .flexcol:first-child {
-  flex: 0 0 210px;
+    flex: 0 0 210px;
 }
 
 .marvel-multiverse.sheet.actor .sheet-header .team-maneuver select:first-child {
-  width: 9em;
-  float: left;
+    width: 9em;
+    float: left;
 }
 
 .marvel-multiverse.sheet.actor .sheet-header .team-maneuver select:last-child {
-  width: 1em;
-  float: right;
+    width: 1em;
+    float: right;
 }
 
 .marvel-multiverse.sheet.actor .sheet-body {
-  overflow: visible;
+    overflow: visible;
 }
 
 .marvel-multiverse.sheet.actor .sheet-body .tab[data-tab],
 .marvel-multiverse.sheet.actor .sheet-body .tab[data-tab] > .flexrow {
-  height: auto;
+    height: auto;
 }
 
 .marvel-multiverse.sheet.actor .rollable {
-  cursor: pointer;
-  transition: all cubic-bezier(0.075, 0.82, 0.165, 1) 0.3s;
+    cursor: pointer;
+    transition: all cubic-bezier(0.075, 0.82, 0.165, 1) 0.3s;
 }
 
 .marvel-multiverse.sheet.actor .rollable:hover {
-  box-shadow: none;
-  color: var(--mm-accent, #e41d18) !important;
-  text-shadow: none;
+    box-shadow: none;
+    color: var(--mm-accent, #e41d18) !important;
+    text-shadow: none;
 }
 
 .marvel-multiverse.sheet.actor .mm-styled-container.mm-damage-block .mm-styled-container-body {
-  justify-content: space-evenly;
-  padding: 8px 0;
+    justify-content: space-evenly;
+    padding: 8px 0;
 }
 
 .marvel-multiverse.sheet.actor .mm-styled-container.mm-abilities-block .mm-styled-container-body {
-  padding: 8px 0;
-  overflow: initial;
+    padding: 8px 0;
+    overflow: initial;
 }
 
 .marvel-multiverse.sheet.actor .mm-styled-container.mm-powers-block {
-  flex: 1 1 50%;
-  height: 100%;
+    flex: 1 1 50%;
+    height: 100%;
 }
 
 .marvel-multiverse.sheet.actor .mm-styled-container.mm-powers-block .mm-styled-container-body {
-  padding-block-start: 0;
+    padding-block-start: 0;
 }
 
-.marvel-multiverse.sheet.actor .mm-styled-container.mm-powers-block .mm-styled-container-body > .mm-styled-field {
-  background: var(--mm-accent-dark, #8b0502);
-  padding: 8px 0;
-  position: sticky;
-  top: 0;
-  width: 100%;
-  z-index: 2;
+.marvel-multiverse.sheet.actor
+    .mm-styled-container.mm-powers-block
+    .mm-styled-container-body
+    > .mm-styled-field {
+    background: var(--mm-accent-dark, #8b0502);
+    padding: 8px 0;
+    position: sticky;
+    top: 0;
+    width: 100%;
+    z-index: 2;
 }
 
 .marvel-multiverse.sheet.actor .mm-powers-traits-row {
-  align-items: flex-start;
+    align-items: flex-start;
 }
 
 .marvel-multiverse.sheet.actor .mm-styled-container.mm-traitstags-block {
-  flex: 1 1 50%;
-  height: auto;
+    flex: 1 1 50%;
+    height: auto;
 }
 
 .marvel-multiverse.sheet.actor .mm-styled-container.mm-gear-block {
-  height: 100%;
+    height: 100%;
 }
 
 .marvel-multiverse.sheet.item .window-content > form {
-  display: flex;
-  flex-direction: column;
+    display: flex;
+    flex-direction: column;
 }
 
 /* -------------------------------------------- */
@@ -1545,153 +1686,171 @@
 
 .marvel-multiverse .window-content .mm-ability-name,
 .marvel-multiverse .window-content .mm-npc-ability-name {
-  white-space: nowrap;
-  font-size: 14px;
+    white-space: nowrap;
+    font-size: 14px;
 }
 
-.marvel-multiverse .window-content .mm-ability-rows input[type="number"] {
-  text-align: center;
-  font-weight: 700;
+.marvel-multiverse .window-content .mm-ability-rows input[type='number'] {
+    text-align: center;
+    font-weight: 700;
 }
 
 .marvel-multiverse .window-content .mm-damage-rows h6 {
-  text-transform: uppercase;
-  white-space: nowrap;
+    text-transform: uppercase;
+    white-space: nowrap;
 }
 
 .marvel-multiverse .window-content prose-mirror {
-  display: block;
-  min-height: 72px;
-  max-height: 160px;
-  overflow-y: auto;
-  color: #111111;
-  background: #ffffff;
-  padding: 6px 8px;
+    display: block;
+    min-height: 72px;
+    max-height: 160px;
+    overflow-y: auto;
+    color: #111111;
+    background: #ffffff;
+    padding: 6px 8px;
 }
 
-.marvel-multiverse .window-content :is(.rollable, .mm-tabs .item, .item-control, button):focus-visible {
-  outline: 2px solid #ffcc00;
-  outline-offset: 2px;
+.marvel-multiverse
+    .window-content
+    :is(.rollable, .mm-tabs .item, .item-control, button):focus-visible {
+    outline: 2px solid #ffcc00;
+    outline-offset: 2px;
 }
 
 /* Fixed-column grid alignment for Abilities (prevents "Corpo a Corpo" from shifting VALOR) */
 .marvel-multiverse.sheet.actor .character .mm-abilities-block .mm-ability-rows li {
-  display: grid;
-  grid-template-columns: 118px 1fr 1fr 1.2fr;
-  align-items: center;
+    display: grid;
+    grid-template-columns: 118px 1fr 1fr 1.2fr;
+    align-items: center;
 }
 
 .marvel-multiverse.sheet.actor .npc .mm-abilities-block .mm-ability-rows li {
-  display: grid;
-  grid-template-columns: 88px 46px 46px;
-  align-items: center;
+    display: grid;
+    grid-template-columns: 112px 1fr 1fr 1.15fr;
+    align-items: center;
+}
+
+.marvel-multiverse.sheet.actor .mm-npc-sheet .mm-abilities-block > h3 {
+    display: none;
 }
 
 .marvel-multiverse.sheet.actor .npc .mm-npc-ability-name {
-  font-size: 12px;
-  min-width: 0;
+    font-size: 12px;
+    min-width: 0;
 }
 
 .marvel-multiverse.sheet.actor .mm-abilities-block .mm-ability-rows li > div {
-  width: 100%;
-  justify-content: center;
+    width: 100%;
+    justify-content: center;
 }
 
 .marvel-multiverse.sheet.actor .mm-abilities-block .mm-ability-rows li > div:first-child {
-  justify-content: flex-start;
+    justify-content: flex-start;
 }
 
 /* Clean split dropdowns for Team Maneuver (Type + Level) */
 .marvel-multiverse.sheet.actor .sheet-header .mm-styled-input.team-maneuver {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 3px;
+  padding-inline: 4px;
+}
+
+.marvel-multiverse.sheet.actor .sheet-header .mm-styled-input.team-maneuver select {
+  min-width: 0;
+  flex: 1 1 auto;
+  padding-inline: 2px;
+  font-size: 11px;
+}
+
+.marvel-multiverse.sheet.actor .sheet-header .mm-styled-input.team-maneuver select[name="system.teamManeuver.level"] {
+  flex: 0 0 58px;
 }
 
 .marvel-multiverse.sheet.actor .sheet-header .team-maneuver select:first-child {
-  float: none;
-  flex: 1 1 auto;
-  width: auto;
-  min-width: 0;
+    float: none;
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
 }
 
 .marvel-multiverse.sheet.actor .sheet-header .team-maneuver select:last-child {
-  float: none;
-  flex: 0 0 64px;
-  width: 64px;
-  border-left: 1px solid rgba(0, 0, 0, 0.25);
-  padding-left: 4px;
+    float: none;
+    flex: 0 0 64px;
+    width: 64px;
+    border-left: 1px solid rgba(0, 0, 0, 0.25);
+    padding-left: 4px;
 }
 
 /* Derived Max display for Health & Focus */
 .marvel-multiverse.sheet.actor .mm-stat-block .mm-stat-max {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 16px;
-  font-weight: 700;
-  color: #111111;
-  min-height: 22px;
-  cursor: help;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 700;
+    color: #111111;
+    min-height: 22px;
+    cursor: help;
 }
 
 /* Creation Budget Pill Bar */
 .marvel-multiverse.sheet.actor .mm-abilities-block {
-  flex-direction: column;
+    flex-direction: column;
 }
 
 .marvel-multiverse.sheet.actor .mm-creation-budget {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  justify-content: space-between;
-  padding: 5px 10px 6px;
-  background: var(--mm-accent-deep, #230606);
-  border-top: 1px solid rgba(255, 255, 255, 0.2);
-  font-size: 11px;
-  font-weight: 700;
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: space-between;
+    padding: 5px 10px 6px;
+    background: var(--mm-accent-deep, #230606);
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    font-size: 11px;
+    font-weight: 700;
 }
 
 .marvel-multiverse.sheet.actor .mm-budget-pill {
-  padding: 2px 8px;
-  border-radius: 3px;
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.14);
+    padding: 2px 8px;
+    border-radius: 3px;
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.14);
 }
 
 .marvel-multiverse.sheet.actor .mm-budget-pill.-exact {
-  background: #1b6e35;
+    background: #1b6e35;
 }
 
 .marvel-multiverse.sheet.actor .mm-budget-pill.-over {
-  background: var(--mm-accent-dark, #b81d13);
+    background: var(--mm-accent-dark, #b81d13);
 }
 
 .chat-message .mm-chat-action-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  margin-top: 4px;
-  padding: 2px 8px;
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-  color: #ffffff;
-  background: var(--mm-accent-dark, #b81d13);
-  border: 1px solid #111111;
-  border-radius: 3px;
-  cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 4px;
+    padding: 2px 8px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #ffffff;
+    background: var(--mm-accent-dark, #b81d13);
+    border: 1px solid #111111;
+    border-radius: 3px;
+    cursor: pointer;
 }
 
 .chat-message .mm-chat-action-btn:hover:not(:disabled) {
-  background: var(--mm-accent, #e41d18);
+    background: var(--mm-accent, #e41d18);
 }
 
 .chat-message .mm-chat-action-btn:disabled {
-  opacity: 0.55;
-  cursor: default;
+    opacity: 0.55;
+    cursor: default;
 }
 
 /* -------------------------------------------- */
@@ -1699,303 +1858,303 @@
 /* -------------------------------------------- */
 
 .marvel-multiverse.sheet.actor .mm-wizard-open-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 2px 8px;
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-  color: #111111;
-  background: #ffcc00;
-  border: 1px solid #111111;
-  border-radius: 3px;
-  cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #111111;
+    background: #ffcc00;
+    border: 1px solid #111111;
+    border-radius: 3px;
+    cursor: pointer;
 }
 
 .marvel-multiverse.sheet.actor .mm-wizard-open-btn:hover {
-  background: #ffe066;
+    background: #ffe066;
 }
 
 .mm-wizard .window-content {
-  padding: 0;
-  background: #141418;
-  color: #f4f4f6;
+    padding: 0;
+    background: #141418;
+    color: #f4f4f6;
 }
 
 .mm-wizard .mm-wizard-shell {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
 }
 
 .mm-wizard .mm-wizard-steps {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 4px;
-  padding: 10px 12px;
-  background: var(--mm-accent-deep, #1f0606);
-  border-bottom: 2px solid var(--mm-accent, #e41d18);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    padding: 10px 12px;
+    background: var(--mm-accent-deep, #1f0606);
+    border-bottom: 2px solid var(--mm-accent, #e41d18);
 }
 
 .mm-wizard .mm-step-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 6px 8px;
-  font-size: 12px;
-  font-weight: 700;
-  color: #d8d8de;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 4px;
-  cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 6px 8px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #d8d8de;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 4px;
+    cursor: pointer;
 }
 
 .mm-wizard .mm-step-btn.active {
-  color: #ffffff;
-  background: var(--mm-accent, #e41d18);
-  border-color: #ff6b66;
+    color: #ffffff;
+    background: var(--mm-accent, #e41d18);
+    border-color: #ff6b66;
 }
 
 .mm-wizard .mm-step-num {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 18px;
-  height: 18px;
-  font-size: 11px;
-  border-radius: 50%;
-  background: rgba(0, 0, 0, 0.35);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    font-size: 11px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.35);
 }
 
 .mm-wizard .mm-wizard-body {
-  flex: 1 1 auto;
-  overflow-y: auto;
-  padding: 14px 16px;
+    flex: 1 1 auto;
+    overflow-y: auto;
+    padding: 14px 16px;
 }
 
 .mm-wizard .mm-wizard-panel {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
 }
 
 .mm-wizard .mm-wizard-grid-2 {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px 14px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px 14px;
 }
 
 .mm-wizard .mm-wizard-field {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
 }
 
 .mm-wizard .mm-wizard-field label {
-  font-size: 12px;
-  font-weight: 700;
-  color: #f0f0f5;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+    font-size: 12px;
+    font-weight: 700;
+    color: #f0f0f5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 }
 
 .mm-wizard .mm-wizard-field input,
 .mm-wizard .mm-wizard-field select,
 .mm-wizard .mm-wizard-field textarea {
-  background: #ffffff;
-  color: #111111;
-  border: 1px solid #3a3a44;
-  border-radius: 4px;
-  padding: 5px 8px;
-  font-size: 13px;
+    background: #ffffff;
+    color: #111111;
+    border: 1px solid #3a3a44;
+    border-radius: 4px;
+    padding: 5px 8px;
+    font-size: 13px;
 }
 
 .mm-wizard .mm-wizard-summary-cards {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
 }
 
 .mm-wizard .mm-summary-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  padding: 10px;
-  background: #1e1e26;
-  border: 1px solid rgba(228, 29, 24, 0.5);
-  border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 10px;
+    background: #1e1e26;
+    border: 1px solid rgba(228, 29, 24, 0.5);
+    border-radius: 6px;
 }
 
 .mm-wizard .mm-summary-card .label {
-  font-size: 11px;
-  text-transform: uppercase;
-  color: #c8c8d4;
+    font-size: 11px;
+    text-transform: uppercase;
+    color: #c8c8d4;
 }
 
 .mm-wizard .mm-summary-card strong {
-  font-size: 22px;
-  color: #ffcc00;
+    font-size: 22px;
+    color: #ffcc00;
 }
 
 .mm-wizard .mm-summary-card small {
-  font-size: 11px;
-  color: #a8a8b8;
+    font-size: 11px;
+    color: #a8a8b8;
 }
 
 .mm-wizard .mm-wizard-toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  flex-wrap: wrap;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
 }
 
 .mm-wizard .mm-toolbar-actions {
-  display: flex;
-  gap: 6px;
+    display: flex;
+    gap: 6px;
 }
 
 .mm-wizard .mm-wizard-abilities {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
 }
 
 .mm-wizard .mm-wiz-ability-row {
-  display: grid;
-  grid-template-columns: 1fr auto 110px;
-  align-items: center;
-  gap: 10px;
-  padding: 6px 10px;
-  background: #1e1e26;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 5px;
+    display: grid;
+    grid-template-columns: 1fr auto 110px;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 10px;
+    background: #1e1e26;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 5px;
 }
 
 .mm-wizard .mm-wiz-ability-row.-over {
-  border-color: var(--mm-accent, #e41d18);
+    border-color: var(--mm-accent, #e41d18);
 }
 
 .mm-wizard .mm-wiz-abl-label {
-  font-weight: 700;
-  font-size: 13px;
+    font-weight: 700;
+    font-size: 13px;
 }
 
 .mm-wizard .mm-wiz-stepper {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
 }
 
 .mm-wizard .mm-step-ctrl {
-  width: 28px;
-  height: 28px;
-  font-size: 16px;
-  font-weight: 700;
-  color: #ffffff;
-  background: var(--mm-accent-dark, #8b0502);
-  border: 1px solid var(--mm-accent, #e41d18);
-  border-radius: 4px;
-  cursor: pointer;
+    width: 28px;
+    height: 28px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #ffffff;
+    background: var(--mm-accent-dark, #8b0502);
+    border: 1px solid var(--mm-accent, #e41d18);
+    border-radius: 4px;
+    cursor: pointer;
 }
 
 .mm-wizard .mm-step-ctrl:disabled {
-  opacity: 0.35;
-  cursor: not-allowed;
+    opacity: 0.35;
+    cursor: not-allowed;
 }
 
 .mm-wizard .mm-wiz-abl-val {
-  min-width: 28px;
-  text-align: center;
-  font-size: 16px;
-  font-weight: 700;
+    min-width: 28px;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 700;
 }
 
 .mm-wizard .mm-wiz-abl-def {
-  text-align: right;
-  font-size: 12px;
-  color: #c8c8d4;
+    text-align: right;
+    font-size: 12px;
+    color: #c8c8d4;
 }
 
 .mm-wizard .mm-review-grid {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 6px;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
 }
 
 .mm-wizard .mm-review-stat {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 6px 4px;
-  background: #1e1e26;
-  border-radius: 4px;
-  font-size: 11px;
-  text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 6px 4px;
+    background: #1e1e26;
+    border-radius: 4px;
+    font-size: 11px;
+    text-align: center;
 }
 
 .mm-wizard .mm-review-stat strong {
-  font-size: 16px;
-  color: #ffffff;
+    font-size: 16px;
+    color: #ffffff;
 }
 
 .mm-wizard .mm-review-list {
-  list-style: none;
-  margin: 0;
-  padding: 10px 12px;
-  background: #1e1e26;
-  border-radius: 6px;
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  font-size: 13px;
+    list-style: none;
+    margin: 0;
+    padding: 10px 12px;
+    background: #1e1e26;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 13px;
 }
 
 .mm-wizard .mm-wizard-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 10px 16px;
-  background: #1a1a20;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    background: #1a1a20;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .mm-wizard .mm-btn-primary,
 .mm-wizard .mm-btn-ghost {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 14px;
-  font-size: 13px;
-  font-weight: 700;
-  border-radius: 4px;
-  cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    border-radius: 4px;
+    cursor: pointer;
 }
 
 .mm-wizard .mm-btn-primary {
-  color: #ffffff;
-  background: var(--mm-accent, #e41d18);
-  border: 1px solid #ff6b66;
+    color: #ffffff;
+    background: var(--mm-accent, #e41d18);
+    border: 1px solid #ff6b66;
 }
 
 .mm-wizard .mm-btn-primary:hover {
-  background: #ff2b26;
+    background: #ff2b26;
 }
 
 .mm-wizard .mm-btn-ghost {
-  color: #f0f0f5;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #f0f0f5;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .mm-wizard .mm-btn-ghost:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
+    opacity: 0.4;
+    cursor: not-allowed;
 }
 
 /* -------------------------------------------- */
@@ -2003,196 +2162,474 @@
 /* -------------------------------------------- */
 
 .marvel-multiverse.sheet.actor .mm-hero-portrait-block {
-  filter: drop-shadow(0 6px 14px var(--mm-accent-glow, rgba(228, 29, 24, 0.35)));
-  transition: filter 200ms ease;
+    filter: drop-shadow(0 6px 14px var(--mm-accent-glow, rgba(228, 29, 24, 0.35)));
+    transition: filter 200ms ease;
 }
 
 .marvel-multiverse.sheet.actor .mm-styled-container {
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-  transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+    box-shadow:
+        0 6px 18px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    transition:
+        background-color 180ms ease,
+        border-color 180ms ease,
+        box-shadow 180ms ease;
 }
 
 .marvel-multiverse.sheet.actor .mm-abilities-block {
-  background-image:
-    radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
-    linear-gradient(135deg, var(--mm-accent, #e41d18) 0%, var(--mm-accent-dark, #8b0502) 100%);
-  background-size: 10px 10px, 100% 100%;
+    background-image:
+        radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+        linear-gradient(135deg, var(--mm-accent, #e41d18) 0%, var(--mm-accent-dark, #8b0502) 100%);
+    background-size:
+        10px 10px,
+        100% 100%;
 }
 
 .marvel-multiverse.sheet.actor .mm-stat-block,
 .marvel-multiverse.sheet.actor .mm-stat-corner-block {
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
-  transition: border-color 180ms ease, box-shadow 180ms ease;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+    transition:
+        border-color 180ms ease,
+        box-shadow 180ms ease;
 }
 
 .marvel-multiverse.sheet.actor .mm-tabs .item {
-  transition: none;
+    transition: none;
 }
 
 .marvel-multiverse.sheet.actor .mm-tabs .item:hover:not(.active) {
-  filter: brightness(1.15);
+    filter: brightness(1.15);
 }
 
 .marvel-multiverse.sheet.actor .mm-creation-budget {
-  align-items: center;
-  gap: 8px;
+    align-items: center;
+    gap: 8px;
 }
 
 .marvel-multiverse.sheet.actor .mm-budget-group,
 .marvel-multiverse.sheet.actor .mm-budget-tools {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
 }
 
 .marvel-multiverse.sheet.actor .mm-theme-picker {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 2px 6px;
-  background: rgba(0, 0, 0, 0.45);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 6px;
+    background: rgba(0, 0, 0, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 999px;
 }
 
 .marvel-multiverse.sheet.actor .mm-color-swatch {
-  width: 16px;
-  height: 16px;
-  min-width: 16px;
-  min-height: 16px;
-  max-height: 16px;
-  padding: 0;
-  line-height: 1;
-  flex: 0 0 16px;
-  border-radius: 50%;
-  border: 1.5px solid rgba(255, 255, 255, 0.55);
-  cursor: pointer;
-  transition: transform 120ms ease, box-shadow 120ms ease, border-color 120ms ease;
+    width: 16px;
+    height: 16px;
+    min-width: 16px;
+    min-height: 16px;
+    max-height: 16px;
+    padding: 0;
+    line-height: 1;
+    flex: 0 0 16px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 255, 255, 0.55);
+    cursor: pointer;
+    transition:
+        transform 120ms ease,
+        box-shadow 120ms ease,
+        border-color 120ms ease;
 }
 
 .marvel-multiverse.sheet.actor .mm-color-swatch:hover {
-  transform: scale(1.2);
-  border-color: #ffffff;
+    transform: scale(1.2);
+    border-color: #ffffff;
 }
 
 .marvel-multiverse.sheet.actor .mm-color-swatch.active {
-  border-color: #ffffff;
-  box-shadow: 0 0 0 2px #111111, 0 0 0 3.5px #ffffff;
-  transform: scale(1.12);
+    border-color: #ffffff;
+    box-shadow:
+        0 0 0 2px #111111,
+        0 0 0 3.5px #ffffff;
+    transform: scale(1.12);
 }
 
 .marvel-multiverse.sheet.actor .mm-color-custom {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 18px;
-  height: 18px;
-  color: #f4f4f6;
-  font-size: 11px;
-  cursor: pointer;
-  border-radius: 50%;
-  transition: color 120ms ease, transform 120ms ease;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    color: #f4f4f6;
+    font-size: 11px;
+    cursor: pointer;
+    border-radius: 50%;
+    transition:
+        color 120ms ease,
+        transform 120ms ease;
 }
 
 .marvel-multiverse.sheet.actor .mm-color-custom:hover {
-  color: #ffcc00;
-  transform: scale(1.15);
+    color: #ffcc00;
+    transform: scale(1.15);
 }
 
-.marvel-multiverse.sheet.actor .mm-color-custom input[type="color"] {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  width: 100%;
-  height: 100%;
-  cursor: pointer;
-  border: 0;
-  padding: 0;
+.marvel-multiverse.sheet.actor .mm-color-custom input[type='color'] {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    border: 0;
+    padding: 0;
 }
 
-.mm-wizard .mm-wizard-color-field input[type="color"] {
-  height: 34px;
-  padding: 2px 4px;
-  cursor: pointer;
+.mm-wizard .mm-wizard-color-field input[type='color'] {
+    height: 34px;
+    padding: 2px 4px;
+    cursor: pointer;
 }
 
 .mm-forge .mm-forge-tabs {
-  grid-template-columns: repeat(6, 1fr);
+    grid-template-columns: repeat(6, 1fr);
 }
 
 .mm-forge .mm-forge-effect-box {
-  padding: 10px 12px;
-  background: rgba(255, 204, 0, 0.08);
-  border: 1px solid rgba(255, 204, 0, 0.35);
-  border-radius: 6px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+    padding: 10px 12px;
+    background: rgba(255, 204, 0, 0.08);
+    border: 1px solid rgba(255, 204, 0, 0.35);
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
 }
 
 .mm-forge .mm-forge-effect-adder {
-  display: grid;
-  grid-template-columns: 1fr 84px auto;
-  gap: 8px;
-  align-items: end;
+    display: grid;
+    grid-template-columns: 1fr 84px auto;
+    gap: 8px;
+    align-items: end;
 }
 
 .mm-forge .mm-forge-add-ef-btn {
-  height: 31px;
-  white-space: nowrap;
+    height: 31px;
+    white-space: nowrap;
 }
 
 .mm-forge .mm-forge-effect-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
 }
 
 .mm-forge .mm-forge-effect-list li {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 4px 8px;
-  background: rgba(0, 0, 0, 0.35);
-  border-radius: 4px;
-  font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 8px;
+    background: rgba(0, 0, 0, 0.35);
+    border-radius: 4px;
+    font-size: 12px;
 }
 
 .mm-forge .mm-forge-rm-ef {
-  background: transparent;
-  border: none;
-  color: #ff6b66;
-  cursor: pointer;
-  padding: 2px 6px;
+    background: transparent;
+    border: none;
+    color: #ff6b66;
+    cursor: pointer;
+    padding: 2px 6px;
 }
 
 .mm-forge .mm-forge-check {
-  justify-content: flex-end;
+    justify-content: flex-end;
 }
 
 .mm-forge .mm-forge-folder-opt {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 12px;
-  color: #d4d4dc;
-  cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: #d4d4dc;
+    cursor: pointer;
 }
 
 .mm-forge-dir-btn {
-  flex: 1 1 100%;
-  margin-top: 4px;
-  background: #8b0502;
-  color: #ffffff;
-  border: 1px solid #e41d18;
-  font-weight: 700;
+    flex: 1 1 100%;
+    margin-top: 4px;
+    background: #8b0502;
+    color: #ffffff;
+    border: 1px solid #e41d18;
+    font-weight: 700;
 }
 
 .mm-forge-dir-btn:hover {
-  background: #e41d18;
+    background: #e41d18;
+}
+
+/* -------------------------------------------- */
+/*  Tactical Enemy / NPC Sheet (GM Layout)      */
+/* -------------------------------------------- */
+
+.marvel-multiverse.sheet.actor .mm-npc-sheet {
+    gap: 10px;
+}
+
+.marvel-multiverse.sheet.actor .mm-npc-top-row {
+    display: grid;
+    grid-template-columns: 168px minmax(0, 1fr);
+    gap: 12px;
+    align-items: start;
+}
+
+.marvel-multiverse.sheet.actor .mm-npc-portrait-compact {
+    margin: 0 auto;
+}
+
+.marvel-multiverse.sheet.actor .mm-npc-header-right {
+    min-width: 0;
+}
+
+.marvel-multiverse.sheet.actor .mm-npc-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 5px 8px;
+    background: var(--mm-accent-deep, #2a0404);
+    border: 1px solid var(--mm-accent, #e41d18);
+    border-radius: 4px;
+}
+
+.marvel-multiverse.sheet.actor .mm-npc-toolbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.marvel-multiverse.sheet.actor .mm-npc-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    min-height: 24px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    background: #14532d;
+    color: #ffffff;
+    border: 1px solid #22c55e;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.marvel-multiverse.sheet.actor .mm-npc-btn:hover {
+    background: #166534;
+}
+
+.marvel-multiverse.sheet.actor .mm-npc-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 10px;
+    align-items: start;
+}
+
+.marvel-multiverse.sheet.actor .mm-npc-col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+}
+
+.marvel-multiverse.sheet.actor .mm-npc-sheet .mm-damage-block {
+    width: 100%;
+    max-width: none;
+}
+
+.marvel-multiverse.sheet.actor .mm-npc-tactics-body {
+    background: #ffffff;
+    padding: 6px !important;
+}
+
+/* -------------------------------------------- */
+/*  4-Tab Nav, Karma/Rest/TM & Target Eval      */
+/* -------------------------------------------- */
+
+.sheet nav.mm-tabs.-four .item {
+    flex: 1 1 25%;
+    font-size: 13px;
+}
+
+.sheet nav.mm-tabs.-four .item:nth-of-type(1) {
+    clip-path: polygon(0% 20px, 20px 0%, 100% 0%, calc(100% - 14px) 100%, 0% 100%);
+    margin-inline-end: -8px;
+    padding-inline-end: 14px;
+}
+
+.sheet nav.mm-tabs.-four .item:nth-of-type(2),
+.sheet nav.mm-tabs.-four .item:nth-of-type(3) {
+    clip-path: polygon(14px 0%, 100% 0%, calc(100% - 14px) 100%, 0% 100%);
+    margin-inline: -4px;
+    padding-inline: 14px;
+}
+
+.sheet nav.mm-tabs.-four .item:nth-of-type(4) {
+    clip-path: polygon(0% 100%, 14px 0%, 100% 0%, 100% calc(100% - 20px), calc(100% - 20px) 100%);
+    margin-inline-start: -8px;
+    padding-inline-start: 14px;
+}
+
+.marvel-multiverse.sheet.actor .mm-tm-activate-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 26px;
+    width: 26px;
+    height: 24px;
+    min-height: 24px;
+    padding: 0;
+    background: var(--mm-accent, #e41d18);
+    color: #ffffff;
+    border: 1px solid #000000;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.marvel-multiverse.sheet.actor .mm-tm-activate-btn:hover {
+    filter: brightness(1.15);
+}
+
+.marvel-multiverse.sheet.actor .mm-karma-btn,
+.marvel-multiverse.sheet.actor .mm-rest-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    min-height: 24px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.marvel-multiverse.sheet.actor .mm-karma-btn {
+    background: #581c87;
+    color: #ffffff;
+    border: 1px solid #c084fc;
+}
+
+.marvel-multiverse.sheet.actor .mm-rest-btn {
+    background: #14532d;
+    color: #ffffff;
+    border: 1px solid #22c55e;
+}
+
+.chat-message .mm-target-eval {
+    list-style: none;
+    margin: 6px 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.chat-message .mm-target-eval li.target {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    background: rgba(0, 0, 0, 0.25);
+    border-left: 3px solid #64748b;
+    cursor: pointer;
+}
+
+.chat-message .mm-target-eval li.target.hit {
+    border-left-color: #22c55e;
+}
+
+.chat-message .mm-target-eval li.target.fantastic {
+    border-left-color: #f59e0b;
+}
+
+.chat-message .mm-target-eval li.target.miss {
+    border-left-color: #ef4444;
+}
+
+.chat-message .mm-target-eval li.target img {
+    width: 24px;
+    height: 24px;
+    border: none;
+    border-radius: 3px;
+}
+
+.chat-message .mm-verdict-badge {
+    margin-left: auto;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: #ffffff;
+}
+
+.chat-message .mm-verdict-badge.hit {
+    background: #16a34a;
+}
+
+.chat-message .mm-verdict-badge.fantastic {
+    background: #d97706;
+}
+
+.chat-message .mm-verdict-badge.miss {
+    background: #dc2626;
+}
+
+/* -------------------------------------------- */
+/*  Quick Conditions Pill Bar (Effects Tab)     */
+/* -------------------------------------------- */
+
+.marvel-multiverse.sheet.actor .mm-status-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+.marvel-multiverse.sheet.actor .mm-status-pill {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 6px;
+  min-height: 26px;
+  font-size: 11px;
+  font-weight: 700;
+  background: rgba(0, 0, 0, 0.35);
+  color: #e2e8f0;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 4px;
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.marvel-multiverse.sheet.actor .mm-status-pill img {
+  width: 16px;
+  height: 16px;
+  border: none;
+  flex-shrink: 0;
+}
+
+.marvel-multiverse.sheet.actor .mm-status-pill.active {
+  background: var(--mm-accent, #e41d18);
+  color: #ffffff;
+  border-color: #ffcc00;
+  box-shadow: 0 0 6px var(--mm-accent-glow, rgba(228, 29, 24, 0.5));
 }

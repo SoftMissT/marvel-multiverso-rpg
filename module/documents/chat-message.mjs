@@ -148,7 +148,7 @@ export class ChatMessageMarvel extends ChatMessage {
             html.querySelector('.message-content').insertAdjacentElement('afterbegin', chatCard);
 
             const flavorText = html.querySelector('span.flavor-text');
-            const isInitiative = flavorText?.innerHTML.includes('Initiative');
+            const isInitiative = /(?:initiative|iniciativa)/i.test(flavorText?.textContent ?? '');
             for (const el of html.querySelectorAll('button.retroEdgeMode')) {
                 if (isInitiative) {
                     el.setAttribute('data-initiative', true);
@@ -165,6 +165,8 @@ export class ChatMessageMarvel extends ChatMessage {
             for (const btn of html.querySelectorAll('button[data-action="undoDamage"]')) {
                 btn.addEventListener('click', this._onClickUndoDamageButton.bind(this));
             }
+
+            this._enrichAttackTargets(html);
         }
     }
 
@@ -177,43 +179,57 @@ export class ChatMessageMarvel extends ChatMessage {
      */
     _enrichAttackTargets(html) {
         const attackRoll = this.rolls[0];
-        const targets = this.getFlag('marvel-multiverse', 'targets');
-        if (
-            !game.user.isGM ||
-            !(attackRoll instanceof CONFIG.Dice.MarvelMultiverseRoll) ||
-            !targets?.length
-        )
-            return;
+        const targets = this.getFlag('marvel-multiverso-rpg', 'targets');
+        if (!attackRoll || !targets?.length) return;
+
+        const isFantastic = Boolean(
+            attackRoll.isFantastic ||
+                attackRoll.terms?.some(
+                    (t) =>
+                        t?.denomination === 'm' &&
+                        t?.results?.some((r) => r.active && r.result === 1)
+                )
+        );
         const evaluation = document.createElement('ul');
-        evaluation.classList.add('marvel-multiverse', 'evaluation');
+        evaluation.classList.add('marvel-multiverse', 'evaluation', 'mm-target-eval');
         evaluation.innerHTML = targets
-            .map(({ name, img, ac, uuid }) => {
-                const isMiss = !attackRoll.isFantastic && attackRoll.total < ac;
+            .map(({ name, img, ac, autoHit, uuid }) => {
+                const isHit = autoHit || attackRoll.total >= ac;
+                const verdict = autoHit
+                    ? game.i18n.localize('MARVEL_MULTIVERSE.AttackResult.AutoHit')
+                    : !isHit
+                      ? game.i18n.localize('MARVEL_MULTIVERSE.AttackResult.Miss')
+                      : isFantastic
+                        ? game.i18n.localize('MARVEL_MULTIVERSE.AttackResult.FantasticHit')
+                        : game.i18n.localize('MARVEL_MULTIVERSE.AttackResult.Hit');
+                const cls = !isHit ? 'miss' : isFantastic ? 'hit fantastic' : 'hit';
+                const acHtml = game.user.isGM
+                    ? `<div class="ac"><i class="fas fa-shield-halved"></i><span>${ac}</span></div>`
+                    : '';
                 return [
                     `
-        <li data-uuid="${uuid}" class="target ${isMiss ? 'miss' : 'hit'}">
+        <li data-uuid="${uuid}" class="target ${cls}">
           <img src="${img}" alt="${name}">
           <div class="name-stacked">
-            <span class="title">
-              ${name}
-              <i class="fas ${isMiss ? 'fa-times' : 'fa-check'}"></i>
-            </span>
+            <span class="title">${name}</span>
           </div>
-          <div class="ac">
-            <i class="fas fa-shield-halved"></i>
-            <span>${ac}</span>
-          </div>
+          <span class="mm-verdict-badge ${cls}">${verdict}</span>
+          ${acHtml}
         </li>
       `,
-                    isMiss,
+                    !isHit,
                 ];
             })
             .sort((a, b) => (a[1] === b[1] ? 0 : a[1] ? 1 : -1))
             .reduce((str, [li]) => str + li, '');
         for (const target of evaluation.querySelectorAll('li.target')) {
-            target.addEventListener('click', this._onTargetMouseDown.bind(this));
-            target.addEventListener('mouseover', this._onTargetHoverIn.bind(this));
-            target.addEventListener('mouseout', this._onTargetHoverOut.bind(this));
+            target.addEventListener('click', async () => {
+                const doc = await fromUuid(target.dataset.uuid).catch(() => null);
+                const tokenObj = doc?.object;
+                if (tokenObj && canvas?.animatePan) {
+                    canvas.animatePan({ x: tokenObj.center.x, y: tokenObj.center.y, duration: 250 });
+                }
+            });
         }
         html.querySelector('.message-content')?.appendChild(evaluation);
     }
@@ -355,6 +371,9 @@ export class ChatMessageMarvel extends ChatMessage {
                     heldBack = true;
                 }
                 await t.update({ [resourcePath]: next });
+                if (typeof t.syncDamageStatuses === 'function') {
+                    await t.syncDamageStatuses(isFocusDamage, next, maxRes);
+                }
 
                 let statusBadge = '';
                 if (heldBack) {
@@ -429,8 +448,14 @@ export class ChatMessageMarvel extends ChatMessage {
             dmg = Math.max(0, dmg);
 
             const prev = Number(foundry.utils.getProperty(targetActor, resourcePath)) || 0;
+            const maxRes = isFocusDamage
+                ? (targetActor.system.focus?.max || 10)
+                : (targetActor.system.health?.max || 10);
             const next = Math.max(-300, prev - dmg);
             await targetActor.update({ [resourcePath]: next });
+            if (typeof targetActor.syncDamageStatuses === 'function') {
+                await targetActor.syncDamageStatuses(isFocusDamage, next, maxRes);
+            }
             ui.notifications.info(`${targetActor.name}: ${damageTypeLabel} ${prev} → ${next} (-${dmg})`);
         }
     }
@@ -453,6 +478,13 @@ export class ChatMessageMarvel extends ChatMessage {
         if (!targetActor || (!targetActor.isOwner && !game.user.isGM)) return;
 
         await targetActor.update({ [resourcePath]: prev });
+        if (typeof targetActor.syncDamageStatuses === 'function') {
+            const isFocusDamage = resourcePath.includes('focus');
+            const maxRes = isFocusDamage
+                ? (targetActor.system.focus?.max || 10)
+                : (targetActor.system.health?.max || 10);
+            await targetActor.syncDamageStatuses(isFocusDamage, prev, maxRes);
+        }
         btn.disabled = true;
         btn.textContent = game.i18n.localize('MARVEL_MULTIVERSE.Sheet.DamageUndone');
     }

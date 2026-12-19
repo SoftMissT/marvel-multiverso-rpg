@@ -30,6 +30,29 @@ export class MarvelMultiverseActor extends Actor {
     }
 
     /** @override */
+    async _onUpdate(changed, options, userId) {
+        await super._onUpdate(changed, options, userId);
+        if (game.user.id !== userId) return;
+
+        // Core Rulebook p. 37: Bleeding ends automatically if the victim recovers 1+ Health.
+        const newHp = foundry.utils.getProperty(changed, 'system.health.value');
+        if (typeof newHp === 'number' && typeof options._mmPrevHealth === 'number') {
+            if (newHp > options._mmPrevHealth && this.statuses.has('bleeding')) {
+                await this.toggleStatusEffect('bleeding', { active: false });
+            }
+        }
+    }
+
+    /** @override */
+    async _preUpdate(changed, options, user) {
+        const allowed = await super._preUpdate(changed, options, user);
+        if (allowed === false) return false;
+        if (foundry.utils.hasProperty(changed, 'system.health.value')) {
+            options._mmPrevHealth = Number(this.system?.health?.value) || 0;
+        }
+    }
+
+    /** @override */
     prepareData() {
         // Prepare data for the actor. Calling the super version of this executes
         // the following, in order: data reset (to clear active effects),
@@ -104,5 +127,177 @@ export class MarvelMultiverseActor extends Actor {
         const formula = parts.join(' + ');
 
         return new CONFIG.Dice.MarvelMultiverseRoll(formula, data, options);
+    }
+
+    /* -------------------------------------------- */
+
+    /**
+     * Evaluate active conditions affecting a roll (Core Rulebook p. 34, 37–38).
+     * Implements Edge/Trouble cancellation from both attacker and target statuses.
+     * @param {object} [ctx]
+     * @param {string} [ctx.abilityKey]       Ability key ('mle', 'agl', 'res', 'vig', 'ego', 'log')
+     * @param {boolean} [ctx.isCloseAttack]   Whether this is a close attack roll
+     * @param {boolean} [ctx.isRangedAttack]  Whether this is a ranged attack roll
+     * @param {Actor[]} [ctx.targetActors]    Targeted actors on the canvas
+     * @returns {{ troubleReasons: string[], edgeReasons: string[], reminders: string[], incapacitated: string[], edgeMode: number }}
+     */
+    getRollConditionInfo({
+        abilityKey = '',
+        isCloseAttack = false,
+        isRangedAttack = false,
+        targetActors = [],
+    } = {}) {
+        const statuses = this.statuses;
+        const troubleReasons = [];
+        const edgeReasons = [];
+        const reminders = [];
+        const incapacitated = [];
+        const labelOf = (key) => game.i18n.localize(`MARVEL_MULTIVERSE.Status.${key}`);
+
+        if (statuses?.size) {
+            for (const [id, key] of [
+                ['dead', 'Dead'],
+                ['unconscious', 'Unconscious'],
+                ['stunned', 'Stunned'],
+                ['shattered', 'Shattered'],
+            ]) {
+                if (statuses.has(id)) incapacitated.push(labelOf(key));
+            }
+            if (statuses.has('paralyzed') && ['mle', 'agl'].includes(abilityKey)) {
+                incapacitated.push(labelOf('Paralyzed'));
+            }
+
+            if (statuses.has('demoralized')) troubleReasons.push(labelOf('Demoralized'));
+            if (statuses.has('pinned') && ['mle', 'agl'].includes(abilityKey)) {
+                troubleReasons.push(labelOf('Pinned'));
+            }
+            if (statuses.has('prone') && (isCloseAttack || abilityKey === 'mle')) {
+                troubleReasons.push(labelOf('Prone'));
+            }
+
+            // Situational reminders (do not force Trouble on unrelated checks)
+            if (statuses.has('blind')) reminders.push(labelOf('Blinded'));
+            if (statuses.has('deafened')) reminders.push(labelOf('Deafened'));
+            if (statuses.has('frightened')) reminders.push(labelOf('Frightened'));
+        }
+
+        // Target conditions affecting attacks (Core Rulebook p. 37–38)
+        if (isCloseAttack || isRangedAttack) {
+            for (const target of targetActors) {
+                const tStatuses = target?.statuses;
+                if (!tStatuses?.size) continue;
+                if (tStatuses.has('stunned')) edgeReasons.push(labelOf('Stunned'));
+                if (tStatuses.has('blind')) edgeReasons.push(labelOf('Blinded'));
+                if (tStatuses.has('surprised')) edgeReasons.push(labelOf('Surprised'));
+                if (tStatuses.has('prone')) {
+                    if (isCloseAttack) edgeReasons.push(labelOf('Prone'));
+                    else if (isRangedAttack) troubleReasons.push(labelOf('Prone'));
+                }
+                if (tStatuses.has('grabbed')) troubleReasons.push(labelOf('Grabbed'));
+            }
+        }
+
+        const uniqueEdge = [...new Set(edgeReasons)];
+        const uniqueTrouble = [...new Set(troubleReasons)];
+        const { EDGE_MODE } = CONFIG.Dice.MarvelMultiverseRoll;
+        const edgeMode =
+            uniqueEdge.length > uniqueTrouble.length
+                ? EDGE_MODE.EDGE
+                : uniqueTrouble.length > uniqueEdge.length
+                  ? EDGE_MODE.TROUBLE
+                  : EDGE_MODE.NORMAL;
+
+        return {
+            troubleReasons: uniqueTrouble,
+            edgeReasons: uniqueEdge,
+            reminders: [...new Set(reminders)],
+            incapacitated: [...new Set(incapacitated)],
+            edgeMode,
+        };
+    }
+
+    /**
+     * Apply end-of-turn ongoing Health loss for Ablaze / Bleeding (Core Rulebook p. 37).
+     * @returns {Promise<void>}
+     */
+    async applyTurnEndConditions() {
+        if (!game.user?.isGM) return;
+        const hasAblaze = this.statuses.has('ablaze');
+        const hasBleeding = this.statuses.has('bleeding');
+        if (!hasAblaze && !hasBleeding) return;
+
+        const maxHp = Number(this.system.health?.max) || 10;
+        const notes = [];
+        let current = Number(this.system.health?.value) || 0;
+
+        if (hasAblaze) {
+            const prev = current;
+            current = Math.max(-300, prev - 5);
+            notes.push(
+                game.i18n.format('MARVEL_MULTIVERSE.StatusEffectNote.AblazeTick', {
+                    actor: this.name,
+                    prev,
+                    next: current,
+                })
+            );
+        }
+        if (hasBleeding) {
+            const prev = current;
+            current = Math.max(-300, prev - 5);
+            notes.push(
+                game.i18n.format('MARVEL_MULTIVERSE.StatusEffectNote.BleedingTick', {
+                    actor: this.name,
+                    prev,
+                    next: current,
+                })
+            );
+        }
+
+        await this.update({ 'system.health.value': current });
+        await this.syncDamageStatuses(false, current, maxHp);
+
+        await ChatMessage.create({
+            speaker: ChatMessage.getSpeaker({ actor: this }),
+            content: `<div class="mm-condition-card">${notes.map((n) => `<p>${n}</p>`).join('')}</div>`,
+        });
+    }
+
+    /**
+     * Synchronize Health/Focus threshold conditions (Core Rulebook p. 34, 37).
+     * @param {boolean} isFocusDamage
+     * @param {number} value
+     * @param {number} maxRes
+     * @returns {Promise<void>}
+     */
+    async syncDamageStatuses(isFocusDamage, value, maxRes) {
+        if (!this.isOwner && !game.user?.isGM) return;
+        const setStatus = async (statusId, active) => {
+            if (this.statuses.has(statusId) === active) return;
+            await this.toggleStatusEffect(statusId, { active });
+        };
+
+        if (!isFocusDamage) {
+            if (value <= -maxRes) {
+                await setStatus('unconscious', false);
+                await setStatus('dead', true);
+            } else if (value <= 0) {
+                await setStatus('dead', false);
+                await setStatus('unconscious', true);
+            } else {
+                await setStatus('dead', false);
+                await setStatus('unconscious', false);
+            }
+        } else {
+            if (value <= -maxRes) {
+                await setStatus('demoralized', false);
+                await setStatus('shattered', true);
+            } else if (value <= 0) {
+                await setStatus('shattered', false);
+                await setStatus('demoralized', true);
+            } else {
+                await setStatus('shattered', false);
+                await setStatus('demoralized', false);
+            }
+        }
     }
 }

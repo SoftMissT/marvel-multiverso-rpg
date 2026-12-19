@@ -260,5 +260,31 @@ export default class MarvelMultiverseActorBase extends foundry.abstract
         }
       }
     }
+
+    // Apply official Condition mechanical effects (Core Rulebook p. 34, 37–38).
+    const statuses = this.parent?.statuses;
+    if (statuses?.size) {
+      if (statuses.has("unconscious")) {
+        // All defenses reduced to 10 while Unconscious (p. 37).
+        for (const key in this.abilities) {
+          this.abilities[key].defense = 10;
+        }
+      } else if (statuses.has("paralyzed")) {
+        // Agility defense reduced to 10 against ranged attacks while Paralyzed (p. 37).
+        this.abilities.agl.defense = 10;
+      }
+
+      if (statuses.has("pinned") || statuses.has("paralyzed") || statuses.has("grabbed")) {
+        // Cannot move while Pinned, Paralyzed, or Grabbed (Core Rulebook p. 37).
+        for (const key in this.movement) {
+          this.movement[key].value = 0;
+        }
+      } else if (statuses.has("blind")) {
+        // Speed reduced by half for all modes of travel while Blinded (p. 37).
+        for (const key in this.movement) {
+          this.movement[key].value = Math.ceil(this.movement[key].value * 0.5);
+        }
+      }
+    }
   }
 }

@@ -6,7 +6,7 @@
 ### Sistema para Foundry VTT v14+ em Português (Brasil)
 
 ![Foundry VTT](https://img.shields.io/badge/Foundry_VTT-v14%2B-ff6400?style=for-the-badge)
-![Versão](https://img.shields.io/badge/Vers%C3%A3o-0.0.4-e11c4b?style=for-the-badge)
+![Versão](https://img.shields.io/badge/Vers%C3%A3o-0.1.0-e11c4b?style=for-the-badge)
 ![Idiomas](https://img.shields.io/badge/Idiomas-pt--BR_%7C_en-53f5a1?style=for-the-badge)
 ![Licença](https://img.shields.io/badge/Licen%C3%A7a-MIT-gold?style=for-the-badge)
 

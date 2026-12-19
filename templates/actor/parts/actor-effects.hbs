@@ -1,11 +1,27 @@
 <div class="mm-styled-container -no-header">
   <div class="mm-styled-container-body">
+    {{#if statusButtons}}
+      <div class="mm-status-grid">
+        {{#each statusButtons as |st|}}
+          <button
+            type="button"
+            class="mm-status-pill {{#if st.active}}active{{/if}}"
+            data-action="toggleStatus"
+            data-status-id="{{st.id}}"
+            title="{{st.name}}"
+          >
+            <img src="{{st.img}}" alt=""/>
+            <span>{{st.name}}</span>
+          </button>
+        {{/each}}
+      </div>
+    {{/if}}
     <ol class="items-list mm-item-list -effects">
       {{#each effects as |section sid|}}
         <li class="items-header mm-item-header" data-effect-type="{{section.type}}" data-parent-id="{{@root.actor.id}}" >
           <div><span class="item-name effect-name">{{localize section.label}}</span></div>
           <div><span>{{localize "MARVEL_MULTIVERSE.Effect.Source"}}</span></div>
-          <div><span>{{localize "EFFECT.TabDuration"}}</span></div>
+          <div><span>{{localize "MARVEL_MULTIVERSE.Effect.Duration"}}</span></div>
           <div class="item-controls effect-controls">
             <a class="effect-control item-control" data-action="create" title="{{localize 'DOCUMENT.Create' type="Effect"}}">
               <i class="fas fa-plus"></i>
@@ -40,4 +56,3 @@
     </ol>
   </div>
 </div>
-</ol>

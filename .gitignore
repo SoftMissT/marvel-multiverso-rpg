@@ -20,5 +20,6 @@ CLAUDE.md
 .claude/
 .ai-memory.toml
 .playwright-cli/
+docs/referencia/
 packs/**/LOCK
 packs/**/LOG*

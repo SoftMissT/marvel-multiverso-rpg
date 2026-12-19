@@ -95,6 +95,9 @@
                 <select name="system.teamManeuver.level">
                   {{selectOptions teamManeuverLevels selected=system.teamManeuver.level blank=(localize "MARVEL_MULTIVERSE.Sheet.TeamManeuverLevelBlank")}}
                 </select>
+                <button type="button" class="mm-tm-activate-btn" data-action="activateTeamManeuver" title="{{localize 'MARVEL_MULTIVERSE.TeamManeuver.Activate'}}">
+                  <i class="fas fa-bolt"></i>
+                </button>
               </div>
             </div>
           </div>
@@ -213,6 +216,12 @@
                       <i class="fas fa-palette"></i>
                     </label>
                   </div>
+                  <button type="button" class="mm-karma-btn" data-action="spendKarma" title="{{localize 'MARVEL_MULTIVERSE.Karma.DialogTitle'}}">
+                    <i class="fas fa-star"></i> {{localize "MARVEL_MULTIVERSE.Karma.SpendBtn"}}
+                  </button>
+                  <button type="button" class="mm-rest-btn" data-action="restoreResources" title="{{localize 'MARVEL_MULTIVERSE.Sheet.RestHint'}}">
+                    <i class="fas fa-heart-pulse"></i> {{localize "MARVEL_MULTIVERSE.Sheet.Rest"}}
+                  </button>
                   <button type="button" class="mm-wizard-open-btn" data-action="openWizard" title="{{localize 'MARVEL_MULTIVERSE.Wizard.Title'}}">
                     <i class="fas fa-wand-magic-sparkles"></i> {{localize "MARVEL_MULTIVERSE.Wizard.OpenButton"}}
                   </button>
@@ -226,12 +235,13 @@
   </header>
 
   {{!-- Sheet Tab Navigation --}}
-  <nav class="sheet-tabs tabs mm-tabs -three" data-group="primary">
+  <nav class="sheet-tabs tabs mm-tabs -four" data-group="primary">
     {{!-- Default tab is specified in actor-sheet.mjs --}}
     <div class="sheet-tabs-wrapper">
       <a class="item {{#if (eq activeTab 'abilities')}}active{{/if}}" data-tab="abilities">{{localize "MARVEL_MULTIVERSE.Sheet.PowersTraitsTab"}}</a>
       <a class="item {{#if (eq activeTab 'biography')}}active{{/if}}" data-tab="biography">{{localize "MARVEL_MULTIVERSE.Sheet.Biography"}}</a>
       <a class="item {{#if (eq activeTab 'gear')}}active{{/if}}" data-tab="gear">{{localize "MARVEL_MULTIVERSE.Sheet.GearWeapons"}}</a>
+      <a class="item {{#if (eq activeTab 'effects')}}active{{/if}}" data-tab="effects">{{localize "MARVEL_MULTIVERSE.Sheet.EffectsTab"}}</a>
     </div>
   </nav>
 
@@ -288,6 +298,11 @@
         </div>
       </div>
 
+    </div>
+
+    {{!-- Active Effects --}}
+    <div class="tab effects {{#if (eq activeTab 'effects')}}active{{/if}}" data-group="primary" data-tab="effects">
+      {{> "systems/marvel-multiverso-rpg/templates/actor/parts/actor-effects.hbs"}}
     </div>
   </section>
 </div>

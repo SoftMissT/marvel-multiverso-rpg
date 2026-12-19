@@ -137,7 +137,7 @@ export class MarvelMultiverseRoll extends Roll {
      */
     get isFantastic() {
         if (!this._evaluated) return undefined;
-        return this.dice[1].result === 1;
+        return Boolean(this.options.forceFantastic || this.dice[1]?.result === 1);
     }
 
     /* -------------------------------------------- */
@@ -181,7 +181,7 @@ export class MarvelMultiverseRoll extends Roll {
         if (options.itemId) {
             foundry.utils.setProperty(
                 messageData,
-                'flags.marvel-multiverse.itemId',
+                'flags.marvel-multiverso-rpg.itemId',
                 options.itemId
             );
         }

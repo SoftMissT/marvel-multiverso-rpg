@@ -185,23 +185,26 @@ MARVEL_MULTIVERSE.teamManeuvers = [
         levels: [
             {
                 level: 1,
-                cost: '5 focus, each',
+                cost: '5 de Foco, cada',
+                focusCost: 5,
                 rankAvg: [1, 2],
-                description: 'The team members all get an edge on any attack they make this round.',
+                description: 'Todos os membros da equipe recebem Vantagem em qualquer ataque realizado nesta rodada.',
             },
             {
                 level: 2,
-                cost: '10 focus, each',
+                cost: '10 de Foco, cada',
+                focusCost: 10,
                 rankAvg: [3, 4],
                 description:
-                    'The team members can each reroll all their dice on any attack they make this round. They get to use the better result.',
+                    'Cada membro da equipe pode rolar novamente todos os dados em qualquer ataque nesta rodada, ficando com o melhor resultado.',
             },
             {
                 level: 3,
-                cost: '15 focus, each',
+                cost: '15 de Foco, cada',
+                focusCost: 15,
                 rankAvg: [5, 6],
                 description:
-                    'The team members can each turn their Marvel die to a Fantastic success on any attack roll they make this round against targets of equal or highter rank.',
+                    'Cada membro da equipe pode transformar seu Dado Marvel em um Sucesso Fantástico em qualquer rolagem de ataque nesta rodada contra alvos de Ranque igual ou superior.',
             },
         ],
     },
@@ -210,21 +213,24 @@ MARVEL_MULTIVERSE.teamManeuvers = [
         levels: [
             {
                 level: 1,
-                cost: '5 focus, each',
+                cost: '5 de Foco, cada',
+                focusCost: 5,
                 rankAvg: [1, 2],
-                description: 'The team members all have Damage Reduction 2 for this round',
+                description: 'Todos os membros da equipe recebem Redução de Dano 2 nesta rodada.',
             },
             {
                 level: 2,
-                cost: '10 focus, each',
+                cost: '10 de Foco, cada',
+                focusCost: 10,
                 rankAvg: [3, 4],
-                description: 'The team members all have Damage Reduction 4 for this round',
+                description: 'Todos os membros da equipe recebem Redução de Dano 4 nesta rodada.',
             },
             {
                 level: 3,
-                cost: '15 focus, each',
+                cost: '15 de Foco, cada',
+                focusCost: 15,
                 rankAvg: [5, 6],
-                description: 'The team members all have Damage Reduction 8 for this round',
+                description: 'Todos os membros da equipe recebem Redução de Dano 8 nesta rodada.',
             },
         ],
     },
@@ -233,31 +239,61 @@ MARVEL_MULTIVERSE.teamManeuvers = [
         levels: [
             {
                 level: 1,
-                cost: '5 focus, each',
+                cost: '5 de Foco, cada',
+                focusCost: 5,
                 rankAvg: [1, 2],
-                description: 'All actions taken against team members have trouble this round.',
+                description: 'Todas as ações realizadas contra membros da equipe sofrem Problema nesta rodada.',
             },
             {
                 level: 2,
-                cost: '10 focus, each',
+                cost: '10 de Foco, cada',
+                focusCost: 10,
                 rankAvg: [3, 4],
                 description:
-                    'Each member of the team can make a speedy recovery roll for either Health or Focus, as if they had spent a point of Karma',
+                    'Cada membro da equipe pode fazer uma rolagem de Recuperação Rápida para Saúde ou Foco, como se tivesse gasto 1 ponto de Karma.',
             },
             {
                 level: 3,
-                cost: '15 focus, each',
+                cost: '15 de Foco, cada',
+                focusCost: 15,
                 rankAvg: [5, 6],
                 description:
-                    'A single member of the team who has been killed or shattered in battle is healed to at least Health: 0 and Focus: 0',
+                    'Um único membro da equipe que tenha sido morto ou despedaçado em batalha é curado para pelo menos Saúde: 0 e Foco: 0.',
             },
         ],
     },
 ];
 
+MARVEL_MULTIVERSE.statusEffects = [
+    { id: 'dead', name: 'MARVEL_MULTIVERSE.Status.Dead', img: 'icons/svg/skull.svg' },
+    { id: 'unconscious', name: 'MARVEL_MULTIVERSE.Status.Unconscious', img: 'icons/svg/unconscious.svg' },
+    { id: 'prone', name: 'MARVEL_MULTIVERSE.Status.Prone', img: 'icons/svg/falling.svg' },
+    { id: 'stunned', name: 'MARVEL_MULTIVERSE.Status.Stunned', img: 'icons/svg/daze.svg' },
+    { id: 'blind', name: 'MARVEL_MULTIVERSE.Status.Blinded', img: 'icons/svg/blind.svg' },
+    { id: 'deafened', name: 'MARVEL_MULTIVERSE.Status.Deafened', img: 'icons/svg/deaf.svg' },
+    { id: 'paralyzed', name: 'MARVEL_MULTIVERSE.Status.Paralyzed', img: 'icons/svg/paralysis.svg' },
+    { id: 'pinned', name: 'MARVEL_MULTIVERSE.Status.Pinned', img: 'icons/svg/net.svg' },
+    { id: 'grabbed', name: 'MARVEL_MULTIVERSE.Status.Grabbed', img: 'icons/svg/anchor.svg' },
+    { id: 'ablaze', name: 'MARVEL_MULTIVERSE.Status.Ablaze', img: 'icons/svg/fire.svg' },
+    { id: 'frightened', name: 'MARVEL_MULTIVERSE.Status.Frightened', img: 'icons/svg/terror.svg' },
+    { id: 'surprised', name: 'MARVEL_MULTIVERSE.Status.Surprised', img: 'icons/svg/hazard.svg' },
+    { id: 'invisible', name: 'MARVEL_MULTIVERSE.Status.Invisible', img: 'icons/svg/invisible.svg' },
+    { id: 'bleeding', name: 'MARVEL_MULTIVERSE.Status.Bleeding', img: 'icons/svg/blood.svg' },
+    { id: 'demoralized', name: 'MARVEL_MULTIVERSE.Status.Demoralized', img: 'icons/svg/downgrade.svg' },
+    { id: 'shattered', name: 'MARVEL_MULTIVERSE.Status.Shattered', img: 'icons/svg/ice-aura.svg' },
+];
+
+// Core Rulebook p. 39–41: Plowing Through Things & Objects Reference
+MARVEL_MULTIVERSE.plowingThresholds = [
+    { name: 'Janela / Vidro Comum', damage: 5, notes: 'Quebra facilmente com impacto ou arremesso.' },
+    { name: 'Toldo / Porta Comum', damage: 10, notes: 'Madeira leve, porta residencial ou toldo.' },
+    { name: 'Parede Interna', damage: 20, notes: 'Drywall, divisória ou alvenaria leve.' },
+    { name: 'Parede Externa', damage: 40, notes: 'Concreto, tijolo reforçado ou fachada.' },
+];
+
 MARVEL_MULTIVERSE.sizeEffects = {
     microscopic: {
-        name: 'Microscopic Effects',
+        name: 'Efeitos: Microscópico',
         disabled: false,
         changes: [
             {
@@ -282,7 +318,7 @@ MARVEL_MULTIVERSE.sizeEffects = {
         flags: {},
     },
     miniature: {
-        name: 'Miniature Effects',
+        name: 'Efeitos: Miniatura',
         disabled: false,
         changes: [
             {
@@ -307,7 +343,7 @@ MARVEL_MULTIVERSE.sizeEffects = {
         flags: {},
     },
     tiny: {
-        name: 'Tiny Effects',
+        name: 'Efeitos: Minúsculo',
         disabled: false,
         changes: [
             {
@@ -332,7 +368,7 @@ MARVEL_MULTIVERSE.sizeEffects = {
         flags: {},
     },
     little: {
-        name: 'Little Effects',
+        name: 'Efeitos: Pequeno',
         disabled: false,
         changes: [
             {
@@ -367,7 +403,7 @@ MARVEL_MULTIVERSE.sizeEffects = {
         flags: {},
     },
     small: {
-        name: 'Small Effects',
+        name: 'Efeitos: Pequeno (Small)',
         disabled: false,
         changes: [
             {
@@ -397,7 +433,7 @@ MARVEL_MULTIVERSE.sizeEffects = {
         flags: {},
     },
     average: {
-        name: 'Average Effects',
+        name: 'Efeitos: Médio',
         disabled: false,
         changes: [
             {
@@ -412,7 +448,7 @@ MARVEL_MULTIVERSE.sizeEffects = {
         flags: {},
     },
     big: {
-        name: 'Big Effects',
+        name: 'Efeitos: Grande',
         disabled: false,
         changes: [
             {
@@ -447,7 +483,7 @@ MARVEL_MULTIVERSE.sizeEffects = {
         flags: {},
     },
     huge: {
-        name: 'Huge Effects',
+        name: 'Efeitos: Enorme',
         disabled: false,
         changes: [
             {
@@ -497,7 +533,7 @@ MARVEL_MULTIVERSE.sizeEffects = {
         flags: {},
     },
     gigantic: {
-        name: 'Gigantic Effects',
+        name: 'Efeitos: Colossal',
         disabled: false,
         changes: [
             {
@@ -547,7 +583,7 @@ MARVEL_MULTIVERSE.sizeEffects = {
         flags: {},
     },
     titanic: {
-        name: 'Titanic Effects',
+        name: 'Efeitos: Titânico',
         disabled: false,
         changes: [
             {
@@ -597,7 +633,7 @@ MARVEL_MULTIVERSE.sizeEffects = {
         flags: {},
     },
     gargantuan: {
-        name: 'Gargantuan Effects',
+        name: 'Efeitos: Gigantesco',
         disabled: false,
         changes: [
             {

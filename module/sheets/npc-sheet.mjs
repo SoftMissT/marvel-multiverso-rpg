@@ -8,8 +8,8 @@ export class MarvelMultiverseNPCSheet extends MarvelMultiverseActorSheetBase {
     /** @override */
     static DEFAULT_OPTIONS = {
         position: {
-            width: 690,
-            height: 500,
+            width: 800,
+            height: 760,
         },
     };
 

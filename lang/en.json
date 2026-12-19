@@ -67,7 +67,7 @@
     "SheetLabels": {
       "Actor": "MarvelMultiverse Actor Sheet",
       "Item": "MarvelMultiverse Item Sheet",
-      "NPC": "MarvelMultiverse NPC Sheet"
+      "NPC": "MarvelMultiverse Enemy / NPC Sheet"
     },
     "Sheet": {
       "Rank": "Rank",
@@ -157,7 +157,14 @@
       "StatusShattered": "Shattered",
       "HoldingBack": "Holding Back",
       "ThematicBonusHint": "4×Rank + Thematic Bonus (Rank − non-Basic power sets)",
-      "TraitsRankHint": "Total Traits (+1 extra per Rank plus Origin/Occupation)"
+      "TraitsRankHint": "Total Traits (+1 extra per Rank plus Origin/Occupation)",
+      "GmTactics": "GM Tactics & Notes",
+      "RestoreResources": "Restore",
+      "RestoreResourcesHint": "Restore Health, Focus, and Karma to maximum",
+      "EnemyBadge": "ENEMY / NPC",
+      "Rest": "Rest",
+      "RestHint": "Restore Health, Focus, and Karma to maximum",
+      "EffectsTab": "Effects"
     },
     "Wizard": {
       "Title": "Character Creation Wizard",
@@ -260,7 +267,57 @@
     "TeamManeuver": {
       "offensive": "Offensive",
       "defensive": "Defensive",
-      "rally": "Rally"
+      "rally": "Rally",
+      "Activate": "Activate Maneuver",
+      "SelectFirst": "Select a Team Maneuver type and level before activating.",
+      "Activated": "Team Maneuver: {type} (Level {level})",
+      "FocusInsufficient": "{actor} needs {cost} Focus (at least 1 remaining) to activate this Team Maneuver."
+    },
+    "Karma": {
+      "SpendBtn": "Karma",
+      "DialogTitle": "Spend 1 Karma Point",
+      "NoKarma": "{actor} has no Karma points available.",
+      "RecoveryHealth": "Speedy Recovery (Health)",
+      "RecoveryFocus": "Speedy Recovery (Focus)",
+      "GrantEdge": "Grant Edge / Trouble",
+      "RecoveryResult": "{actor} spent 1 Karma and recovered +{amount} {resource} ({current}/{max}).",
+      "EdgeGranted": "{actor} spent 1 Karma to gain an Edge (or impose Trouble on a foe)!"
+    },
+    "AttackResult": {
+      "Hit": "HIT",
+      "AutoHit": "AUTO HIT",
+      "FantasticHit": "FANTASTIC",
+      "Miss": "MISS"
+    },
+    "StatusEffectNote": {
+      "Trouble": "Condition ({status}): automatic Trouble",
+      "Edge": "Target ({status}): automatic Edge",
+      "Reminder": "Check ({status}): verify if sight/hearing/fear source applies",
+      "Incapacitated": "Warning: {actor} is {status} (cannot act)",
+      "AblazeTick": "{actor} is Ablaze and loses 5 Health at end of turn ({prev} → {next}). To extinguish: Action + Agility TN 10.",
+      "BleedingTick": "{actor} is Bleeding and loses 5 Health at end of turn ({prev} → {next}). To stop: Action + Logic TN 10 or recover Health."
+    },
+    "Status": {
+      "Dead": "Dead / Destroyed",
+      "Prone": "Prone",
+      "Stunned": "Stunned",
+      "Blinded": "Blinded",
+      "Deafened": "Deafened",
+      "Paralyzed": "Paralyzed",
+      "Pinned": "Pinned",
+      "Grabbed": "Grabbed",
+      "Ablaze": "Ablaze",
+      "Frightened": "Frightened",
+      "Surprised": "Surprised",
+      "Invisible": "Invisible",
+      "Bleeding": "Bleeding",
+      "Unconscious": "Unconscious",
+      "Demoralized": "Demoralized",
+      "Shattered": "Shattered"
+    },
+    "Macro": {
+      "OnlyOwnedItems": "You can only create macro buttons for owned Items.",
+      "ItemNotFound": "Could not find item {name}. You may need to delete and recreate this macro."
     },
     "AttackKind": {
       "ranged": "Ranged",
@@ -278,6 +335,7 @@
     },
     "Effect": {
       "Source": "Source",
+      "Duration": "Duration",
       "Toggle": "Toggle Effect",
       "Temporary": "Temporary Effects",
       "Passive": "Passive Effects",
@@ -349,7 +407,7 @@
   "TYPES": {
     "Actor": {
       "character": "Character",
-      "npc": "NPC"
+      "npc": "NPC / Enemy"
     },
     "Item": {
       "item": "Item",

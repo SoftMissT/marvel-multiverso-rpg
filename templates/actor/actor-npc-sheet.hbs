@@ -1,157 +1,254 @@
-<div class="{{cssClass}} {{actor.type}} flexcol" autocomplete="off">
-  {{!-- Sheet Header --}}
-  <header class="sheet-header">
-      <div class="flexrow">
-
-        <div class="flexcol -gap-sm -space-between -grow-2">
-          {{!-- codename --}}
-          <div class="mm-styled-field">
-            <label class="mm-styled-label -align-left" for="name"><span>{{localize "MARVEL_MULTIVERSE.Sheet.Codename"}}</span></label>
-            <div class="mm-styled-input">
-              <input name="name" type="text" value="{{actor.name}}" placeholder="{{localize 'MARVEL_MULTIVERSE.Sheet.Name'}}"/>
-            </div>  
-          </div>
-          <div class="flexrow -nowrap">
-            {{!-- Portrait --}}
-            <div class="mm-npc-portrait-block">
-              <div class="mm-hero-portrait">
-                <img src="{{actor.img}}" data-action="editImage" data-edit="img" title="{{actor.name}}"/>
-              </div>
-              {{!-- Rank, Health & Focus --}}
-              <div class="mm-rank-block">
-                <label class="mm-label" for="system.attributes.rank.value"><span>{{localize "MARVEL_MULTIVERSE.Sheet.Rank"}}</span></label>
-                <div class="mm-input">
-                  <input type="number" name="system.attributes.rank.value" value="{{system.attributes.rank.value}}" data-dtype="Number"/>
-                </div>
-              </div>
-              <div class="mm-npchealth-block">
-                {{!-- Health & Health DR --}}
-                
-                <div class="mm-stat-block">
-                  <label class="mm-label" for="system.health.value">{{localize "MARVEL_MULTIVERSE.Sheet.Health"}}</label>
-                  <div class="mm-input">
-                    <input type="number" name="system.health.value" value="{{system.health.value}}" data-dtype="Number"/> | <span class="mm-stat-max">{{system.health.max}}</span>
-                    <span><label class="mm-label" for="system.health.damage-reduction">{{localize "MARVEL_MULTIVERSE.Sheet.DR"}}</label>
-                    {{#if (gt system.healthDamageReduction 0)}}-{{/if}}
-                    {{system.healthDamageReduction}}</span>
-                  </div>
-                </div>
-              </div>
-              <div class="mm-npcfocus-block">
-                {{!-- Focus & Focus DR --}}
-                <div class="flexrow">
-                  <div class="mm-stat-block">
-                    <label class="mm-label" for="system.focus.value">{{localize "MARVEL_MULTIVERSE.Sheet.Focus"}}</label>
-                    <div class="mm-input">
-                      <input type="number" name="system.focus.value" value="{{system.focus.value}}" data-dtype="Number"/> | <span class="mm-stat-max">{{system.focus.max}}</span>
-                      <span><label class="mm-label" for="system.health.damage-reduction">{{localize "MARVEL_MULTIVERSE.Sheet.DR"}}</label>
-                      {{#if (gt system.focusDamageReduction 0)}}-{{/if}}
-                      {{system.focusDamageReduction}}</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            {{!-- Abilities --}}
-            <div class="flexcol -static-children -gap-sm -space-between">
-              <div class="flexrow mm-npc-styled-container mm-abilities-block">
-                <h3>{{localize "MARVEL_MULTIVERSE.Sheet.Abilities"}}</h3>
-                <ul class="mm-styled-container-body mm-ability-rows">
-                  <li>
-                    <div></div>
-                    <div>{{localize "MARVEL_MULTIVERSE.Sheet.AbilityScore"}}</div>
-                    <div>{{localize "MARVEL_MULTIVERSE.Sheet.DefenseScore"}}</div>
-                  </li>
-                  {{#each system.abilities as |ability key|}}
-                    <li>
-                      <div class="mm-npc-ability-name rollable" data-action="roll" data-formula="{1d6,1dm,1d6}+@abilities.{{key}}.value" data-label="{{key}}">
-                        {{ability.label}}
-                      </div>
-                      <div>
-                        <input type="number" name="system.abilities.{{key}}.value" value="{{ability.value}}" data-dtype="Number"/>
-                      </div>
-                      <div>
-                        <div>{{ability.defense}}</div>
-                      </div>
-                    </li>
-                  {{/each}}
-                </ul>
-              </div>
-            </div>
+<div class="{{cssClass}} {{actor.type}} flexcol mm-npc-sheet" autocomplete="off">
+  {{!-- Tactical Enemy Header --}}
+  <header class="sheet-header mm-npc-header">
+    <div class="mm-npc-top-row">
+      {{!-- Portrait + Rank + Karma --}}
+      <div class="mm-hero-portrait-block mm-npc-portrait-compact">
+        <div class="mm-hero-portrait">
+          <img src="{{actor.img}}" data-action="editImage" data-edit="img" title="{{actor.name}}"/>
+        </div>
+        <div class="mm-rank-block">
+          <label class="mm-label" for="system.attributes.rank.value"><span>{{localize "MARVEL_MULTIVERSE.Sheet.Rank"}}</span></label>
+          <div class="mm-input">
+            <input type="number" name="system.attributes.rank.value" value="{{system.attributes.rank.value}}" data-dtype="Number"/>
           </div>
         </div>
-
-        <div class="flexcol -gap-sm -nowrap">
-          {{!-- Damage --}}
-          <div class="mm-styled-container mm-damage-block">
-            <h3>{{localize "MARVEL_MULTIVERSE.Sheet.Damage"}}</h3>
-            <ul class="mm-styled-container-body mm-damage-rows">
-              <li>
-                <h6>{{localize "MARVEL_MULTIVERSE.Ability.Mel.abbr"}}</h6>
-                <div class="mm-damage-multiply">
-                  <img src="systems/marvel-multiverso-rpg/assets/icons/marvel-1.svg" title="{{localize 'MARVEL_MULTIVERSE.MarvelResult.M'}}" alt="">
-                  <span>x</span>
-                  <span>{{system.abilities.mle.damageMultiplier}}</span>
-                </div>
-                <span>+</span>
-                <div class="mm-damage-addition">
-                  {{system.abilities.mle.value}}
-                </div>
-              </li>
-              <li>
-                <h6>{{localize "MARVEL_MULTIVERSE.Ability.Agl.long"}}</h6>
-                <div class="mm-damage-multiply">
-                  <img src="systems/marvel-multiverso-rpg/assets/icons/marvel-1.svg" title="{{localize 'MARVEL_MULTIVERSE.MarvelResult.M'}}" alt="">
-                  <span>x</span>
-                  <span>{{system.abilities.agl.damageMultiplier}}</span>
-                </div>
-                <span>+</span>
-                <div class="mm-damage-addition">
-                  {{system.abilities.agl.value}}
-                </div>
-              </li>
-              <li>
-                <h6>{{localize "MARVEL_MULTIVERSE.Ability.Ego.long"}}</h6>
-                <div class="mm-damage-multiply">
-                  <img src="systems/marvel-multiverso-rpg/assets/icons/marvel-1.svg" title="{{localize 'MARVEL_MULTIVERSE.MarvelResult.M'}}" alt="">
-                  <span>x</span>
-                  <span>{{system.abilities.ego.damageMultiplier}}</span>
-                </div>
-                <span>+</span>
-                <div class="mm-damage-addition">
-                  {{system.abilities.ego.value}}
-                </div>
-              </li>
-              <li>
-                <h6>{{localize "MARVEL_MULTIVERSE.Ability.Log.long"}}</h6>
-                <div class="mm-damage-multiply">
-                  <img src="systems/marvel-multiverso-rpg/assets/icons/marvel-1.svg" title="{{localize 'MARVEL_MULTIVERSE.MarvelResult.M'}}" alt="">
-                  <span>x</span>
-                  <span>{{system.abilities.log.damageMultiplier}}</span>
-                </div>
-                <span>+</span>
-                <div class="mm-damage-addition">
-                  {{system.abilities.log.value}}
-                </div>
-              </li>
-            </ul>
-          </div>
-          {{!-- Powers --}}
-          <div class="mm-styled-container mm-powers-block">
-            <h3>{{localize "MARVEL_MULTIVERSE.Sheet.Powers"}}</h3>
-            <div class="mm-styled-container-body">
-              {{> "systems/marvel-multiverso-rpg/templates/actor/parts/actor-powers.hbs"}}
-            </div>
-          </div>
-          {{!-- Traits & Tags --}}
-          <div class="mm-styled-container mm-traitstags-block">
-            <h3>{{localize "MARVEL_MULTIVERSE.Sheet.TraitsTags"}}</h3>
-            <div class="mm-styled-container-body">
-              {{> "systems/marvel-multiverso-rpg/templates/actor/parts/actor-traits.hbs"}}
-              {{> "systems/marvel-multiverso-rpg/templates/actor/parts/actor-tags.hbs"}}
-            </div>
+        <div class="mm-karma-block">
+          <label class="mm-label" for="system.karma.value"><span>{{localize "MARVEL_MULTIVERSE.Sheet.Karma"}}</span></label>
+          <div class="mm-input">
+            <input type="number" name="system.karma.value" value="{{system.karma.value}}" data-dtype="Number" title="{{localize 'MARVEL_MULTIVERSE.Sheet.Karma'}} ({{system.karma.value}}/{{system.karma.max}})"/>
           </div>
         </div>
       </div>
+
+      {{!-- Identity, Size, Combat Vitals & GM Toolbar --}}
+      <div class="flexcol -gap-sm mm-npc-header-right">
+        <div class="flexrow -nowrap -gap-sm">
+          <div class="mm-styled-field -flex-relative" style="flex: 2;">
+            <label class="mm-styled-label -align-left" for="name"><span>{{localize "MARVEL_MULTIVERSE.Sheet.EnemyBadge"}}</span></label>
+            <div class="mm-styled-input">
+              <input name="name" type="text" value="{{actor.name}}" placeholder="{{localize 'MARVEL_MULTIVERSE.Sheet.Codename'}}"/>
+            </div>
+          </div>
+          <div class="mm-styled-field -flex-relative" style="flex: 1;">
+            <label class="mm-styled-label -align-right"><span>{{localize "MARVEL_MULTIVERSE.Sheet.Size"}}</span></label>
+            <div class="mm-styled-input">
+              <select name="system.size">
+                {{selectOptions sizeSelection selected=system.size}}
+              </select>
+            </div>
+          </div>
+        </div>
+
+        {{!-- Combat Vitals: Health/DR, Focus/DR, Speed, Initiative --}}
+        <div class="flexrow -gap-sm">
+          <div class="flexrow -relative">
+            <div class="mm-stat-block">
+              <label class="mm-label" for="system.health.value">{{localize "MARVEL_MULTIVERSE.Sheet.Health"}}</label>
+              <div class="flexcol mm-input -static-children">
+                <input type="number" name="system.health.value" value="{{system.health.value}}" data-dtype="Number"/>
+                <hr />
+                <span class="mm-stat-max">{{system.health.max}}</span>
+              </div>
+            </div>
+            <div class="mm-stat-corner-block">
+              <label class="mm-label -sm">{{localize "MARVEL_MULTIVERSE.Sheet.DR"}}</label>
+              <div class="mm-input">
+                {{#if (gt system.healthDamageReduction 0)}}-{{/if}}{{system.healthDamageReduction}}
+              </div>
+            </div>
+          </div>
+
+          <div class="flexrow -relative">
+            <div class="mm-stat-block -focus">
+              <label class="mm-label" for="system.focus.value">{{localize "MARVEL_MULTIVERSE.Sheet.Focus"}}</label>
+              <div class="flexcol mm-input -static-children">
+                <input type="number" name="system.focus.value" value="{{system.focus.value}}" data-dtype="Number"/>
+                <hr />
+                <span class="mm-stat-max">{{system.focus.max}}</span>
+              </div>
+            </div>
+            <div class="mm-stat-corner-block">
+              <label class="mm-label -sm">{{localize "MARVEL_MULTIVERSE.Sheet.DR"}}</label>
+              <div class="mm-input">
+                {{#if (gt system.focusDamageReduction 0)}}-{{/if}}{{system.focusDamageReduction}}
+              </div>
+            </div>
+          </div>
+
+          <div class="flexrow -relative">
+            <div class="mm-stat-block">
+              <label class="mm-label">{{localize "MARVEL_MULTIVERSE.Sheet.Speed"}}</label>
+              <div class="mm-speed-fields">
+                {{#each system.movement as |mvmnt|}}
+                  {{#if mvmnt.active}}
+                    <div class="flexrow -gap-sm">
+                      <span>{{mvmnt.label}}:</span><span>{{mvmnt.value}}</span>
+                    </div>
+                  {{/if}}
+                {{/each}}
+              </div>
+            </div>
+            <div class="mm-stat-corner-block rollable roll-initiative" data-action="rollInitiative" title="{{localize 'InitiativeRoll'}}">
+              <label class="mm-label -sm">{{localize "MARVEL_MULTIVERSE.Sheet.Initiative"}}</label>
+              <div class="mm-input">
+                {{system.attributes.init.value}}{{#if system.attributes.init.edge}} <span title="{{localize 'MARVEL_MULTIVERSE.edgeMode.edge'}}">V</span>{{/if}}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {{!-- GM Quick Toolbar: Sheet Color + Restore + Wizard --}}
+        <div class="mm-npc-toolbar">
+          <div class="mm-theme-picker" title="{{localize 'MARVEL_MULTIVERSE.Theme.SheetColor'}}">
+            {{#each sheetColorPresets as |preset|}}
+              <button
+                type="button"
+                class="mm-color-swatch {{#if preset.active}}active{{/if}}"
+                data-action="setSheetColor"
+                data-color="{{preset.hex}}"
+                style="background: {{preset.hex}};"
+                title="{{preset.label}}"
+                aria-label="{{preset.label}}"
+              ></button>
+            {{/each}}
+            <label class="mm-color-custom" title="{{localize 'MARVEL_MULTIVERSE.Theme.CustomColor'}}">
+              <input type="color" name="system.sheetColor" value="{{sheetColor}}" aria-label="{{localize 'MARVEL_MULTIVERSE.Theme.CustomColor'}}"/>
+              <i class="fas fa-palette"></i>
+            </label>
+          </div>
+          <div class="mm-npc-toolbar-actions">
+            <button type="button" class="mm-npc-btn" data-action="restoreResources" title="{{localize 'MARVEL_MULTIVERSE.Sheet.RestoreResourcesHint'}}">
+              <i class="fas fa-heart-pulse"></i> {{localize "MARVEL_MULTIVERSE.Sheet.RestoreResources"}}
+            </button>
+            <button type="button" class="mm-wizard-open-btn" data-action="openWizard" title="{{localize 'MARVEL_MULTIVERSE.Wizard.Title'}}">
+              <i class="fas fa-wand-magic-sparkles"></i> {{localize "MARVEL_MULTIVERSE.Wizard.OpenButton"}}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
   </header>
+
+  {{!-- Tactical 2-Column Combat Body --}}
+  <section class="mm-npc-grid">
+    {{!-- Left Column: Abilities, Damage, Weapons --}}
+    <div class="mm-npc-col">
+      <div class="flexrow mm-styled-container mm-abilities-block">
+        <h3>{{localize "MARVEL_MULTIVERSE.Sheet.Abilities"}}</h3>
+        <ul class="mm-styled-container-body mm-ability-rows">
+          <li>
+            <div></div>
+            <div>{{localize "MARVEL_MULTIVERSE.Sheet.AbilityScore"}}</div>
+            <div>{{localize "MARVEL_MULTIVERSE.Sheet.DefenseScore"}}</div>
+            <div>{{localize "MARVEL_MULTIVERSE.Sheet.NonCombatChecks"}}</div>
+          </li>
+          {{#each system.abilities as |ability key|}}
+            <li>
+              <div class="mm-ability-name rollable" data-action="roll" data-formula="{1d6,1dm,1d6}+@abilities.{{key}}.value" data-label="{{key}}">
+                {{ability.label}}
+              </div>
+              <div>
+                <input type="number" name="system.abilities.{{key}}.value" value="{{ability.value}}" data-dtype="Number"/>
+              </div>
+              <div>
+                <div>{{ability.defense}}</div>
+              </div>
+              <div>
+                <span class="rollable" data-action="roll" data-formula="{1d6,1dm,1d6}+@abilities.{{key}}.noncom" data-label="{{key}}">{{numberFormat ability.noncom decimals=0 sign=true}}</span>
+              </div>
+            </li>
+          {{/each}}
+        </ul>
+      </div>
+
+      <div class="mm-styled-container mm-damage-block">
+        <h3>{{localize "MARVEL_MULTIVERSE.Sheet.Damage"}}</h3>
+        <ul class="mm-styled-container-body mm-damage-rows">
+          <li>
+            <h6>{{localize "MARVEL_MULTIVERSE.Ability.Mel.abbr"}}</h6>
+            <div class="mm-damage-multiply">
+              <img src="systems/marvel-multiverso-rpg/assets/icons/marvel-1.svg" title="{{localize 'MARVEL_MULTIVERSE.MarvelResult.M'}}" alt="">
+              <span>x</span>
+              <span>{{system.abilities.mle.damageMultiplier}}</span>
+            </div>
+            <span>+</span>
+            <div class="mm-damage-addition">{{system.abilities.mle.value}}</div>
+          </li>
+          <li>
+            <h6>{{localize "MARVEL_MULTIVERSE.Ability.Agl.long"}}</h6>
+            <div class="mm-damage-multiply">
+              <img src="systems/marvel-multiverso-rpg/assets/icons/marvel-1.svg" title="{{localize 'MARVEL_MULTIVERSE.MarvelResult.M'}}" alt="">
+              <span>x</span>
+              <span>{{system.abilities.agl.damageMultiplier}}</span>
+            </div>
+            <span>+</span>
+            <div class="mm-damage-addition">{{system.abilities.agl.value}}</div>
+          </li>
+          <li>
+            <h6>{{localize "MARVEL_MULTIVERSE.Ability.Ego.long"}}</h6>
+            <div class="mm-damage-multiply">
+              <img src="systems/marvel-multiverso-rpg/assets/icons/marvel-1.svg" title="{{localize 'MARVEL_MULTIVERSE.MarvelResult.M'}}" alt="">
+              <span>x</span>
+              <span>{{system.abilities.ego.damageMultiplier}}</span>
+            </div>
+            <span>+</span>
+            <div class="mm-damage-addition">{{system.abilities.ego.value}}</div>
+          </li>
+          <li>
+            <h6>{{localize "MARVEL_MULTIVERSE.Ability.Log.long"}}</h6>
+            <div class="mm-damage-multiply">
+              <img src="systems/marvel-multiverso-rpg/assets/icons/marvel-1.svg" title="{{localize 'MARVEL_MULTIVERSE.MarvelResult.M'}}" alt="">
+              <span>x</span>
+              <span>{{system.abilities.log.damageMultiplier}}</span>
+            </div>
+            <span>+</span>
+            <div class="mm-damage-addition">{{system.abilities.log.value}}</div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="mm-styled-container mm-gear-block">
+        <h3>{{localize "MARVEL_MULTIVERSE.Sheet.Weapons"}}</h3>
+        <div class="mm-styled-container-body">
+          {{> "systems/marvel-multiverso-rpg/templates/actor/parts/actor-weapons.hbs"}}
+        </div>
+      </div>
+    </div>
+
+    {{!-- Right Column: Powers, Traits & Tags, GM Tactics --}}
+    <div class="mm-npc-col">
+      <div class="mm-styled-container mm-powers-block">
+        <h3>{{localize "MARVEL_MULTIVERSE.Sheet.Powers"}}</h3>
+        <div class="mm-styled-container-body">
+          <div class="mm-styled-field -sm">
+            <label class="mm-styled-label -align-left"><span>{{localize "MARVEL_MULTIVERSE.Sheet.DefaultElement"}}</span></label>
+            <div class="mm-styled-input">
+              <select name="system.defaultElement">
+                {{selectOptions elements selected=system.defaultElement labelAttr="label" blank=""}}
+              </select>
+            </div>
+          </div>
+          {{> "systems/marvel-multiverso-rpg/templates/actor/parts/actor-powers.hbs"}}
+        </div>
+      </div>
+
+      <div class="mm-styled-container mm-traitstags-block">
+        <h3>{{localize "MARVEL_MULTIVERSE.Sheet.TraitsTags"}}</h3>
+        <div class="mm-styled-container-body">
+          {{> "systems/marvel-multiverso-rpg/templates/actor/parts/actor-traits.hbs"}}
+          {{> "systems/marvel-multiverso-rpg/templates/actor/parts/actor-tags.hbs"}}
+        </div>
+      </div>
+
+      <div class="mm-styled-container mm-npc-tactics-block">
+        <h3>{{localize "MARVEL_MULTIVERSE.Sheet.GmTactics"}}</h3>
+        <div class="mm-styled-container-body mm-npc-tactics-body">
+          <prose-mirror name="system.history" value="{{system.history}}" compact toggled>
+            {{{system.history}}}
+          </prose-mirror>
+        </div>
+      </div>
+    </div>
+  </section>
 </div>
