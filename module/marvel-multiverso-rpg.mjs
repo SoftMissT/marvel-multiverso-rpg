@@ -6,6 +6,8 @@ import { ChatMessageMarvel } from "./documents/chat-message.mjs";
 import { MarvelMultiverseCharacterSheet } from "./sheets/character-sheet.mjs";
 import { MarvelMultiverseNPCSheet } from "./sheets/npc-sheet.mjs";
 import { MarvelMultiverseItemSheet } from "./sheets/item-sheet.mjs";
+import { MarvelMultiverseItemForge } from "./sheets/item-forge.mjs";
+import { MarvelMultiverseCharacterWizard } from "./sheets/character-wizard.mjs";
 // Import helper/utility classes and constants.
 import { preloadHandlebarsTemplates } from "./helpers/templates.mjs";
 import { MARVEL_MULTIVERSE } from "./config.mjs";
@@ -23,8 +25,26 @@ globalThis.MarvelMultiverse = {
   MarvelMultiverseCharacterSheet,
   MarvelMultiverseNPCSheet,
   MarvelMultiverseItemSheet,
+  MarvelMultiverseItemForge,
+  MarvelMultiverseCharacterWizard,
+  openItemForge: (options = {}) =>
+    new MarvelMultiverseItemForge(options).render(true),
   ChatMessageMarvel,
 };
+
+Hooks.on("renderItemDirectory", (_app, html) => {
+  if (!game.user?.can("ITEM_CREATE")) return;
+  const root = html instanceof HTMLElement ? html : html?.[0];
+  if (!root || root.querySelector(".mm-forge-dir-btn")) return;
+  const headerActions = root.querySelector(".header-actions");
+  if (!headerActions) return;
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "mm-forge-dir-btn";
+  btn.innerHTML = `<i class="fas fa-hammer"></i> ${game.i18n.localize("MARVEL_MULTIVERSE.Forge.DirButton")}`;
+  btn.addEventListener("click", () => new MarvelMultiverseItemForge().render(true));
+  headerActions.appendChild(btn);
+});
 
 /* -------------------------------------------- */
 /*  Init Hook                                   */
@@ -434,5 +454,7 @@ export {
   MarvelMultiverseCharacterSheet,
   MarvelMultiverseNPCSheet,
   MarvelMultiverseItemSheet,
+  MarvelMultiverseItemForge,
+  MarvelMultiverseCharacterWizard,
   ChatMessageMarvel,
 };

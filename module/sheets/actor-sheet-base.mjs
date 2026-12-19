@@ -2,9 +2,45 @@ import {
   onManageActiveEffect,
   prepareActiveEffectCategories,
 } from "../helpers/effects.mjs";
+import { MarvelMultiverseCharacterWizard } from "./character-wizard.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ActorSheetV2 } = foundry.applications.sheets;
+
+export const SHEET_COLOR_PRESETS = [
+  { hex: "#e41d18", label: "MARVEL_MULTIVERSE.Theme.Crimson" },
+  { hex: "#1d6fe8", label: "MARVEL_MULTIVERSE.Theme.Cobalt" },
+  { hex: "#1d9a4b", label: "MARVEL_MULTIVERSE.Theme.Gamma" },
+  { hex: "#7c3aed", label: "MARVEL_MULTIVERSE.Theme.Mystic" },
+  { hex: "#d97706", label: "MARVEL_MULTIVERSE.Theme.Armor" },
+  { hex: "#475569", label: "MARVEL_MULTIVERSE.Theme.Stealth" },
+];
+
+/**
+ * Derive a cohesive dark/deep/glow palette from a base hex color and apply CSS variables.
+ * @param {HTMLElement|null} element
+ * @param {string} hex
+ */
+export function applySheetTheme(element, hex) {
+  if (!element) return;
+  const clean = /^#[0-9a-f]{6}$/i.test(String(hex || "").trim())
+    ? String(hex).trim()
+    : "#e41d18";
+  const r = Number.parseInt(clean.slice(1, 3), 16);
+  const g = Number.parseInt(clean.slice(3, 5), 16);
+  const b = Number.parseInt(clean.slice(5, 7), 16);
+  const shade = (factor) => {
+    const sr = Math.round(r * factor);
+    const sg = Math.round(g * factor);
+    const sb = Math.round(b * factor);
+    return `#${[sr, sg, sb].map((v) => v.toString(16).padStart(2, "0")).join("")}`;
+  };
+  element.style.setProperty("--mm-accent", clean);
+  element.style.setProperty("--mm-accent-dark", shade(0.58));
+  element.style.setProperty("--mm-accent-deep", shade(0.24));
+  element.style.setProperty("--mm-accent-soft", `rgba(${r}, ${g}, ${b}, 0.16)`);
+  element.style.setProperty("--mm-accent-glow", `rgba(${r}, ${g}, ${b}, 0.42)`);
+}
 
 /**
  * Shared base ActorSheetV2 for Character and NPC sheets in Marvel Multiverso RPG (Foundry VTT v14+).
@@ -13,6 +49,11 @@ const { ActorSheetV2 } = foundry.applications.sheets;
 export class MarvelMultiverseActorSheetBase extends HandlebarsApplicationMixin(
   ActorSheetV2
 ) {
+  /** @override */
+  tabGroups = {
+    primary: "abilities",
+  };
+
   /** @override */
   static DEFAULT_OPTIONS = {
     classes: ["marvel-multiverse", "sheet", "actor"],
@@ -28,6 +69,8 @@ export class MarvelMultiverseActorSheetBase extends HandlebarsApplicationMixin(
       itemDelete: MarvelMultiverseActorSheetBase.#onItemDelete,
       roll: MarvelMultiverseActorSheetBase.#onRollAction,
       rollInitiative: MarvelMultiverseActorSheetBase.#onRollInitiative,
+      openWizard: MarvelMultiverseActorSheetBase.#onOpenWizard,
+      setSheetColor: MarvelMultiverseActorSheetBase.#onSetSheetColor,
       create: MarvelMultiverseActorSheetBase.#onManageEffect,
       edit: MarvelMultiverseActorSheetBase.#onManageEffect,
       delete: MarvelMultiverseActorSheetBase.#onManageEffect,
@@ -63,13 +106,20 @@ export class MarvelMultiverseActorSheetBase extends HandlebarsApplicationMixin(
     );
 
     context.teamManeuverTypes = Object.fromEntries(
-      CONFIG.MARVEL_MULTIVERSE.teamManeuvers.map((teamMan) => [
-        teamMan.maneuverType.toLowerCase(),
-        teamMan.maneuverType,
-      ])
+      CONFIG.MARVEL_MULTIVERSE.teamManeuvers.map((teamMan) => {
+        const key = teamMan.maneuverType.toLowerCase();
+        const i18nKey = `MARVEL_MULTIVERSE.TeamManeuver.${key}`;
+        const label = game.i18n.has(i18nKey)
+          ? game.i18n.localize(i18nKey)
+          : teamMan.maneuverType;
+        return [key, label];
+      })
+    );
+    const lvPrefix = game.i18n.localize(
+      "MARVEL_MULTIVERSE.Sheet.TeamManeuverLevelBlank"
     );
     context.teamManeuverLevels = Object.fromEntries(
-      [1, 2, 3].map((tml) => [tml, tml.toString()])
+      [1, 2, 3].map((tml) => [tml, `${lvPrefix} ${tml}`])
     );
 
     context.elements = Object.fromEntries(
@@ -82,6 +132,14 @@ export class MarvelMultiverseActorSheetBase extends HandlebarsApplicationMixin(
     context.effects = prepareActiveEffectCategories(
       this.actor.allApplicableEffects()
     );
+
+    const activeColor = (this.actor.system.sheetColor || "#e41d18").toLowerCase();
+    context.sheetColor = activeColor;
+    context.sheetColorPresets = SHEET_COLOR_PRESETS.map((p) => ({
+      hex: p.hex,
+      label: game.i18n.localize(p.label),
+      active: p.hex.toLowerCase() === activeColor,
+    }));
 
     return context;
   }
@@ -156,6 +214,54 @@ export class MarvelMultiverseActorSheetBase extends HandlebarsApplicationMixin(
         context.system.origins.push(i);
       }
     }
+
+    const rank = Math.max(1, Number(context.system.attributes?.rank?.value) || 1);
+    const abilityValues = Object.values(context.system.abilities ?? {}).map(
+      (a) => Number(a.value) || 0
+    );
+    const abilityPointsUsed = abilityValues.reduce((sum, v) => sum + v, 0);
+    const abilityPointsMax = rank * 5;
+    const abilityCap = rank + 3;
+    const abilityOverCap = abilityValues.some((v) => v > abilityCap);
+
+    // Core Rulebook p. 67: 4 powers/rank + Thematic Bonus (rank - non-Basic power sets used)
+    const powerItems = context.items.filter((i) => i.type === "power");
+    const powersUsed = powerItems.length;
+    const nonBasicSets = new Set(
+      powerItems
+        .map((p) => String(p.system?.powerSet || "Basic").trim())
+        .filter((ps) => ps && ps.toLowerCase() !== "basic")
+    );
+    const thematicBonus =
+      powersUsed > 0 && nonBasicSets.size < rank ? rank - nonBasicSets.size : 0;
+    const powersMax = rank * 4 + thematicBonus;
+
+    // Core Rulebook p. 45 & 49: 1 extra trait per rank (plus Origin/Occupation traits)
+    const traitsCount = context.items.filter((i) => i.type === "trait").length;
+
+    context.creationBudget = {
+      rank,
+      abilityPointsUsed,
+      abilityPointsMax,
+      abilityCap,
+      abilityStatus:
+        abilityPointsUsed > abilityPointsMax || abilityOverCap
+          ? "over"
+          : abilityPointsUsed === abilityPointsMax
+            ? "exact"
+            : "under",
+      powersUsed,
+      powersMax,
+      thematicBonus,
+      traitsCount,
+      traitsExtraRank: rank,
+      powersStatus:
+        powersUsed > powersMax
+          ? "over"
+          : powersUsed === powersMax
+            ? "exact"
+            : "under",
+    };
   }
 
   /* -------------------------------------------- */
@@ -164,10 +270,22 @@ export class MarvelMultiverseActorSheetBase extends HandlebarsApplicationMixin(
   _onRender(context, options) {
     super._onRender(context, options);
 
+    applySheetTheme(this.element, this.actor.system.sheetColor);
+
+    const colorInput = this.element.querySelector('input[name="system.sheetColor"]');
+    if (colorInput) {
+      colorInput.addEventListener("input", (ev) => {
+        applySheetTheme(this.element, ev.target.value);
+      });
+    }
+
     new foundry.applications.ux.Tabs({
       navSelector: ".sheet-tabs",
       contentSelector: ".sheet-body",
-      initial: "abilities",
+      initial: this.tabGroups.primary || "abilities",
+      callback: (_event, _tabs, active) => {
+        this.tabGroups.primary = active;
+      },
     }).bind(this.element);
 
     const sizeSelect = this.element.querySelector('select[name="system.size"]');
@@ -231,6 +349,17 @@ export class MarvelMultiverseActorSheetBase extends HandlebarsApplicationMixin(
 
   static #onRollInitiative() {
     return this.actor.rollInitiative({ createCombatants: true });
+  }
+
+  static #onOpenWizard() {
+    new MarvelMultiverseCharacterWizard(this.actor).render(true);
+  }
+
+  static async #onSetSheetColor(_event, target) {
+    const color = target.dataset.color;
+    if (!color) return;
+    applySheetTheme(this.element, color);
+    await this.actor.update({ "system.sheetColor": color });
   }
 
   static #onRollAction(event, target) {
@@ -354,7 +483,7 @@ export class MarvelMultiverseActorSheetBase extends HandlebarsApplicationMixin(
    * @param {HTMLElement} element
    * @private
    */
-  _handleRoll(event, element) {
+  async _handleRoll(event, element) {
     event.preventDefault();
     const dataset = element.dataset;
 
@@ -366,6 +495,10 @@ export class MarvelMultiverseActorSheetBase extends HandlebarsApplicationMixin(
     }
 
     if (dataset.formula) {
+      let focusNote = "";
+      if (item?.type === "power" && typeof item.spendFocusCost === "function") {
+        focusNote = await item.spendFocusCost();
+      }
       const abilityKey = dataset.label;
       const abilityI18n = CONFIG.MARVEL_MULTIVERSE.abilities[abilityKey];
       const ability = abilityI18n
@@ -376,6 +509,9 @@ export class MarvelMultiverseActorSheetBase extends HandlebarsApplicationMixin(
         const itemTypeLabel =
           game.i18n.localize(`TYPES.Item.${item.type}`) || item.type;
         label += `<br/>${itemTypeLabel}: ${item.name}`;
+      }
+      if (focusNote) {
+        label += `<br/>${focusNote}`;
       }
       const title = dataset.power ? `[${game.i18n.localize("TYPES.Item.power")}] ${dataset.power}` : "";
 
@@ -405,12 +541,18 @@ export class MarvelMultiverseActorSheetBase extends HandlebarsApplicationMixin(
         this.actor.getRollData()
       );
 
-      roll.toMessage(
+      await roll.toMessage(
         {
           speaker,
           flavor: label,
           rollMode,
           title,
+          flags: {
+            "marvel-multiverso-rpg": {
+              itemId: itemId ?? null,
+              actorId: this.actor.id,
+            },
+          },
         },
         { rollMode, itemId }
       );

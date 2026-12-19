@@ -1,0 +1,259 @@
+<div class="mm-wizard-shell">
+  {{!-- Type Selector Tabs --}}
+  <nav class="mm-wizard-steps mm-forge-tabs" aria-label="{{localize 'MARVEL_MULTIVERSE.Forge.Title'}}">
+    {{#each typeTabs as |tab|}}
+      <button type="button" class="mm-step-btn {{#if tab.active}}active{{/if}}" data-action="selectType" data-type="{{tab.type}}">
+        <span>{{tab.label}}</span>
+      </button>
+    {{/each}}
+  </nav>
+
+  <section class="mm-wizard-body">
+    <div class="mm-wizard-panel">
+      {{!-- Common Header: Name & Destination --}}
+      <div class="mm-wizard-grid-2">
+        <div class="mm-wizard-field">
+          <label for="mm-forge-name">{{localize "MARVEL_MULTIVERSE.Sheet.Name"}} *</label>
+          <input id="mm-forge-name" type="text" name="name" value="{{d.name}}" placeholder="{{localize 'MARVEL_MULTIVERSE.Forge.NamePlaceholder'}}"/>
+        </div>
+        <div class="mm-wizard-field">
+          <label for="mm-forge-dest">{{localize "MARVEL_MULTIVERSE.Forge.Destination"}}</label>
+          <select id="mm-forge-dest" name="targetActorId">
+            {{selectOptions actorOptions selected=d.targetActorId blank=(localize "MARVEL_MULTIVERSE.Forge.WorldDirectory")}}
+          </select>
+        </div>
+      </div>
+
+      {{!-- POWER --}}
+      {{#if isPower}}
+        <div class="mm-wizard-grid-2">
+          <div class="mm-wizard-field">
+            <label for="mm-forge-ps">{{localize "MARVEL_MULTIVERSE.Sheet.PowerSet"}}</label>
+            <select id="mm-forge-ps" name="powerSet">
+              {{selectOptions powerSetOptions selected=d.powerSet}}
+            </select>
+          </div>
+          <div class="mm-wizard-field">
+            <label for="mm-forge-el">{{localize "MARVEL_MULTIVERSE.Sheet.DefaultElement"}}</label>
+            <select id="mm-forge-el" name="element">
+              {{selectOptions elementOptions selected=d.element blank="—"}}
+            </select>
+          </div>
+          <div class="mm-wizard-field">
+            <label for="mm-forge-action">{{localize "MARVEL_MULTIVERSE.Sheet.Action"}}</label>
+            <input id="mm-forge-action" type="text" name="action" value="{{d.action}}"/>
+          </div>
+          <div class="mm-wizard-field">
+            <label for="mm-forge-cost">{{localize "MARVEL_MULTIVERSE.Sheet.Cost"}}</label>
+            <input id="mm-forge-cost" type="text" name="cost" value="{{d.cost}}" placeholder="Ex.: 5 Foco"/>
+          </div>
+          <div class="mm-wizard-field">
+            <label for="mm-forge-range">{{localize "MARVEL_MULTIVERSE.Sheet.Range"}}</label>
+            <input id="mm-forge-range" type="text" name="range" value="{{d.range}}"/>
+          </div>
+          <div class="mm-wizard-field">
+            <label for="mm-forge-dur">{{localize "MARVEL_MULTIVERSE.Sheet.Duration"}}</label>
+            <input id="mm-forge-dur" type="text" name="duration" value="{{d.duration}}"/>
+          </div>
+          <div class="mm-wizard-field">
+            <label for="mm-forge-prereq">{{localize "MARVEL_MULTIVERSE.Sheet.Prerequisites"}}</label>
+            <input id="mm-forge-prereq" type="text" name="prerequisites" value="{{d.prerequisites}}" placeholder="Ex.: Ranque 2"/>
+          </div>
+          <div class="mm-wizard-field">
+            <label for="mm-forge-abl">{{localize "MARVEL_MULTIVERSE.Forge.AttackAbility"}}</label>
+            <select id="mm-forge-abl" name="ability">
+              {{selectOptions abilityOptions selected=d.ability blank=(localize "MARVEL_MULTIVERSE.Forge.NoRoll")}}
+            </select>
+          </div>
+          <div class="mm-wizard-field">
+            <label for="mm-forge-atgt">{{localize "MARVEL_MULTIVERSE.Sheet.VsDefense"}}</label>
+            <select id="mm-forge-atgt" name="attackTarget">
+              {{selectOptions abilityOptions selected=d.attackTarget blank="—"}}
+            </select>
+          </div>
+          <div class="mm-wizard-field">
+            <label for="mm-forge-dmgtype">{{localize "MARVEL_MULTIVERSE.Sheet.DamageType"}}</label>
+            <select id="mm-forge-dmgtype" name="damageType">
+              {{selectOptions damageTypeOptions selected=d.damageType}}
+            </select>
+          </div>
+          <div class="mm-wizard-field">
+            <label for="mm-forge-akind">{{localize "MARVEL_MULTIVERSE.Sheet.AttackKind"}}</label>
+            <select id="mm-forge-akind" name="attackKind">
+              {{selectOptions attackKindOptions selected=d.attackKind}}
+            </select>
+          </div>
+          <div class="mm-wizard-field">
+            <label for="mm-forge-amult">{{localize "MARVEL_MULTIVERSE.Sheet.DamageMultiplierBonus"}}</label>
+            <input id="mm-forge-amult" type="number" name="attackMultiplier" value="{{d.attackMultiplier}}"/>
+          </div>
+        </div>
+        <div class="mm-wizard-field">
+          <label for="mm-forge-effect">{{localize "MARVEL_MULTIVERSE.Sheet.Effect"}}</label>
+          <textarea id="mm-forge-effect" name="effect" rows="2">{{d.effect}}</textarea>
+        </div>
+      {{/if}}
+
+      {{!-- ORIGIN --}}
+      {{#if isOrigin}}
+        <div class="mm-wizard-grid-2">
+          <div class="mm-wizard-field">
+            <label for="mm-forge-minrank">{{localize "MARVEL_MULTIVERSE.Forge.MinRank"}}</label>
+            <input id="mm-forge-minrank" type="number" name="minimumRank" min="0" max="6" value="{{d.minimumRank}}"/>
+          </div>
+          <div class="mm-wizard-field">
+            <label for="mm-forge-sugocc">{{localize "MARVEL_MULTIVERSE.Forge.SuggestedOccupation"}}</label>
+            <input id="mm-forge-sugocc" type="text" name="suggestedOccupation" value="{{d.suggestedOccupation}}"/>
+          </div>
+          <div class="mm-wizard-field">
+            <label for="mm-forge-ex">{{localize "MARVEL_MULTIVERSE.Sheet.Examples"}}</label>
+            <input id="mm-forge-ex" type="text" name="examples" value="{{d.examples}}"/>
+          </div>
+          <div class="mm-wizard-field">
+            <label for="mm-forge-lim">{{localize "MARVEL_MULTIVERSE.Forge.Limitation"}}</label>
+            <input id="mm-forge-lim" type="text" name="limitation" value="{{d.limitation}}"/>
+          </div>
+        </div>
+        <div class="mm-wizard-field">
+          <label for="mm-forge-ltraits">{{localize "MARVEL_MULTIVERSE.Forge.LinkedTraits"}} <small>({{localize "MARVEL_MULTIVERSE.Wizard.CommaHint"}})</small></label>
+          <input id="mm-forge-ltraits" type="text" name="linkedTraits" value="{{d.linkedTraits}}" placeholder="Ex.: Presença, Determinação"/>
+        </div>
+        <div class="mm-wizard-field">
+          <label for="mm-forge-ltags">{{localize "MARVEL_MULTIVERSE.Forge.LinkedTags"}} <small>({{localize "MARVEL_MULTIVERSE.Wizard.CommaHint"}})</small></label>
+          <input id="mm-forge-ltags" type="text" name="linkedTags" value="{{d.linkedTags}}" placeholder="Ex.: Fator X, Odiado e Temido"/>
+        </div>
+        <div class="mm-wizard-field">
+          <label for="mm-forge-lpowers">{{localize "MARVEL_MULTIVERSE.Forge.LinkedPowers"}} <small>({{localize "MARVEL_MULTIVERSE.Wizard.CommaHint"}})</small></label>
+          <input id="mm-forge-lpowers" type="text" name="linkedPowers" value="{{d.linkedPowers}}" placeholder="Ex.: Voo 1, Força Poderosa 1"/>
+        </div>
+      {{/if}}
+
+      {{!-- OCCUPATION --}}
+      {{#if isOccupation}}
+        <div class="mm-wizard-field">
+          <label for="mm-forge-oex">{{localize "MARVEL_MULTIVERSE.Sheet.Examples"}}</label>
+          <input id="mm-forge-oex" type="text" name="examples" value="{{d.examples}}"/>
+        </div>
+        <div class="mm-wizard-field">
+          <label for="mm-forge-otraits">{{localize "MARVEL_MULTIVERSE.Forge.LinkedTraits"}} <small>({{localize "MARVEL_MULTIVERSE.Wizard.CommaHint"}})</small></label>
+          <input id="mm-forge-otraits" type="text" name="linkedTraits" value="{{d.linkedTraits}}" placeholder="Ex.: Conexões: Polícia, Investigação"/>
+        </div>
+        <div class="mm-wizard-field">
+          <label for="mm-forge-otags">{{localize "MARVEL_MULTIVERSE.Forge.LinkedTags"}} <small>({{localize "MARVEL_MULTIVERSE.Wizard.CommaHint"}})</small></label>
+          <input id="mm-forge-otags" type="text" name="linkedTags" value="{{d.linkedTags}}" placeholder="Ex.: Autoridade"/>
+        </div>
+      {{/if}}
+
+      {{!-- TRAIT / TAG --}}
+      {{#if isTrait}}
+        <div class="mm-wizard-grid-2">
+          <div class="mm-wizard-field">
+            <label for="mm-forge-rest">{{localize "MARVEL_MULTIVERSE.Sheet.Restriction"}}</label>
+            <input id="mm-forge-rest" type="text" name="restriction" value="{{d.restriction}}"/>
+          </div>
+          <div class="mm-wizard-field mm-forge-check">
+            <label><input type="checkbox" name="multiple" {{checked d.multiple}}/> {{localize "MARVEL_MULTIVERSE.Forge.Multiple"}}</label>
+          </div>
+        </div>
+      {{/if}}
+
+      {{#if isTag}}
+        <div class="mm-wizard-grid-2">
+          <div class="mm-wizard-field">
+            <label for="mm-forge-trest">{{localize "MARVEL_MULTIVERSE.Sheet.Restriction"}}</label>
+            <input id="mm-forge-trest" type="text" name="restriction" value="{{d.restriction}}"/>
+          </div>
+          <div class="mm-wizard-field">
+            <label for="mm-forge-trar">{{localize "MARVEL_MULTIVERSE.Forge.Rarity"}}</label>
+            <input id="mm-forge-trar" type="text" name="rarity" value="{{d.rarity}}"/>
+          </div>
+        </div>
+      {{/if}}
+
+      {{!-- WEAPON --}}
+      {{#if isWeapon}}
+        <div class="mm-wizard-field">
+          <label for="mm-forge-wpreset">{{localize "MARVEL_MULTIVERSE.Forge.WeaponPreset"}}</label>
+          <select id="mm-forge-wpreset" name="weaponPreset">
+            {{selectOptions weaponPresetOptions selected=d.weaponPreset blank=(localize "MARVEL_MULTIVERSE.Forge.WeaponPresetBlank")}}
+          </select>
+        </div>
+        <div class="mm-wizard-grid-2">
+          <div class="mm-wizard-field">
+            <label for="mm-forge-wkind">{{localize "MARVEL_MULTIVERSE.Sheet.AttackKind"}}</label>
+            <select id="mm-forge-wkind" name="weaponKind">
+              {{selectOptions attackKindOptions selected=d.weaponKind}}
+            </select>
+          </div>
+          <div class="mm-wizard-field">
+            <label for="mm-forge-wrange">{{localize "MARVEL_MULTIVERSE.Sheet.Range"}}</label>
+            <input id="mm-forge-wrange" type="text" name="weaponRange" value="{{d.weaponRange}}"/>
+          </div>
+          <div class="mm-wizard-field">
+            <label for="mm-forge-wabl">{{localize "MARVEL_MULTIVERSE.Sheet.Ability"}}</label>
+            <select id="mm-forge-wabl" name="weaponAbility">
+              {{selectOptions abilityOptions selected=d.weaponAbility}}
+            </select>
+          </div>
+          <div class="mm-wizard-field">
+            <label for="mm-forge-wtgt">{{localize "MARVEL_MULTIVERSE.Sheet.VsDefense"}}</label>
+            <select id="mm-forge-wtgt" name="weaponTarget">
+              {{selectOptions abilityOptions selected=d.weaponTarget}}
+            </select>
+          </div>
+          <div class="mm-wizard-field">
+            <label for="mm-forge-wmult">{{localize "MARVEL_MULTIVERSE.Sheet.DamageMultiplierBonus"}}</label>
+            <input id="mm-forge-wmult" type="text" name="damageMultiplierBonus" value="{{d.damageMultiplierBonus}}" placeholder="+1"/>
+          </div>
+          <div class="mm-wizard-field">
+            <label for="mm-forge-wdmg">{{localize "MARVEL_MULTIVERSE.Sheet.DamageType"}}</label>
+            <select id="mm-forge-wdmg" name="damageType">
+              {{selectOptions damageTypeOptions selected=d.damageType}}
+            </select>
+          </div>
+        </div>
+        <div class="mm-wizard-field">
+          <label for="mm-forge-wrule">{{localize "MARVEL_MULTIVERSE.Forge.SpecialRule"}}</label>
+          <input id="mm-forge-wrule" type="text" name="weaponRule" value="{{d.weaponRule}}"/>
+        </div>
+      {{/if}}
+
+      {{!-- AUTOMATED ACTIVE EFFECT (Power & Trait) --}}
+      {{#if supportsEffect}}
+        <div class="mm-forge-effect-box">
+          <div class="mm-wizard-grid-2">
+            <div class="mm-wizard-field">
+              <label for="mm-forge-epreset">{{localize "MARVEL_MULTIVERSE.Forge.AutoEffect"}}</label>
+              <select id="mm-forge-epreset" name="effectPreset">
+                {{selectOptions effectPresetOptions selected=d.effectPreset}}
+              </select>
+            </div>
+            <div class="mm-wizard-field">
+              <label for="mm-forge-eval">{{localize "MARVEL_MULTIVERSE.Forge.EffectValue"}}</label>
+              <input id="mm-forge-eval" type="number" name="effectValue" value="{{d.effectValue}}"/>
+            </div>
+          </div>
+        </div>
+      {{/if}}
+
+      <div class="mm-wizard-field">
+        <label for="mm-forge-desc">{{localize "MARVEL_MULTIVERSE.Sheet.Description"}}</label>
+        <textarea id="mm-forge-desc" name="description" rows="2">{{d.description}}</textarea>
+      </div>
+
+      <label class="mm-forge-folder-opt">
+        <input type="checkbox" name="autoFolder" {{checked d.autoFolder}}/>
+        <span>{{localize "MARVEL_MULTIVERSE.Forge.AutoFolder"}}</span>
+      </label>
+    </div>
+  </section>
+
+  <footer class="mm-wizard-footer">
+    <button type="button" class="mm-btn-ghost" data-action="createMacro">
+      <i class="fas fa-scroll"></i> {{localize "MARVEL_MULTIVERSE.Forge.CreateMacroBtn"}}
+    </button>
+    <button type="button" class="mm-btn-primary" data-action="createItem">
+      <i class="fas fa-hammer"></i> {{localize "MARVEL_MULTIVERSE.Forge.CreateBtn"}}
+    </button>
+  </footer>
+</div>

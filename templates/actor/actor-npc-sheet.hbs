@@ -30,7 +30,7 @@
                 <div class="mm-stat-block">
                   <label class="mm-label" for="system.health.value">{{localize "MARVEL_MULTIVERSE.Sheet.Health"}}</label>
                   <div class="mm-input">
-                    <input type="number" name="system.health.value" value="{{system.health.value}}" data-dtype="Number"/> | <input type="number" name="system.health.max" value="{{system.health.max}}" data-dtype="Number"/>
+                    <input type="number" name="system.health.value" value="{{system.health.value}}" data-dtype="Number"/> | <span class="mm-stat-max">{{system.health.max}}</span>
                     <span><label class="mm-label" for="system.health.damage-reduction">{{localize "MARVEL_MULTIVERSE.Sheet.DR"}}</label>
                     {{#if (gt system.healthDamageReduction 0)}}-{{/if}}
                     {{system.healthDamageReduction}}</span>
@@ -43,7 +43,7 @@
                   <div class="mm-stat-block">
                     <label class="mm-label" for="system.focus.value">{{localize "MARVEL_MULTIVERSE.Sheet.Focus"}}</label>
                     <div class="mm-input">
-                      <input type="number" name="system.focus.value" value="{{system.focus.value}}" data-dtype="Number"/> | <input type="number" name="system.focus.max" value="{{system.focus.max}}" data-dtype="Number"/>
+                      <input type="number" name="system.focus.value" value="{{system.focus.value}}" data-dtype="Number"/> | <span class="mm-stat-max">{{system.focus.max}}</span>
                       <span><label class="mm-label" for="system.health.damage-reduction">{{localize "MARVEL_MULTIVERSE.Sheet.DR"}}</label>
                       {{#if (gt system.focusDamageReduction 0)}}-{{/if}}
                       {{system.focusDamageReduction}}</span>

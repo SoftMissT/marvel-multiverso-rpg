@@ -159,6 +159,12 @@ export class ChatMessageMarvel extends ChatMessage {
                 'click',
                 this._onClickDamageButton.bind(this)
             );
+            for (const btn of html.querySelectorAll('button[data-action="applyDamage"]')) {
+                btn.addEventListener('click', this._onClickApplyDamageButton.bind(this));
+            }
+            for (const btn of html.querySelectorAll('button[data-action="undoDamage"]')) {
+                btn.addEventListener('click', this._onClickUndoDamageButton.bind(this));
+            }
         }
     }
 
@@ -275,35 +281,109 @@ export class ChatMessageMarvel extends ChatMessage {
         const marvelRoll = sixOneSixPool.rolls[1];
 
         const [marvelDie] = marvelRoll.dice;
-        const damageMultiplier = actor.system.abilities[abilityAbr].damageMultiplier;
+        const itemId = chatMessage.getFlag('marvel-multiverso-rpg', 'itemId');
+        const rolledItem = itemId ? actor.items.get(itemId) : null;
+        const rank = Math.max(1, Number(actor.system.attributes?.rank?.value) || 1);
+        const baseAbilityMult = actor.system.abilities[abilityAbr].damageMultiplier;
+        const actorBonus = Math.max(0, baseAbilityMult - rank);
+
+        const rawWeaponBonus = String(
+            rolledItem?.system?.damageMultiplierBonus ??
+                rolledItem?.system?.attackMultiplier ??
+                '0'
+        ).trim();
+        const isMultiplierDouble = /^[x×]\s*2$/i.test(rawWeaponBonus);
+        const itemBonus = isMultiplierDouble
+            ? 0
+            : Number.parseInt(rawWeaponBonus.replace(/[^\d-]/g, ''), 10) || 0;
+
+        // Core Rulebook p. 34: Damage multiplier bonuses do NOT stack — largest bonus wins.
+        const bestBonus = Math.max(actorBonus, itemBonus);
+        let damageMultiplier = rank + bestBonus;
+        if (isMultiplierDouble) {
+            damageMultiplier = Math.max(1, damageMultiplier) * 2;
+        }
+        const multFormulaNote = isMultiplierDouble
+            ? `(Ranque ${rank}${bestBonus ? ` +${bestBonus}` : ''}) &times;2`
+            : `Ranque ${rank}${bestBonus ? ` + maior bônus (+${bestBonus})` : ''}`;
+
+        // Core Rulebook p. 34: Holding Back — attacker with Heroic tag stops 1 pt short of killing/shattering.
+        const hasHeroicTag = actor.items.some(
+            (i) => i.type === 'tag' && /^(heroic|heroico|heróico)$/i.test(i.name.trim())
+        );
 
         const targetTokens =
-            canvas?.tokens?.objects?.children?.filter((t) => t.isTargeted) ??
-            Array.from(game.user.targets ?? []);
+            Array.from(game.user.targets ?? []).length > 0
+                ? Array.from(game.user.targets)
+                : (canvas?.tokens?.objects?.children?.filter((t) => t.isTargeted) ?? []);
 
         const abilityValue = actor.system.abilities[abilityAbr].value;
+        const seenUuids = new Set();
+        const targets = targetTokens
+            .map((t) => t.actor)
+            .filter((t) => {
+                if (!t || seenUuids.has(t.uuid)) return false;
+                seenUuids.add(t.uuid);
+                return true;
+            });
 
-        const targets = targetTokens.map((t) => t.actor).filter(Boolean);
-
+        const resourcePath = isFocusDamage ? 'system.focus.value' : 'system.health.value';
         const fantasticLabel = fantastic ? ` (${game.i18n.localize('MARVEL_MULTIVERSE.fantasticRoll')})` : '';
-        const damageContent = targets.map((t) => {
+        const undoLabel = game.i18n.localize('MARVEL_MULTIVERSE.Sheet.UndoDamage');
+        const applyLabel = game.i18n.localize('MARVEL_MULTIVERSE.Sheet.ApplyDamageSelected');
+        const damageContent = [];
+
+        for (const t of targets) {
             const damageReduction = isFocusDamage
-                ? t.system.focusDamageReduction
-                : t.system.healthDamageReduction;
+                ? (t.system.focusDamageReduction || 0)
+                : (t.system.healthDamageReduction || 0);
             const dmgMultiplier = Math.max(0, damageMultiplier - damageReduction);
             let dmg = dmgMultiplier === 0 ? 0 : marvelDie.total * dmgMultiplier + abilityValue;
             if (fantastic) dmg = dmg * 2;
-            return `<p><b>${t.name}</b> sofre <b>${dmg}${fantasticLabel}</b> de dano em ${damageTypeLabel}.<br/>Dado Marvel: ${marvelDie.total} &times; (${damageMultiplier} - RD ${damageReduction} = ${dmgMultiplier}) + ${ability} (${abilityValue}).</p>`;
-        });
+            dmg = Math.max(0, dmg);
 
-        if (damageContent.length === 0) {
-            let dmg = marvelDie.total * damageMultiplier + abilityValue;
-            if (fantastic) dmg = dmg * 2;
+            let appliedHtml = '';
+            if (t.isOwner || game.user.isGM) {
+                const prev = Number(foundry.utils.getProperty(t, resourcePath)) || 0;
+                const maxRes = isFocusDamage
+                    ? (t.system.focus?.max || 10)
+                    : (t.system.health?.max || 10);
+                let next = Math.max(-300, prev - dmg);
+                let heldBack = false;
+                if (hasHeroicTag && prev > -maxRes && next <= -maxRes) {
+                    next = -maxRes + 1;
+                    heldBack = true;
+                }
+                await t.update({ [resourcePath]: next });
+
+                let statusBadge = '';
+                if (heldBack) {
+                    statusBadge = ` <strong>(${game.i18n.localize('MARVEL_MULTIVERSE.Sheet.HoldingBack')})</strong>`;
+                } else if (!isFocusDamage && next <= -maxRes) {
+                    statusBadge = ` <strong>(${game.i18n.localize('MARVEL_MULTIVERSE.Sheet.StatusDead')})</strong>`;
+                } else if (!isFocusDamage && next <= 0) {
+                    statusBadge = ` <strong>(${game.i18n.localize('MARVEL_MULTIVERSE.Sheet.StatusUnconscious')})</strong>`;
+                } else if (isFocusDamage && next <= -maxRes) {
+                    statusBadge = ` <strong>(${game.i18n.localize('MARVEL_MULTIVERSE.Sheet.StatusShattered')})</strong>`;
+                } else if (isFocusDamage && next <= 0) {
+                    statusBadge = ` <strong>(${game.i18n.localize('MARVEL_MULTIVERSE.Sheet.StatusDemoralized')})</strong>`;
+                }
+
+                appliedHtml = `<br/>${damageTypeLabel}: <b>${prev} &rarr; ${next}</b>${statusBadge} <button type="button" class="mm-chat-action-btn" data-action="undoDamage" data-uuid="${t.uuid}" data-path="${resourcePath}" data-prev="${prev}">${undoLabel}</button>`;
+            }
+
             damageContent.push(
-                `<p>Alvo(s) sofre(m) <b>${dmg}${fantasticLabel}</b> de dano em ${damageTypeLabel}.<br/>Dado Marvel: ${marvelDie.total} &times; multiplicador ${damageMultiplier} + ${ability} (${abilityValue}).</p>`
+                `<p><b>${t.name}</b> sofre <b>${dmg}${fantasticLabel}</b> de dano em ${damageTypeLabel}.<br/>Dado Marvel: ${marvelDie.total} &times; (${multFormulaNote} - RD ${damageReduction} = ${dmgMultiplier}) + ${ability} (${abilityValue}).${appliedHtml}</p>`
             );
         }
-        // const content = `<p>Delivers <b>${dmg}</b> points re: MarvelDie: ${marvelDie.total} &#42; damage multiplier: &#40; ${actor.system.abilities[abilityAbr].damageMultiplier} - damageReduction: ${damageReduction} &#61; ${damageMultiplier} &#41; + ${ability} score ${abilityValue} of damage.</p>`;
+
+        if (damageContent.length === 0) {
+            let dmg = Math.max(0, marvelDie.total * damageMultiplier + abilityValue);
+            if (fantastic) dmg = dmg * 2;
+            damageContent.push(
+                `<p>Alvo(s) sofre(m) <b>${dmg}${fantasticLabel}</b> de dano em ${damageTypeLabel}.<br/>Dado Marvel: ${marvelDie.total} &times; (${multFormulaNote} = ${damageMultiplier}) + ${ability} (${abilityValue}).<br/><button type="button" class="mm-chat-action-btn" data-action="applyDamage" data-focus="${isFocusDamage ? '1' : '0'}" data-base-mult="${damageMultiplier}" data-marvel="${marvelDie.total}" data-ability-val="${abilityValue}" data-fantastic="${fantastic ? '1' : '0'}">${applyLabel}</button></p>`
+            );
+        }
 
         const msgData = {
             speaker: ChatMessageMarvel.getSpeaker({ actor: actor }),
@@ -311,7 +391,70 @@ export class ChatMessageMarvel extends ChatMessage {
             flavor: flavorText,
             content: damageContent.join(''),
         };
-        ChatMessageMarvel.create(msgData);
+        return await ChatMessageMarvel.create(msgData);
+    }
+
+    /**
+     * Apply calculated damage to currently selected canvas tokens.
+     * @param {PointerEvent} event
+     */
+    async _onClickApplyDamageButton(event) {
+        event.preventDefault();
+        event.stopPropagation();
+        const btn = event.currentTarget;
+        const controlled = canvas?.tokens?.controlled ?? [];
+        if (controlled.length === 0) {
+            ui.notifications.warn(game.i18n.localize('MARVEL_MULTIVERSE.Sheet.NoTokensSelected'));
+            return;
+        }
+        const isFocusDamage = btn.dataset.focus === '1';
+        const baseMult = Number(btn.dataset.baseMult) || 0;
+        const marvelTotal = Number(btn.dataset.marvel) || 0;
+        const abilityVal = Number(btn.dataset.abilityVal) || 0;
+        const isFantastic = btn.dataset.fantastic === '1';
+        const resourcePath = isFocusDamage ? 'system.focus.value' : 'system.health.value';
+        const damageTypeLabel = isFocusDamage
+            ? game.i18n.localize('MARVEL_MULTIVERSE.DamageType.focus')
+            : game.i18n.localize('MARVEL_MULTIVERSE.DamageType.health');
+
+        for (const token of controlled) {
+            const targetActor = token.actor;
+            if (!targetActor || (!targetActor.isOwner && !game.user.isGM)) continue;
+            const dr = isFocusDamage
+                ? (targetActor.system.focusDamageReduction || 0)
+                : (targetActor.system.healthDamageReduction || 0);
+            const finalMult = Math.max(0, baseMult - dr);
+            let dmg = finalMult === 0 ? 0 : marvelTotal * finalMult + abilityVal;
+            if (isFantastic) dmg *= 2;
+            dmg = Math.max(0, dmg);
+
+            const prev = Number(foundry.utils.getProperty(targetActor, resourcePath)) || 0;
+            const next = Math.max(-300, prev - dmg);
+            await targetActor.update({ [resourcePath]: next });
+            ui.notifications.info(`${targetActor.name}: ${damageTypeLabel} ${prev} → ${next} (-${dmg})`);
+        }
+    }
+
+    /**
+     * Revert previously applied damage on a target actor.
+     * @param {PointerEvent} event
+     */
+    async _onClickUndoDamageButton(event) {
+        event.preventDefault();
+        event.stopPropagation();
+        const btn = event.currentTarget;
+        const uuid = btn.dataset.uuid;
+        const resourcePath = btn.dataset.path;
+        const prev = Number(btn.dataset.prev);
+        if (!uuid || !resourcePath || !Number.isFinite(prev)) return;
+
+        const targetDoc = await fromUuid(uuid);
+        const targetActor = targetDoc?.actor ?? targetDoc;
+        if (!targetActor || (!targetActor.isOwner && !game.user.isGM)) return;
+
+        await targetActor.update({ [resourcePath]: prev });
+        btn.disabled = true;
+        btn.textContent = game.i18n.localize('MARVEL_MULTIVERSE.Sheet.DamageUndone');
     }
 
     /**

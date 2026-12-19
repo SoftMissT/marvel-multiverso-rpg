@@ -186,6 +186,10 @@ export default class MarvelMultiverseActorBase extends foundry.abstract
       required: true,
       blank: true,
     });
+    schema.sheetColor = new fields.StringField({
+      required: true,
+      initial: "#e41d18",
+    });
 
     return schema;
   }
@@ -209,6 +213,21 @@ export default class MarvelMultiverseActorBase extends foundry.abstract
     this.movement.swim.value = Math.ceil(this.movement.run.value * 0.5);
 
     this.attributes.init.value += this.abilities.vig.value;
+
+    const healthEffectBonus =
+      this.health.max - (this._source?.health?.max ?? 0);
+    this.health.max =
+      Math.max(10, this.abilities.res.value * 30) + healthEffectBonus;
+
+    const focusEffectBonus =
+      this.focus.max - (this._source?.focus?.max ?? 0);
+    this.focus.max =
+      Math.max(10, this.abilities.vig.value * 30) + focusEffectBonus;
+
+    const karmaEffectBonus =
+      this.karma.max - (this._source?.karma?.max ?? 0);
+    this.karma.max =
+      Math.max(0, this.attributes.rank.value) + karmaEffectBonus;
 
     for (const key in this.movement) {
       this.movement[key].label =

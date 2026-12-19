@@ -6,6 +6,14 @@ export default class MarvelMultiverseWeapon extends MarvelMultiverseItemBase {
     const requiredInteger = { required: true, nullable: false, integer: true };
     const schema = MarvelMultiverseItemBase.defineSchema();
 
+    schema.ability = new fields.StringField({
+      required: true,
+      initial: "mle",
+    });
+    schema.attack = new fields.BooleanField({
+      required: true,
+      initial: true,
+    });
     schema.kind = new fields.StringField({ required: true, initial: "close" });
     schema.range = new fields.StringField({ required: true, initial: "Reach" });
     schema.damageMultiplierBonus = new fields.StringField({

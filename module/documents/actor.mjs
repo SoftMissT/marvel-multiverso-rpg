@@ -6,6 +6,30 @@ import { MarvelMultiverseRoll } from '../dice/roll.mjs';
  */
 export class MarvelMultiverseActor extends Actor {
     /** @override */
+    async _preCreate(data, options, user) {
+        const allowed = await super._preCreate(data, options, user);
+        if (allowed === false) return false;
+
+        const updates = {};
+        const rank = Math.max(1, Number(data?.system?.attributes?.rank?.value) || 1);
+        const res = Number(data?.system?.abilities?.res?.value) || 0;
+        const vig = Number(data?.system?.abilities?.vig?.value) || 0;
+
+        if (data?.system?.health?.value === undefined) {
+            updates['system.health.value'] = Math.max(10, res * 30);
+        }
+        if (data?.system?.focus?.value === undefined) {
+            updates['system.focus.value'] = Math.max(10, vig * 30);
+        }
+        if (data?.system?.karma?.value === undefined && data?.type === 'character') {
+            updates['system.karma.value'] = rank;
+        }
+        if (Object.keys(updates).length > 0) {
+            this.updateSource(updates);
+        }
+    }
+
+    /** @override */
     prepareData() {
         // Prepare data for the actor. Calling the super version of this executes
         // the following, in order: data reset (to clear active effects),

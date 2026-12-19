@@ -39,11 +39,44 @@ export class MarvelMultiverseItem extends Item {
     }
 
     /**
+     * Deduct numeric Focus cost from the parent actor when activating a power.
+     * @returns {Promise<string>} Localized summary note for chat, or empty string.
+     */
+    async spendFocusCost() {
+        if (this.type !== 'power' || !this.actor) return '';
+        const match = String(this.system.cost ?? '').match(/\d+/);
+        const cost = match ? Number(match[0]) : 0;
+        if (!Number.isFinite(cost) || cost <= 0) return '';
+
+        const current = Number(this.actor.system.focus?.value) || 0;
+        if (current < cost) {
+            ui.notifications.warn(
+                game.i18n.format('MARVEL_MULTIVERSE.Sheet.FocusInsufficient', {
+                    actor: this.actor.name,
+                    power: this.name,
+                    cost,
+                    current,
+                })
+            );
+            return '';
+        }
+
+        const remaining = current - cost;
+        await this.actor.update({ 'system.focus.value': remaining });
+        return game.i18n.format('MARVEL_MULTIVERSE.Sheet.FocusCostSpent', {
+            cost,
+            remaining,
+        });
+    }
+
+    /**
      * Handle clickable rolls.
      * @param {Event} event   The originating click event
      * @private
      */
     async roll() {
+        const focusNote = await this.spendFocusCost();
+
         // Initialize chat data.
         const speaker = ChatMessage.getSpeaker({ actor: this.actor });
         const rollMode = game.settings.get('core', 'rollMode');
@@ -53,12 +86,20 @@ export class MarvelMultiverseItem extends Item {
             : (CONFIG.MARVEL_MULTIVERSE.damageAbility[this.system.ability] ??
               this.system.ability ??
               '');
-        let label = `ability: ${abilityLabel}<br/>${this.type}: ${this.name}`;
-        label = this.system.damageType
-            ? `${label}<br/>damagetype: ${this.system.damageType}`
-            : label;
-
-        console.log(`damageType: ${this.system.damageType} item.roll() : label: ${label}`);
+        const itemTypeLabel = game.i18n.localize(`TYPES.Item.${this.type}`) || this.type;
+        let label = abilityLabel
+            ? `${game.i18n.localize('MARVEL_MULTIVERSE.Sheet.Ability')}: ${abilityLabel}<br/>${itemTypeLabel}: ${this.name}`
+            : `${itemTypeLabel}: ${this.name}`;
+        if (this.system.damageType) {
+            const dmgKey = `MARVEL_MULTIVERSE.DamageType.${this.system.damageType}`;
+            const dmgLabel = game.i18n.has(dmgKey)
+                ? game.i18n.localize(dmgKey)
+                : this.system.damageType;
+            label = `${label}<br/>${game.i18n.localize('MARVEL_MULTIVERSE.Sheet.DamageType')}: ${dmgLabel}`;
+        }
+        if (focusNote) {
+            label = `${label}<br/>${focusNote}`;
+        }
 
         ChatMessage.create({
             speaker: speaker,
@@ -70,20 +111,24 @@ export class MarvelMultiverseItem extends Item {
         });
 
         if (this.system.formula && this.system.ability) {
-            // Retrieve roll data.
+            // Retrieve roll data and use derived formula (includes + @ability.value).
             const rollData = this.getRollData();
-            // Invoke the roll and submit it to chat.
-            const roll = new CONFIG.Dice.MarvelMultiverseRoll(rollData.formula, rollData.actor);
-            // If you need to store the value first, uncomment the next line.
-            // const result = await roll.evaluate();
+            const formula = this.formula || `${this.system.formula} + @${this.system.ability}.value`;
+            const roll = new CONFIG.Dice.MarvelMultiverseRoll(formula, rollData.actor);
             const modLabel = `${label}, [ability] ${this.system.ability}`;
 
-            roll.toMessage(
+            await roll.toMessage(
                 {
                     title: this.name,
                     speaker: speaker,
                     rollMode: rollMode,
                     flavor: modLabel,
+                    flags: {
+                        'marvel-multiverso-rpg': {
+                            itemId: this.id,
+                            actorId: this.actor?.id ?? null,
+                        },
+                    },
                 },
                 { rollMode: rollMode, itemId: this._id }
             );

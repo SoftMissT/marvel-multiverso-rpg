@@ -1,0 +1,230 @@
+<div class="mm-wizard-shell">
+  {{!-- Stepper Header --}}
+  <nav class="mm-wizard-steps" aria-label="{{localize 'MARVEL_MULTIVERSE.Wizard.Title'}}">
+    <button type="button" class="mm-step-btn {{#if isStep1}}active{{/if}}" data-action="goStep" data-step="1">
+      <span class="mm-step-num">1</span>
+      <span>{{localize "MARVEL_MULTIVERSE.Wizard.Step1"}}</span>
+    </button>
+    <button type="button" class="mm-step-btn {{#if isStep2}}active{{/if}}" data-action="goStep" data-step="2">
+      <span class="mm-step-num">2</span>
+      <span>{{localize "MARVEL_MULTIVERSE.Wizard.Step2"}}</span>
+    </button>
+    <button type="button" class="mm-step-btn {{#if isStep3}}active{{/if}}" data-action="goStep" data-step="3">
+      <span class="mm-step-num">3</span>
+      <span>{{localize "MARVEL_MULTIVERSE.Wizard.Step3"}}</span>
+    </button>
+    <button type="button" class="mm-step-btn {{#if isStep4}}active{{/if}}" data-action="goStep" data-step="4">
+      <span class="mm-step-num">4</span>
+      <span>{{localize "MARVEL_MULTIVERSE.Wizard.Step4"}}</span>
+    </button>
+  </nav>
+
+  {{!-- Body --}}
+  <section class="mm-wizard-body">
+    {{#if isStep1}}
+      <div class="mm-wizard-panel">
+        <div class="mm-wizard-grid-2">
+          <div class="mm-wizard-field">
+            <label for="mm-wiz-name">{{localize "MARVEL_MULTIVERSE.Sheet.Codename"}}</label>
+            <input id="mm-wiz-name" type="text" name="name" value="{{state.name}}" placeholder="{{localize 'MARVEL_MULTIVERSE.Sheet.Codename'}}"/>
+          </div>
+          <div class="mm-wizard-field">
+            <label for="mm-wiz-realname">{{localize "MARVEL_MULTIVERSE.Sheet.RealName"}}</label>
+            <input id="mm-wiz-realname" type="text" name="realname" value="{{state.realname}}" placeholder="{{localize 'MARVEL_MULTIVERSE.Sheet.RealName'}}"/>
+          </div>
+          <div class="mm-wizard-field">
+            <label for="mm-wiz-rank">{{localize "MARVEL_MULTIVERSE.Sheet.Rank"}}</label>
+            <select id="mm-wiz-rank" name="rank">
+              {{selectOptions rankOptions selected=state.rank}}
+            </select>
+          </div>
+          <div class="mm-wizard-field">
+            <label for="mm-wiz-size">{{localize "MARVEL_MULTIVERSE.Sheet.Size"}}</label>
+            <select id="mm-wiz-size" name="size">
+              {{selectOptions sizeOptions selected=state.size}}
+            </select>
+          </div>
+          <div class="mm-wizard-field mm-wizard-color-field">
+            <label for="mm-wiz-color">{{localize "MARVEL_MULTIVERSE.Theme.SheetColor"}}</label>
+            <input id="mm-wiz-color" type="color" name="sheetColor" value="{{state.sheetColor}}"/>
+          </div>
+        </div>
+
+        <div class="mm-wizard-summary-cards">
+          <div class="mm-summary-card">
+            <span class="label">{{localize "MARVEL_MULTIVERSE.Wizard.AbilityPoints"}}</span>
+            <strong>{{stats.abilityPointsMax}}</strong>
+            <small>{{localize "MARVEL_MULTIVERSE.Sheet.CreationCap"}} +{{stats.abilityCap}}</small>
+          </div>
+          <div class="mm-summary-card">
+            <span class="label">{{localize "MARVEL_MULTIVERSE.Wizard.PowersQuota"}}</span>
+            <strong>{{stats.powersMax}}</strong>
+            <small>{{localize "MARVEL_MULTIVERSE.Wizard.BasePowersHint"}}</small>
+          </div>
+          <div class="mm-summary-card">
+            <span class="label">{{localize "MARVEL_MULTIVERSE.Sheet.Karma"}}</span>
+            <strong>{{stats.karmaMax}}</strong>
+            <small>{{localize "MARVEL_MULTIVERSE.Wizard.DamageMultHint"}} ×{{stats.rank}}</small>
+          </div>
+        </div>
+      </div>
+    {{/if}}
+
+    {{#if isStep2}}
+      <div class="mm-wizard-panel">
+        <div class="mm-wizard-toolbar">
+          <span class="mm-budget-pill -{{stats.abilityStatus}}">
+            {{localize "MARVEL_MULTIVERSE.Wizard.PointsUsed"}}: {{stats.abilityPointsUsed}} / {{stats.abilityPointsMax}}
+            ({{localize "MARVEL_MULTIVERSE.Sheet.CreationCap"}} +{{stats.abilityCap}})
+          </span>
+          <div class="mm-toolbar-actions">
+            <button type="button" class="mm-btn-ghost" data-action="autoBalance">{{localize "MARVEL_MULTIVERSE.Wizard.AutoBalance"}}</button>
+            <button type="button" class="mm-btn-ghost" data-action="resetAbilities">{{localize "MARVEL_MULTIVERSE.Wizard.Reset"}}</button>
+          </div>
+        </div>
+
+        <div class="mm-wizard-abilities">
+          {{#each abilitiesList as |abl|}}
+            <div class="mm-wiz-ability-row {{#if abl.overCap}}-over{{/if}}">
+              <span class="mm-wiz-abl-label">{{abl.label}}</span>
+              <div class="mm-wiz-stepper">
+                <button type="button" class="mm-step-ctrl" data-action="decAbility" data-ability="{{abl.key}}" {{#if abl.atMin}}disabled{{/if}}>−</button>
+                <span class="mm-wiz-abl-val">{{abl.value}}</span>
+                <button type="button" class="mm-step-ctrl" data-action="incAbility" data-ability="{{abl.key}}" {{#if abl.atMax}}disabled{{/if}}>+</button>
+              </div>
+              <span class="mm-wiz-abl-def">{{localize "MARVEL_MULTIVERSE.Sheet.DefenseScore"}}: <strong>{{abl.defense}}</strong></span>
+            </div>
+          {{/each}}
+        </div>
+
+        <div class="mm-wizard-summary-cards -compact">
+          <div class="mm-summary-card">
+            <span class="label">{{localize "MARVEL_MULTIVERSE.Sheet.Health"}}</span>
+            <strong>{{stats.healthMax}}</strong>
+          </div>
+          <div class="mm-summary-card">
+            <span class="label">{{localize "MARVEL_MULTIVERSE.Sheet.Focus"}}</span>
+            <strong>{{stats.focusMax}}</strong>
+          </div>
+          <div class="mm-summary-card">
+            <span class="label">{{localize "MARVEL_MULTIVERSE.Sheet.Initiative"}}</span>
+            <strong>+{{stats.initiative}}</strong>
+          </div>
+        </div>
+      </div>
+    {{/if}}
+
+    {{#if isStep3}}
+      <div class="mm-wizard-panel">
+        <div class="mm-wizard-grid-2">
+          <div class="mm-wizard-field">
+            <label for="mm-wiz-origin">{{localize "MARVEL_MULTIVERSE.Sheet.Origin"}}</label>
+            {{#if hasWorldOrigins}}
+              <select id="mm-wiz-origin" name="originId">
+                {{selectOptions worldOrigins selected=state.originId blank=(localize "MARVEL_MULTIVERSE.Wizard.OrTypeBelow")}}
+              </select>
+            {{/if}}
+            <input type="text" name="originCustom" value="{{state.originCustom}}" placeholder="{{localize 'MARVEL_MULTIVERSE.Wizard.OriginPlaceholder'}}"/>
+          </div>
+
+          <div class="mm-wizard-field">
+            <label for="mm-wiz-occupation">{{localize "MARVEL_MULTIVERSE.Sheet.Occupation"}}</label>
+            {{#if hasWorldOccupations}}
+              <select id="mm-wiz-occupation" name="occupationId">
+                {{selectOptions worldOccupations selected=state.occupationId blank=(localize "MARVEL_MULTIVERSE.Wizard.OrTypeBelow")}}
+              </select>
+            {{/if}}
+            <input type="text" name="occupationCustom" value="{{state.occupationCustom}}" placeholder="{{localize 'MARVEL_MULTIVERSE.Wizard.OccupationPlaceholder'}}"/>
+          </div>
+
+          <div class="mm-wizard-field">
+            <label for="mm-wiz-powerset">{{localize "MARVEL_MULTIVERSE.Wizard.DefaultPowerSet"}}</label>
+            <select id="mm-wiz-powerset" name="powerSet">
+              {{selectOptions powerSetOptions selected=state.powerSet}}
+            </select>
+          </div>
+
+          <div class="mm-wizard-field">
+            <label for="mm-wiz-element">{{localize "MARVEL_MULTIVERSE.Sheet.DefaultElement"}}</label>
+            <select id="mm-wiz-element" name="defaultElement">
+              {{selectOptions elementOptions selected=state.defaultElement blank="—"}}
+            </select>
+          </div>
+        </div>
+
+        <div class="mm-wizard-field">
+          <label for="mm-wiz-traits">{{localize "MARVEL_MULTIVERSE.Sheet.Traits"}} <small>({{localize "MARVEL_MULTIVERSE.Wizard.CommaHint"}})</small></label>
+          <textarea id="mm-wiz-traits" name="traitsText" rows="2" placeholder="{{localize 'MARVEL_MULTIVERSE.Wizard.TraitsPlaceholder'}}">{{state.traitsText}}</textarea>
+        </div>
+
+        <div class="mm-wizard-field">
+          <label for="mm-wiz-tags">{{localize "MARVEL_MULTIVERSE.Sheet.Tags"}} <small>({{localize "MARVEL_MULTIVERSE.Wizard.CommaHint"}})</small></label>
+          <textarea id="mm-wiz-tags" name="tagsText" rows="2" placeholder="{{localize 'MARVEL_MULTIVERSE.Wizard.TagsPlaceholder'}}">{{state.tagsText}}</textarea>
+        </div>
+
+        <div class="mm-wizard-field">
+          <label for="mm-wiz-powers">
+            {{localize "MARVEL_MULTIVERSE.Sheet.Powers"}}
+            <span class="mm-budget-pill -{{stats.powersStatus}}">{{stats.powersTotal}} / {{stats.powersMax}}</span>
+          </label>
+          <textarea id="mm-wiz-powers" name="powersText" rows="2" placeholder="{{localize 'MARVEL_MULTIVERSE.Wizard.PowersPlaceholder'}}">{{state.powersText}}</textarea>
+        </div>
+      </div>
+    {{/if}}
+
+    {{#if isStep4}}
+      <div class="mm-wizard-panel mm-wizard-review">
+        <h4>{{state.name}} {{#if state.realname}}<small>({{state.realname}})</small>{{/if}} — {{localize "MARVEL_MULTIVERSE.Sheet.Rank"}} {{stats.rank}}</h4>
+
+        <div class="mm-wizard-summary-cards -compact">
+          <div class="mm-summary-card">
+            <span class="label">{{localize "MARVEL_MULTIVERSE.Sheet.Health"}}</span>
+            <strong>{{stats.healthMax}}</strong>
+          </div>
+          <div class="mm-summary-card">
+            <span class="label">{{localize "MARVEL_MULTIVERSE.Sheet.Focus"}}</span>
+            <strong>{{stats.focusMax}}</strong>
+          </div>
+          <div class="mm-summary-card">
+            <span class="label">{{localize "MARVEL_MULTIVERSE.Sheet.Karma"}}</span>
+            <strong>{{stats.karmaMax}}</strong>
+          </div>
+        </div>
+
+        <div class="mm-review-grid">
+          {{#each abilitiesList as |abl|}}
+            <div class="mm-review-stat">
+              <span>{{abl.label}}</span>
+              <strong>{{abl.value}}</strong>
+              <small>Def {{abl.defense}}</small>
+            </div>
+          {{/each}}
+        </div>
+
+        <ul class="mm-review-list">
+          <li><strong>{{localize "MARVEL_MULTIVERSE.Sheet.Origin"}}:</strong> {{selectedOriginName}}</li>
+          <li><strong>{{localize "MARVEL_MULTIVERSE.Sheet.Occupation"}}:</strong> {{selectedOccupationName}}</li>
+          <li><strong>{{localize "MARVEL_MULTIVERSE.Sheet.Traits"}}:</strong> {{#if reviewTraits.length}}{{state.traitsText}}{{else}}—{{/if}}</li>
+          <li><strong>{{localize "MARVEL_MULTIVERSE.Sheet.Tags"}}:</strong> {{#if reviewTags.length}}{{state.tagsText}}{{else}}—{{/if}}</li>
+          <li><strong>{{localize "MARVEL_MULTIVERSE.Sheet.Powers"}}:</strong> {{#if reviewPowers.length}}{{state.powersText}} ({{state.powerSet}}){{else}}—{{/if}}</li>
+        </ul>
+      </div>
+    {{/if}}
+  </section>
+
+  {{!-- Footer --}}
+  <footer class="mm-wizard-footer">
+    <button type="button" class="mm-btn-ghost" data-action="prevStep" {{#if isStep1}}disabled{{/if}}>
+      <i class="fas fa-arrow-left"></i> {{localize "MARVEL_MULTIVERSE.Wizard.Prev"}}
+    </button>
+    {{#if isStep4}}
+      <button type="button" class="mm-btn-primary" data-action="finish">
+        <i class="fas fa-check"></i> {{localize "MARVEL_MULTIVERSE.Wizard.Apply"}}
+      </button>
+    {{else}}
+      <button type="button" class="mm-btn-primary" data-action="nextStep">
+        {{localize "MARVEL_MULTIVERSE.Wizard.Next"}} <i class="fas fa-arrow-right"></i>
+      </button>
+    {{/if}}
+  </footer>
+</div>
