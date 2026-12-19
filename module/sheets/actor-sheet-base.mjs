@@ -133,6 +133,8 @@ export class MarvelMultiverseActorSheetBase extends HandlebarsApplicationMixin(
       this.actor.allApplicableEffects()
     );
 
+    context.activeTab = this.tabGroups.primary || "abilities";
+
     const activeColor = (this.actor.system.sheetColor || "#e41d18").toLowerCase();
     context.sheetColor = activeColor;
     context.sheetColorPresets = SHEET_COLOR_PRESETS.map((p) => ({
@@ -180,6 +182,18 @@ export class MarvelMultiverseActorSheetBase extends HandlebarsApplicationMixin(
       }
     }
 
+    const powerGroups = Object.entries(powers)
+      .filter(([, list]) => list.length > 0)
+      .map(([psKey, list]) => {
+        const setId = CONFIG.MARVEL_MULTIVERSE.reverseSetList[psKey];
+        const i18nKey = setId ? CONFIG.MARVEL_MULTIVERSE.powersets[setId]?.i18n : null;
+        return {
+          key: psKey,
+          label: i18nKey ? game.i18n.localize(i18nKey) : psKey,
+          items: list,
+        };
+      });
+
     context.gear = gear;
     context.origins = origins;
     context.occupations = occupations;
@@ -187,6 +201,7 @@ export class MarvelMultiverseActorSheetBase extends HandlebarsApplicationMixin(
     context.traits = traits;
     context.tags = tags;
     context.powers = powers;
+    context.powerGroups = powerGroups;
   }
 
   /**
@@ -267,10 +282,25 @@ export class MarvelMultiverseActorSheetBase extends HandlebarsApplicationMixin(
   /* -------------------------------------------- */
 
   /** @override */
+  async _preRender(context, options) {
+    await super._preRender(context, options);
+    const wc = this.element?.querySelector(".window-content");
+    if (wc) this._savedWindowScrollTop = wc.scrollTop;
+  }
+
+  /** @override */
   _onRender(context, options) {
     super._onRender(context, options);
 
     applySheetTheme(this.element, this.actor.system.sheetColor);
+
+    const wc = this.element?.querySelector(".window-content");
+    if (wc && typeof this._savedWindowScrollTop === "number" && this._savedWindowScrollTop > 0) {
+      wc.scrollTop = this._savedWindowScrollTop;
+      requestAnimationFrame(() => {
+        if (wc.isConnected) wc.scrollTop = this._savedWindowScrollTop;
+      });
+    }
 
     const colorInput = this.element.querySelector('input[name="system.sheetColor"]');
     if (colorInput) {
@@ -433,61 +463,84 @@ export class MarvelMultiverseActorSheetBase extends HandlebarsApplicationMixin(
 
     // Core Rulebook p. 82: powers (e.g. Animal Bond, Elemental Control) and multiple traits/tags
     // can be taken more than once. Only block exact duplicates on unique origin/occupation/non-multiple items.
+    const existingNames = new Set(this.actor.items.map((i) => i.name));
     const allowsMultiple =
       itemData.type === "power" ||
       itemData.type === "weapon" ||
       itemData.type === "item" ||
       Boolean(itemData.system?.multiple);
 
-    if (allowsMultiple || !this.actor.items.map((i) => i.name).includes(itemData.name)) {
-      if (
-        itemData.type === "power" &&
-        itemData.system.powerSet === "Elemental Control" &&
-        !itemData.system.element
-      ) {
-        itemData.system.element = this.actor.system.defaultElement;
-      }
-
-      if (itemData.type === "occupation") {
-        for (const tag of itemData.system.tags ?? []) {
-          await this._createTag(tag);
-        }
-        for (const trait of itemData.system.traits ?? []) {
-          await this._createTrait(trait);
-        }
-      } else if (itemData.type === "origin") {
-        for (const tag of itemData.system.tags ?? []) {
-          await this._createTag(tag);
-        }
-        for (const trait of itemData.system.traits ?? []) {
-          await this._createTrait(trait);
-          if (["Big", "Small"].includes(trait.name)) {
-            await this._changeSizeEffect(trait.name.toLowerCase());
-          }
-        }
-        for (const power of itemData.system.powers ?? []) {
-          const newItemData = {
-            name: power.name,
-            type: "power",
-            img: power.img || "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
-            system: foundry.utils.deepClone(power.system ?? {}),
-            effects: foundry.utils.deepClone(power.effects ?? []),
-          };
-          if (this.actor.system.defaultElement && !newItemData.system.element) {
-            newItemData.system.element = this.actor.system.defaultElement;
-          }
-          await Item.implementation.create(newItemData, { parent: this.actor });
-        }
-      } else if (
-        itemData.type === "trait" &&
-        ["Big", "Small"].includes(itemData.name)
-      ) {
-        await this._changeSizeEffect(itemData.name.toLowerCase());
-      }
-
-      return await Item.implementation.create(itemData, { parent: this.actor });
+    if (!allowsMultiple && existingNames.has(itemData.name)) {
+      return null;
     }
-    return null;
+
+    if (
+      itemData.type === "power" &&
+      itemData.system.powerSet === "Elemental Control" &&
+      !itemData.system.element
+    ) {
+      itemData.system.element = this.actor.system.defaultElement;
+    }
+
+    const itemsToCreate = [];
+    const seenBatchNames = new Set(existingNames);
+    let sizeEffectToApply = null;
+
+    const queueUnique = (entry, fallbackType) => {
+      if (!entry?.name) return;
+      const canRepeat = Boolean(entry.multiple || entry.system?.multiple);
+      if (!canRepeat && seenBatchNames.has(entry.name)) return;
+      seenBatchNames.add(entry.name);
+      const clone = foundry.utils.deepClone(entry);
+      if (!clone.type) clone.type = fallbackType;
+      itemsToCreate.push(clone);
+    };
+
+    const detectSizeKey = (name) => {
+      const n = String(name || "").trim().toLowerCase();
+      if (n === "big" || n === "grande") return "big";
+      if (n === "small" || n === "pequeno") return "small";
+      return null;
+    };
+
+    if (itemData.type === "occupation") {
+      for (const tag of itemData.system.tags ?? []) queueUnique(tag, "tag");
+      for (const trait of itemData.system.traits ?? []) queueUnique(trait, "trait");
+    } else if (itemData.type === "origin") {
+      for (const tag of itemData.system.tags ?? []) queueUnique(tag, "tag");
+      for (const trait of itemData.system.traits ?? []) {
+        queueUnique(trait, "trait");
+        const sz = detectSizeKey(trait.name);
+        if (sz) sizeEffectToApply = sz;
+      }
+      for (const power of itemData.system.powers ?? []) {
+        const newItemData = {
+          name: power.name,
+          type: "power",
+          img: power.img || "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+          system: foundry.utils.deepClone(power.system ?? {}),
+          effects: foundry.utils.deepClone(power.effects ?? []),
+        };
+        if (this.actor.system.defaultElement && !newItemData.system.element) {
+          newItemData.system.element = this.actor.system.defaultElement;
+        }
+        itemsToCreate.push(newItemData);
+      }
+    } else if (itemData.type === "trait") {
+      const sz = detectSizeKey(itemData.name);
+      if (sz) sizeEffectToApply = sz;
+    }
+
+    itemsToCreate.push(itemData);
+
+    // Batch-create all linked + dropped items in a single DB write to avoid multi-render flicker
+    const created = await this.actor.createEmbeddedDocuments("Item", itemsToCreate);
+
+    if (sizeEffectToApply) {
+      await this._changeSizeEffect(sizeEffectToApply);
+    }
+
+    return created[created.length - 1] ?? null;
   }
 
   /**

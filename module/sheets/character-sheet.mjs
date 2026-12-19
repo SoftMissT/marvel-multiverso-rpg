@@ -17,7 +17,7 @@ export class MarvelMultiverseCharacterSheet extends MarvelMultiverseActorSheetBa
     static PARTS = {
         sheet: {
             template: 'systems/marvel-multiverso-rpg/templates/actor/actor-character-sheet.hbs',
-            scrollable: ['.sheet-body'],
+            scrollable: ['', '.window-content'],
         },
     };
 }

@@ -311,7 +311,10 @@ export class MarvelMultiverseItemForge extends HandlebarsApplicationMixin(
     }));
 
     const powerSetOptions = Object.fromEntries(
-      Object.values(CONFIG.MARVEL_MULTIVERSE.powersets).map((ps) => [ps.label, ps.label])
+      Object.values(CONFIG.MARVEL_MULTIVERSE.powersets).map((ps) => [
+        ps.label,
+        ps.i18n ? game.i18n.localize(ps.i18n) : ps.label,
+      ])
     );
     const abilityOptions = Object.fromEntries(
       Object.entries(CONFIG.MARVEL_MULTIVERSE.abilities).map(([k, i18n]) => [

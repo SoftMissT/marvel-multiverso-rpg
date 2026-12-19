@@ -1,29 +1,29 @@
-{{#each powers as |powers powerSet|}}
-  {{#if powers}}
+{{#each powerGroups as |group|}}
     <ol class="mm-item-list">
       <li class="flexrow item mm-item-header">
-        <span>{{localize "MARVEL_MULTIVERSE.Item.Power.PowerSET" set=powerSet}}</span>
+        <span>{{localize "MARVEL_MULTIVERSE.Item.Power.PowerSET" set=group.label}}</span>
         <hr />
         <div class="item-controls">
           <a
             class="item-control item-create" data-action="itemCreate"
             title="{{localize 'DOCUMENT.Create' type="Power"}}"
             data-type="power"
-            data-power-set="{{powerSet}}"
+            data-power-set="{{group.key}}"
           >
             <i class="fas fa-plus"></i>
           </a>
         </div>
       </li>
-      {{#each powers as |item id|}}
+      {{#each group.items as |item id|}}
         <li class="flexrow item mm-item" data-item-id="{{item._id}}" >
           <div class="item-name mm-item-name">
             <a class="rollable" data-action="roll"
               {{#if item.system.ability }}
-                data-formula="{1d6,1dm,1d6}+@abilities.{{item.system.ability}}.value" data-label="{{item.system.ability}}" data-damagetype="{{item.system.damageType}}" data-item-id="{{item._id}}" | {{ item.name }}"
+                data-formula="{1d6,1dm,1d6}+@abilities.{{item.system.ability}}.value" data-label="{{item.system.ability}}" data-damagetype="{{item.system.damageType}}" data-item-id="{{item._id}}"
               {{else}}
                 data-roll-type="item" data-item-id="{{item._id}}"
               {{/if}}
+            >
               <span>{{item.name}}</span>
               {{#if item.system.cost }}
                 <span>{{localize "MARVEL_MULTIVERSE.Sheet.Cost"}}: {{item.system.cost}}</span>
@@ -47,5 +47,4 @@
         </li>
       {{/each}}
     </ol>
-  {{/if}}
 {{/each}}

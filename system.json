@@ -3,7 +3,7 @@
   "type": "system",
   "title": "Marvel Multiverso RPG",
   "description": "Sistema Marvel Multiverso RPG em Português (BR) para Foundry VTT v14+.",
-  "version": "0.0.3",
+  "version": "0.0.4",
   "compatibility": {
     "minimum": "14",
     "verified": "14.367"
@@ -16,7 +16,7 @@
   ],
   "url": "https://github.com/SoftMissT/marvel-multiverso-rpg",
   "manifest": "https://github.com/SoftMissT/marvel-multiverso-rpg/releases/latest/download/system.json",
-  "download": "https://github.com/SoftMissT/marvel-multiverso-rpg/releases/download/v0.0.3/marvel-multiverso-rpg.zip",
+  "download": "https://github.com/SoftMissT/marvel-multiverso-rpg/releases/download/v0.0.4/marvel-multiverso-rpg.zip",
   "readme": "README.md",
   "bugs": "https://github.com/SoftMissT/marvel-multiverso-rpg/issues",
   "media": [

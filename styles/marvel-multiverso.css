@@ -1521,9 +1521,13 @@
   z-index: 2;
 }
 
+.marvel-multiverse.sheet.actor .mm-powers-traits-row {
+  align-items: flex-start;
+}
+
 .marvel-multiverse.sheet.actor .mm-styled-container.mm-traitstags-block {
   flex: 1 1 50%;
-  height: 100%;
+  height: auto;
 }
 
 .marvel-multiverse.sheet.actor .mm-styled-container.mm-gear-block {
@@ -2022,7 +2026,7 @@
 }
 
 .marvel-multiverse.sheet.actor .mm-tabs .item {
-  transition: background-color 160ms ease, color 160ms ease, transform 120ms ease;
+  transition: none;
 }
 
 .marvel-multiverse.sheet.actor .mm-tabs .item:hover:not(.active) {

@@ -229,18 +229,18 @@
   <nav class="sheet-tabs tabs mm-tabs -three" data-group="primary">
     {{!-- Default tab is specified in actor-sheet.mjs --}}
     <div class="sheet-tabs-wrapper">
-      <a class="item active" data-tab="abilities">{{localize "MARVEL_MULTIVERSE.Sheet.Abilities"}}</a>
-      <a class="item" data-tab="biography">{{localize "MARVEL_MULTIVERSE.Sheet.Biography"}}</a>
-      <a class="item" data-tab="gear">{{localize "MARVEL_MULTIVERSE.Sheet.GearWeapons"}}</a>
+      <a class="item {{#if (eq activeTab 'abilities')}}active{{/if}}" data-tab="abilities">{{localize "MARVEL_MULTIVERSE.Sheet.PowersTraitsTab"}}</a>
+      <a class="item {{#if (eq activeTab 'biography')}}active{{/if}}" data-tab="biography">{{localize "MARVEL_MULTIVERSE.Sheet.Biography"}}</a>
+      <a class="item {{#if (eq activeTab 'gear')}}active{{/if}}" data-tab="gear">{{localize "MARVEL_MULTIVERSE.Sheet.GearWeapons"}}</a>
     </div>
   </nav>
 
   {{!-- Sheet Body --}}
   <section class="sheet-body">
     {{!-- Powers + Traits & Tags --}}
-    <div class="tab" data-group="primary" data-tab="abilities">
+    <div class="tab {{#if (eq activeTab 'abilities')}}active{{/if}}" data-group="primary" data-tab="abilities">
 
-      <div class="flexrow -gap-sm -nowrap">
+      <div class="flexrow -gap-sm -nowrap mm-powers-traits-row">
         {{!-- Powers --}}
         <div class="mm-styled-container mm-powers-block">
           <h3>{{localize "MARVEL_MULTIVERSE.Sheet.Powers"}}</h3>
@@ -268,7 +268,7 @@
     </div>
 
     {{!-- Biography --}}
-    <div class="tab items" data-group="primary" data-tab="biography">
+    <div class="tab items {{#if (eq activeTab 'biography')}}active{{/if}}" data-group="primary" data-tab="biography">
       <div class="mm-bio-block">
         {{!-- Character Details --}}
         <div class="flexcol -static-children">
@@ -279,7 +279,7 @@
     </div>
 
     {{!-- Gear --}}
-    <div class="tab gear" data-group="primary" data-tab="gear">
+    <div class="tab gear {{#if (eq activeTab 'gear')}}active{{/if}}" data-group="primary" data-tab="gear">
       <div class="mm-styled-container mm-gear-block">
         <h3>{{localize "MARVEL_MULTIVERSE.Sheet.Gear"}}</h3>
         <div class="mm-styled-container-body">

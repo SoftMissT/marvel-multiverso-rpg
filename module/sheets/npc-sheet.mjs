@@ -17,7 +17,7 @@ export class MarvelMultiverseNPCSheet extends MarvelMultiverseActorSheetBase {
     static PARTS = {
         sheet: {
             template: 'systems/marvel-multiverso-rpg/templates/actor/actor-npc-sheet.hbs',
-            scrollable: ['.sheet-body'],
+            scrollable: ['', '.window-content'],
         },
     };
 }

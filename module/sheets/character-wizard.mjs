@@ -235,7 +235,7 @@ export class MarvelMultiverseCharacterWizard extends HandlebarsApplicationMixin(
     const powerSetOptions = Object.fromEntries(
       Object.values(CONFIG.MARVEL_MULTIVERSE.powersets).map((ps) => [
         ps.label,
-        ps.label,
+        ps.i18n ? game.i18n.localize(ps.i18n) : ps.label,
       ])
     );
 
