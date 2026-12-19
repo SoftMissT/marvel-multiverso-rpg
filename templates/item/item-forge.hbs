@@ -44,6 +44,10 @@
             <input id="mm-forge-action" type="text" name="action" value="{{d.action}}"/>
           </div>
           <div class="mm-wizard-field">
+            <label for="mm-forge-trigger">{{localize "MARVEL_MULTIVERSE.Sheet.Trigger"}}</label>
+            <input id="mm-forge-trigger" type="text" name="trigger" value="{{d.trigger}}" placeholder="Ex.: Ao sofrer ataque"/>
+          </div>
+          <div class="mm-wizard-field">
             <label for="mm-forge-cost">{{localize "MARVEL_MULTIVERSE.Sheet.Cost"}}</label>
             <input id="mm-forge-cost" type="text" name="cost" value="{{d.cost}}" placeholder="Ex.: 5 Foco"/>
           </div>
@@ -218,10 +222,10 @@
         </div>
       {{/if}}
 
-      {{!-- AUTOMATED ACTIVE EFFECT (Power & Trait) --}}
+      {{!-- AUTOMATED ACTIVE EFFECTS (Power & Trait — supports multiple) --}}
       {{#if supportsEffect}}
         <div class="mm-forge-effect-box">
-          <div class="mm-wizard-grid-2">
+          <div class="mm-forge-effect-adder">
             <div class="mm-wizard-field">
               <label for="mm-forge-epreset">{{localize "MARVEL_MULTIVERSE.Forge.AutoEffect"}}</label>
               <select id="mm-forge-epreset" name="effectPreset">
@@ -232,7 +236,22 @@
               <label for="mm-forge-eval">{{localize "MARVEL_MULTIVERSE.Forge.EffectValue"}}</label>
               <input id="mm-forge-eval" type="number" name="effectValue" value="{{d.effectValue}}"/>
             </div>
+            <button type="button" class="mm-btn-ghost mm-forge-add-ef-btn" data-action="addEffect">
+              <i class="fas fa-plus"></i> {{localize "MARVEL_MULTIVERSE.Forge.AddEffect"}}
+            </button>
           </div>
+          {{#if effectsList.length}}
+            <ul class="mm-forge-effect-list">
+              {{#each effectsList as |ef|}}
+                <li>
+                  <span>{{ef.label}} <strong>({{ef.value}})</strong></span>
+                  <button type="button" class="mm-forge-rm-ef" data-action="removeEffect" data-index="{{ef.index}}" aria-label="Remover">
+                    <i class="fas fa-times"></i>
+                  </button>
+                </li>
+              {{/each}}
+            </ul>
+          {{/if}}
         </div>
       {{/if}}
 

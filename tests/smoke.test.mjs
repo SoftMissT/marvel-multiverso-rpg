@@ -39,6 +39,10 @@ describe("Marvel Multiverso RPG — Contrato de Infraestrutura Foundry v14+", ()
       (r) => r.id === "dice-so-nice" && r.type === "module"
     );
     assert.ok(requiresDsn, "dice-so-nice deve estar em relationships.requires");
+    const hasMacrosPack = manifest.packs?.some(
+      (p) => p.name === "macros" && p.type === "Macro" && p.path === "packs/macros"
+    );
+    assert.ok(hasMacrosPack, "system.json deve declarar o compêndio packs/macros");
     assert.equal(
       manifest.manifest,
       "https://github.com/SoftMissT/marvel-multiverso-rpg/releases/latest/download/system.json",

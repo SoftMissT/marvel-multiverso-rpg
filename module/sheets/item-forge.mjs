@@ -20,29 +20,78 @@ const COMMON_WEAPON_PRESETS = {
 
 const EFFECT_PRESETS = {
   none: { label: "MARVEL_MULTIVERSE.Forge.EffectNone", changes: () => [] },
+  // Core Rulebook p. 81: Damage multiplier & DR bonuses do NOT stack -> mode 4 (UPGRADE) takes highest only.
   dmg_mult_mle: {
     label: "MARVEL_MULTIVERSE.Forge.EffectDmgMultMle",
-    changes: (v) => [{ key: "system.abilities.mle.damageMultiplier", mode: 2, value: String(v) }],
+    changes: (v) => [{ key: "system.abilities.mle.damageMultiplier", mode: 4, value: String(v) }],
   },
   dmg_mult_agl: {
     label: "MARVEL_MULTIVERSE.Forge.EffectDmgMultAgl",
-    changes: (v) => [{ key: "system.abilities.agl.damageMultiplier", mode: 2, value: String(v) }],
+    changes: (v) => [{ key: "system.abilities.agl.damageMultiplier", mode: 4, value: String(v) }],
   },
   dmg_mult_ego: {
     label: "MARVEL_MULTIVERSE.Forge.EffectDmgMultEgo",
-    changes: (v) => [{ key: "system.abilities.ego.damageMultiplier", mode: 2, value: String(v) }],
+    changes: (v) => [{ key: "system.abilities.ego.damageMultiplier", mode: 4, value: String(v) }],
   },
   dmg_mult_log: {
     label: "MARVEL_MULTIVERSE.Forge.EffectDmgMultLog",
-    changes: (v) => [{ key: "system.abilities.log.damageMultiplier", mode: 2, value: String(v) }],
+    changes: (v) => [{ key: "system.abilities.log.damageMultiplier", mode: 4, value: String(v) }],
   },
   dr_health: {
     label: "MARVEL_MULTIVERSE.Forge.EffectDrHealth",
-    changes: (v) => [{ key: "system.healthDamageReduction", mode: 2, value: String(v) }],
+    changes: (v) => [{ key: "system.healthDamageReduction", mode: 4, value: String(v) }],
   },
   dr_focus: {
     label: "MARVEL_MULTIVERSE.Forge.EffectDrFocus",
-    changes: (v) => [{ key: "system.focusDamageReduction", mode: 2, value: String(v) }],
+    changes: (v) => [{ key: "system.focusDamageReduction", mode: 4, value: String(v) }],
+  },
+  noncom_mle: {
+    label: "MARVEL_MULTIVERSE.Forge.EffectNoncomMle",
+    changes: (v) => [{ key: "system.abilities.mle.noncom", mode: 4, value: String(v) }],
+  },
+  noncom_agl: {
+    label: "MARVEL_MULTIVERSE.Forge.EffectNoncomAgl",
+    changes: (v) => [{ key: "system.abilities.agl.noncom", mode: 4, value: String(v) }],
+  },
+  noncom_res: {
+    label: "MARVEL_MULTIVERSE.Forge.EffectNoncomRes",
+    changes: (v) => [{ key: "system.abilities.res.noncom", mode: 4, value: String(v) }],
+  },
+  noncom_vig: {
+    label: "MARVEL_MULTIVERSE.Forge.EffectNoncomVig",
+    changes: (v) => [{ key: "system.abilities.vig.noncom", mode: 4, value: String(v) }],
+  },
+  noncom_ego: {
+    label: "MARVEL_MULTIVERSE.Forge.EffectNoncomEgo",
+    changes: (v) => [{ key: "system.abilities.ego.noncom", mode: 4, value: String(v) }],
+  },
+  noncom_log: {
+    label: "MARVEL_MULTIVERSE.Forge.EffectNoncomLog",
+    changes: (v) => [{ key: "system.abilities.log.noncom", mode: 4, value: String(v) }],
+  },
+  edge_mle: {
+    label: "MARVEL_MULTIVERSE.Forge.EffectEdgeMle",
+    changes: () => [{ key: "system.abilities.mle.edge", mode: 5, value: "true" }],
+  },
+  edge_agl: {
+    label: "MARVEL_MULTIVERSE.Forge.EffectEdgeAgl",
+    changes: () => [{ key: "system.abilities.agl.edge", mode: 5, value: "true" }],
+  },
+  edge_res: {
+    label: "MARVEL_MULTIVERSE.Forge.EffectEdgeRes",
+    changes: () => [{ key: "system.abilities.res.edge", mode: 5, value: "true" }],
+  },
+  edge_vig: {
+    label: "MARVEL_MULTIVERSE.Forge.EffectEdgeVig",
+    changes: () => [{ key: "system.abilities.vig.edge", mode: 5, value: "true" }],
+  },
+  edge_ego: {
+    label: "MARVEL_MULTIVERSE.Forge.EffectEdgeEgo",
+    changes: () => [{ key: "system.abilities.ego.edge", mode: 5, value: "true" }],
+  },
+  edge_log: {
+    label: "MARVEL_MULTIVERSE.Forge.EffectEdgeLog",
+    changes: () => [{ key: "system.abilities.log.edge", mode: 5, value: "true" }],
   },
   health_max: {
     label: "MARVEL_MULTIVERSE.Forge.EffectHealthMax",
@@ -124,6 +173,8 @@ export class MarvelMultiverseItemForge extends HandlebarsApplicationMixin(
     },
     actions: {
       selectType: MarvelMultiverseItemForge.#onSelectType,
+      addEffect: MarvelMultiverseItemForge.#onAddEffect,
+      removeEffect: MarvelMultiverseItemForge.#onRemoveEffect,
       createItem: MarvelMultiverseItemForge.#onCreateItem,
       createMacro: MarvelMultiverseItemForge.#onCreateMacro,
     },
@@ -149,6 +200,7 @@ export class MarvelMultiverseItemForge extends HandlebarsApplicationMixin(
       powerSet: "Basic",
       element: "",
       action: "Padrão",
+      trigger: "",
       duration: "Instantânea",
       range: "Alcance",
       cost: "",
@@ -179,9 +231,10 @@ export class MarvelMultiverseItemForge extends HandlebarsApplicationMixin(
       damageMultiplierBonus: "+1",
       weaponRule: "",
       weaponPreset: "",
-      // ActiveEffect preset
+      // ActiveEffect presets (supports multiple simultaneous effects per Power/Trait)
       effectPreset: "none",
       effectValue: 1,
+      effectsList: [],
     };
   }
 
@@ -205,6 +258,7 @@ export class MarvelMultiverseItemForge extends HandlebarsApplicationMixin(
       "powerSet",
       "element",
       "action",
+      "trigger",
       "duration",
       "range",
       "cost",
@@ -310,6 +364,12 @@ export class MarvelMultiverseItemForge extends HandlebarsApplicationMixin(
       damageTypeOptions,
       effectPresetOptions,
       weaponPresetOptions,
+      effectsList: d.effectsList.map((ef, index) => ({
+        index,
+        preset: ef.preset,
+        label: game.i18n.localize(EFFECT_PRESETS[ef.preset]?.label ?? ef.preset),
+        value: ef.value,
+      })),
       actorOptions,
     };
   }
@@ -383,6 +443,27 @@ export class MarvelMultiverseItemForge extends HandlebarsApplicationMixin(
     }
   }
 
+  static #onAddEffect() {
+    this._captureInputs();
+    const preset = this.forgeData.effectPreset;
+    if (!preset || preset === "none" || !EFFECT_PRESETS[preset]) return;
+    this.forgeData.effectsList.push({
+      preset,
+      value: Number(this.forgeData.effectValue) || 1,
+    });
+    this.forgeData.effectPreset = "none";
+    this.render();
+  }
+
+  static #onRemoveEffect(_event, target) {
+    this._captureInputs();
+    const idx = Number(target.dataset.index);
+    if (Number.isInteger(idx) && idx >= 0 && idx < this.forgeData.effectsList.length) {
+      this.forgeData.effectsList.splice(idx, 1);
+      this.render();
+    }
+  }
+
   static async #onCreateMacro() {
     const macroName = game.i18n.localize("MARVEL_MULTIVERSE.Forge.MacroName");
     let macro = game.macros.find((m) => m.name === macroName);
@@ -425,6 +506,7 @@ export class MarvelMultiverseItemForge extends HandlebarsApplicationMixin(
         isElemental: d.powerSet === "Elemental Control",
         element: d.element || "",
         action: d.action.trim(),
+        trigger: d.trigger.trim(),
         duration: d.duration.trim(),
         range: d.range.trim(),
         cost: d.cost.trim(),
@@ -480,20 +562,29 @@ export class MarvelMultiverseItemForge extends HandlebarsApplicationMixin(
       });
     }
 
-    // Attach automated ActiveEffect if selected (power or trait)
-    if ((d.type === "power" || d.type === "trait") && d.effectPreset && d.effectPreset !== "none") {
-      const preset = EFFECT_PRESETS[d.effectPreset];
-      if (preset) {
-        const changes = preset.changes(Number(d.effectValue) || 1);
-        if (changes.length > 0) {
-          itemData.effects.push({
-            name: `${name} (${game.i18n.localize(preset.label)})`,
-            icon: "icons/svg/aura.svg",
-            disabled: false,
-            transfer: true,
-            changes,
-          });
-        }
+    // Attach all queued ActiveEffects (plus currently selected preset if not yet clicked "Add")
+    if (d.type === "power" || d.type === "trait") {
+      const pendingEffects = [...d.effectsList];
+      if (d.effectPreset && d.effectPreset !== "none" && EFFECT_PRESETS[d.effectPreset]) {
+        pendingEffects.push({
+          preset: d.effectPreset,
+          value: Number(d.effectValue) || 1,
+        });
+      }
+      const allChanges = [];
+      for (const ef of pendingEffects) {
+        const preset = EFFECT_PRESETS[ef.preset];
+        if (!preset) continue;
+        allChanges.push(...preset.changes(Number(ef.value) || 1));
+      }
+      if (allChanges.length > 0) {
+        itemData.effects.push({
+          name,
+          icon: "icons/svg/aura.svg",
+          disabled: false,
+          transfer: true,
+          changes: allChanges,
+        });
       }
     }
 
@@ -519,6 +610,9 @@ export class MarvelMultiverseItemForge extends HandlebarsApplicationMixin(
       this.forgeData.name = "";
       this.forgeData.description = "";
       this.forgeData.effect = "";
+      this.forgeData.trigger = "";
+      this.forgeData.effectPreset = "none";
+      this.forgeData.effectsList = [];
       this.render();
     }
     return created;

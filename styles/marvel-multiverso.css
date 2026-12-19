@@ -1443,6 +1443,11 @@
 .marvel-multiverse.sheet.actor .window-content {
   min-width: 690px;
   overflow-x: auto;
+  overflow-y: auto;
+}
+
+.marvel-multiverse.sheet.item .window-content {
+  overflow-y: auto;
 }
 
 .marvel-multiverse.sheet.actor .window-content > form {
@@ -1469,12 +1474,12 @@
 }
 
 .marvel-multiverse.sheet.actor .sheet-body {
-  overflow: hidden;
+  overflow: visible;
 }
 
 .marvel-multiverse.sheet.actor .sheet-body .tab[data-tab],
 .marvel-multiverse.sheet.actor .sheet-body .tab[data-tab] > .flexrow {
-  height: 100%;
+  height: auto;
 }
 
 .marvel-multiverse.sheet.actor .rollable {
@@ -2118,6 +2123,48 @@
   background: rgba(255, 204, 0, 0.08);
   border: 1px solid rgba(255, 204, 0, 0.35);
   border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mm-forge .mm-forge-effect-adder {
+  display: grid;
+  grid-template-columns: 1fr 84px auto;
+  gap: 8px;
+  align-items: end;
+}
+
+.mm-forge .mm-forge-add-ef-btn {
+  height: 31px;
+  white-space: nowrap;
+}
+
+.mm-forge .mm-forge-effect-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mm-forge .mm-forge-effect-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 8px;
+  background: rgba(0, 0, 0, 0.35);
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.mm-forge .mm-forge-rm-ef {
+  background: transparent;
+  border: none;
+  color: #ff6b66;
+  cursor: pointer;
+  padding: 2px 6px;
 }
 
 .mm-forge .mm-forge-check {

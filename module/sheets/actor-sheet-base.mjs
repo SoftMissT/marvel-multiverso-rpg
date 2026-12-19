@@ -431,7 +431,15 @@ export class MarvelMultiverseActorSheetBase extends HandlebarsApplicationMixin(
       ? game.items.fromCompendium(item, { clearFolder: true })
       : item.toObject();
 
-    if (!this.actor.items.map((i) => i.name).includes(itemData.name)) {
+    // Core Rulebook p. 82: powers (e.g. Animal Bond, Elemental Control) and multiple traits/tags
+    // can be taken more than once. Only block exact duplicates on unique origin/occupation/non-multiple items.
+    const allowsMultiple =
+      itemData.type === "power" ||
+      itemData.type === "weapon" ||
+      itemData.type === "item" ||
+      Boolean(itemData.system?.multiple);
+
+    if (allowsMultiple || !this.actor.items.map((i) => i.name).includes(itemData.name)) {
       if (
         itemData.type === "power" &&
         itemData.system.powerSet === "Elemental Control" &&
@@ -453,14 +461,19 @@ export class MarvelMultiverseActorSheetBase extends HandlebarsApplicationMixin(
         }
         for (const trait of itemData.system.traits ?? []) {
           await this._createTrait(trait);
+          if (["Big", "Small"].includes(trait.name)) {
+            await this._changeSizeEffect(trait.name.toLowerCase());
+          }
         }
         for (const power of itemData.system.powers ?? []) {
           const newItemData = {
             name: power.name,
             type: "power",
-            system: power.system,
+            img: power.img || "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+            system: foundry.utils.deepClone(power.system ?? {}),
+            effects: foundry.utils.deepClone(power.effects ?? []),
           };
-          if (this.actor.system.defaultElement) {
+          if (this.actor.system.defaultElement && !newItemData.system.element) {
             newItemData.system.element = this.actor.system.defaultElement;
           }
           await Item.implementation.create(newItemData, { parent: this.actor });

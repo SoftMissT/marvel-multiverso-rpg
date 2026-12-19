@@ -40,6 +40,9 @@ export class MarvelMultiverseItem extends Item {
 
     /**
      * Deduct numeric Focus cost from the parent actor when activating a power.
+     * Core Rulebook p. 81 ("Spending Focus"):
+     * - Cannot spend more than 5 × Rank Focus at once.
+     * - Cannot voluntarily spend Focus that would reduce current Focus below 1.
      * @returns {Promise<string>} Localized summary note for chat, or empty string.
      */
     async spendFocusCost() {
@@ -48,8 +51,23 @@ export class MarvelMultiverseItem extends Item {
         const cost = match ? Number(match[0]) : 0;
         if (!Number.isFinite(cost) || cost <= 0) return '';
 
+        const rank = Math.max(1, Number(this.actor.system.attributes?.rank?.value) || 1);
+        const maxPerUse = rank * 5;
+        if (cost > maxPerUse) {
+            ui.notifications.warn(
+                game.i18n.format('MARVEL_MULTIVERSE.Sheet.FocusExceedsRankCap', {
+                    actor: this.actor.name,
+                    power: this.name,
+                    cost,
+                    max: maxPerUse,
+                    rank,
+                })
+            );
+            return '';
+        }
+
         const current = Number(this.actor.system.focus?.value) || 0;
-        if (current < cost) {
+        if (current - cost < 1) {
             ui.notifications.warn(
                 game.i18n.format('MARVEL_MULTIVERSE.Sheet.FocusInsufficient', {
                     actor: this.actor.name,

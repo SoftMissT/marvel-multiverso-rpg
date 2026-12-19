@@ -208,6 +208,10 @@ export default class MarvelMultiverseActorBase extends foundry.abstract
         game.i18n.localize(CONFIG.MARVEL_MULTIVERSE.abilities[key]) ?? key;
     }
 
+    // Core Rulebook p. 46: Base Run Speed (5) + 1 per 5 points in Agility (+ size effects).
+    const aglSpeedBonus = Math.floor(Math.max(0, this.abilities.agl.value) / 5);
+    this.movement.run.value += aglSpeedBonus;
+
     this.movement.climb.value = Math.ceil(this.movement.run.value * 0.5);
     this.movement.jump.value = Math.ceil(this.movement.run.value * 0.5);
     this.movement.swim.value = Math.ceil(this.movement.run.value * 0.5);

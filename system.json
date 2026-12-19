@@ -3,7 +3,7 @@
   "type": "system",
   "title": "Marvel Multiverso RPG",
   "description": "Sistema Marvel Multiverso RPG em Português (BR) para Foundry VTT v14+.",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "compatibility": {
     "minimum": "14",
     "verified": "14.367"
@@ -16,7 +16,7 @@
   ],
   "url": "https://github.com/SoftMissT/marvel-multiverso-rpg",
   "manifest": "https://github.com/SoftMissT/marvel-multiverso-rpg/releases/latest/download/system.json",
-  "download": "https://github.com/SoftMissT/marvel-multiverso-rpg/releases/download/v0.0.2/marvel-multiverso-rpg.zip",
+  "download": "https://github.com/SoftMissT/marvel-multiverso-rpg/releases/download/v0.0.3/marvel-multiverso-rpg.zip",
   "readme": "README.md",
   "bugs": "https://github.com/SoftMissT/marvel-multiverso-rpg/issues",
   "media": [
@@ -43,6 +43,101 @@
       "lang": "en",
       "name": "English",
       "path": "lang/en.json"
+    }
+  ],
+  "packs": [
+    {
+      "name": "macros",
+      "label": "Macros — Marvel Multiverso",
+      "path": "packs/macros",
+      "type": "Macro",
+      "system": "marvel-multiverso-rpg",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "origens",
+      "label": "Origens",
+      "path": "packs/origens",
+      "type": "Item",
+      "system": "marvel-multiverso-rpg",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "ocupacoes",
+      "label": "Ocupações",
+      "path": "packs/ocupacoes",
+      "type": "Item",
+      "system": "marvel-multiverso-rpg",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "tracos",
+      "label": "Traços",
+      "path": "packs/tracos",
+      "type": "Item",
+      "system": "marvel-multiverso-rpg",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "tags",
+      "label": "Tags",
+      "path": "packs/tags",
+      "type": "Item",
+      "system": "marvel-multiverso-rpg",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "poderes",
+      "label": "Poderes",
+      "path": "packs/poderes",
+      "type": "Item",
+      "system": "marvel-multiverso-rpg",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "armas",
+      "label": "Armas Comuns",
+      "path": "packs/armas",
+      "type": "Item",
+      "system": "marvel-multiverso-rpg",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    }
+  ],
+  "packFolders": [
+    {
+      "name": "Marvel Multiverso RPG",
+      "sorting": "m",
+      "color": "#8b0502",
+      "packs": [
+        "macros",
+        "origens",
+        "ocupacoes",
+        "tracos",
+        "tags",
+        "poderes",
+        "armas"
+      ]
     }
   ],
   "documentTypes": {
