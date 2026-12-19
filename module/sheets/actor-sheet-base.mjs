@@ -509,35 +509,16 @@ export class MarvelMultiverseActorSheetBase extends HandlebarsApplicationMixin(A
             return;
         }
 
-    if (tmType === "offensive" && tmLevel === 3) {
-      await this.actor.setFlag("marvel-multiverso-rpg", "forceFantastic", true);
-    }
-
         const remaining = currentFocus - focusCost;
         await this.actor.update({ 'system.focus.value': remaining });
 
-    await ChatMessage.create({
-      speaker: ChatMessage.getSpeaker({ actor: this.actor }),
-      content: `<div class="mm-tm-card"><strong>${title}</strong><p>${levelData.description}</p><small>${focusNote}</small></div>`,
-    });
-
-    if (tmType === "rally" && tmLevel === 2) {
-      // Core Rulebook p. 38: Rally Lv.2 grants a free Speedy Recovery roll (1d6 × Rank)
-      const rank = Math.max(1, Number(this.actor.system.attributes?.rank?.value) || 1);
-      const roll = await new Roll("1d6").evaluate();
-      const amount = roll.total * rank;
-      await ChatMessage.create({
-        speaker: ChatMessage.getSpeaker({ actor: this.actor }),
-        content: `<div class="mm-karma-card"><strong>Reagrupar Nv. 2 — Recuperação Rápida</strong><p>${this.actor.name} pode recuperar <b>+${amount}</b> de Saúde ou Foco (${roll.total} × Ranque ${rank}).</p></div>`,
-      });
-    }
-  }
-
-  static async #onToggleStatus(_event, target) {
-    const statusId = target.dataset.statusId;
-    if (!statusId) return;
-    await this.actor.toggleStatusEffect(statusId);
-  }
+        // Remove previous Team Maneuver effect on this actor before applying the new 1-round effect
+        const prevTmIds = this.actor.effects
+            .filter((ae) => ae.getFlag('marvel-multiverso-rpg', 'teamManeuver'))
+            .map((ae) => ae.id);
+        if (prevTmIds.length > 0) {
+            await this.actor.deleteEmbeddedDocuments('ActiveEffect', prevTmIds);
+        }
 
         const typeLabel = game.i18n.localize(`MARVEL_MULTIVERSE.TeamManeuver.${tmType}`);
         const title = game.i18n.format('MARVEL_MULTIVERSE.TeamManeuver.Activated', {
@@ -581,6 +562,10 @@ export class MarvelMultiverseActorSheetBase extends HandlebarsApplicationMixin(A
             { parent: this.actor }
         );
 
+        if (tmType === 'offensive' && tmLevel === 3) {
+            await this.actor.setFlag('marvel-multiverso-rpg', 'forceFantastic', true);
+        }
+
         const focusNote = game.i18n.format('MARVEL_MULTIVERSE.Sheet.FocusCostSpent', {
             cost: focusCost,
             remaining,
@@ -590,6 +575,23 @@ export class MarvelMultiverseActorSheetBase extends HandlebarsApplicationMixin(A
             speaker: ChatMessage.getSpeaker({ actor: this.actor }),
             content: `<div class="mm-tm-card"><strong>${title}</strong><p>${levelData.description}</p><small>${focusNote}</small></div>`,
         });
+
+        if (tmType === 'rally' && tmLevel === 2) {
+            // Core Rulebook p. 38: Rally Lv.2 grants a free Speedy Recovery roll (1d6 × Rank)
+            const rank = Math.max(1, Number(this.actor.system.attributes?.rank?.value) || 1);
+            const roll = await new Roll('1d6').evaluate();
+            const amount = roll.total * rank;
+            await ChatMessage.create({
+                speaker: ChatMessage.getSpeaker({ actor: this.actor }),
+                content: `<div class="mm-karma-card"><strong>Reagrupar Nv. 2 — Recuperação Rápida</strong><p>${this.actor.name} pode recuperar <b>+${amount}</b> de Saúde ou Foco (${roll.total} × Ranque ${rank}).</p></div>`,
+            });
+        }
+    }
+
+    static async #onToggleStatus(_event, target) {
+        const statusId = target.dataset.statusId;
+        if (!statusId) return;
+        await this.actor.toggleStatusEffect(statusId);
     }
 
     static #onRollAction(event, target) {
