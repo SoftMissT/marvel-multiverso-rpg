@@ -1,0 +1,101 @@
+{
+  "name": "Planar com Teia",
+  "type": "power",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+  "system": {
+    "description": "O personagem consegue planar pelo ar usando suas teias.",
+    "powerSet": "Spider-Powers",
+    "isElemental": false,
+    "prerequisites": "Lançar Teia, Ranque 2",
+    "action": "",
+    "trigger": "",
+    "duration": "Permanente",
+    "range": "",
+    "cost": "",
+    "effect": "O personagem recebe o modo de movimento Planar, com um deslocamento igual ao dobro do seu Deslocamento de Corrida.",
+    "numbered": 0,
+    "ability": "",
+    "attack": false,
+    "attackKind": "",
+    "attackTarget": "",
+    "damageType": "health",
+    "formula": "{1d6,1dm,1d6}",
+    "quantity": 1,
+    "modifiers": [],
+    "attackRange": 0,
+    "attackMultiplier": 0
+  },
+  "effects": [
+    {
+      "name": "Planar com Teia",
+      "img": "icons/svg/aura.svg",
+      "disabled": false,
+      "transfer": true,
+      "system": {
+        "changes": [
+          {
+            "key": "system.movement.glide.active",
+            "value": true,
+            "type": "override",
+            "phase": "initial"
+          },
+          {
+            "key": "system.movement.glide.calc",
+            "value": "double",
+            "type": "override",
+            "phase": "initial"
+          }
+        ]
+      },
+      "_id": "Jml0UOcAqpQEkT9c",
+      "type": "base",
+      "start": null,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "statuses": [],
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "marvel-multiverso-rpg",
+        "systemVersion": "0.0.4",
+        "createdTime": 1797652421486,
+        "modifiedTime": 1797652421486,
+        "lastModifiedBy": "z8UthNVuyfkKa7y6",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!items.effects!LhgD8paZPEabGDlR.Jml0UOcAqpQEkT9c"
+    }
+  ],
+  "_id": "LhgD8paZPEabGDlR",
+  "folder": "wScUoxYA29XO5Y97",
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265909,
+    "modifiedTime": 1797649940300,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!LhgD8paZPEabGDlR"
+}

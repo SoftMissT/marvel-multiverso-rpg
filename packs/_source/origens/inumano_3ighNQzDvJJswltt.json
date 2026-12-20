@@ -1,0 +1,53 @@
+{
+  "name": "Inumano",
+  "type": "origin",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/origin.svg",
+  "system": {
+    "description": "O personagem pertence à espécie Homo sapiens inhumanus, uma raça variante da humanidade modificada geneticamente pelos Kree. Por milênios, viveram isolados do mundo, mas emergiram nos últimos anos, liderados pelo Raio Negro.\n\nTodos os Inumanos carregam um gene latente que pode ser ativado pela Névoa Terrígena. A explosão de uma Bomba Terrígena espalhou a névoa por todo o planeta, revelando que muitos humanos (incluindo Kamala Khan) possuíam genética Inumana. Mais tarde, Raio Negro foi forçado a destruir os Inumanos, deixando poucos vivos além da família real.\n\nO personagem é um desses raros Inumanos que sobreviveram.",
+    "examples": "Raio Negro, Cristalys, Karnak, Dentinho, Medusa, Ms. Marvel (Kamala Khan).",
+    "suggestedOccupation": "",
+    "limitation": "",
+    "tags": [
+      {
+        "name": "Genes Inumanos",
+        "type": "tag",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/tags.svg",
+        "system": {
+          "description": "O personagem possui genes inumanos latentes que o fazem desenvolver superpoderes quando exposto à Névoa Terrígena.",
+          "restriction": "Apenas para Inumanos.",
+          "rarity": "",
+          "multiple": false
+        }
+      }
+    ],
+    "traits": [],
+    "powers": [],
+    "quantity": 1,
+    "ability": "",
+    "attack": false,
+    "formula": "{1d6,1dm,1d6}",
+    "suggestedTags": [],
+    "minimumRank": 0
+  },
+  "_id": "3ighNQzDvJJswltt",
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265088,
+    "modifiedTime": 1797648265102,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!3ighNQzDvJJswltt"
+}

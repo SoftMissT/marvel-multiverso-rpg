@@ -1,0 +1,34 @@
+{
+  "name": "Parede Interna",
+  "type": "item",
+  "folder": "OuBDib5t1kxY3ia5",
+  "img": "icons/svg/chest.svg",
+  "system": {
+    "description": "<p><strong>Limite (Plowing Through Things, p. 41):</strong> 20 de dano. Drywall ou divisória leve.</p>",
+    "quantity": 1,
+    "ability": "",
+    "attack": false,
+    "formula": "{1d6,1dm,1d6}",
+    "weight": 0
+  },
+  "_id": "mg4SkRUk7vVPRzTM",
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.4",
+    "createdTime": 1797652109626,
+    "modifiedTime": 1797652109630,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!mg4SkRUk7vVPRzTM"
+}

@@ -1,0 +1,49 @@
+{
+  "name": "Imagens de Ikonn",
+  "type": "power",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+  "system": {
+    "description": "O personagem cria duplicatas ilusórias de uma pessoa.",
+    "powerSet": "Magic",
+    "isElemental": false,
+    "prerequisites": "Feiticeiro, Ranque 2",
+    "action": "Padrão",
+    "trigger": "",
+    "duration": "Concentração",
+    "range": "",
+    "cost": "5 de Foco",
+    "effect": "O personagem cria uma duplicata ilusória sonora e visual por Ranque de uma pessoa que já tenha conhecido (incluindo a si mesmo). As duplicatas têm exatamente a mesma aparência e som que a original e estão sob controle total do personagem. Elas surgem no mesmo espaço do personagem e se movem instantaneamente para qualquer espaço livre ao redor dele, a até 2 espaços de distância, momento em que o personagem pode trocar de lugar com qualquer uma das duplicatas. Se o personagem estiver duplicando a si mesmo, o jogador do personagem deve registrar em segredo qual delas é o personagem verdadeiro.\n\nAs duplicatas podem se mover até 10 espaços de distância do personagem e podem fingir atacar (e errar) oponentes. Qualquer ataque que acerte uma duplicata a remove instantaneamente. Se o personagem atacar alguém com sucesso ou fizer algo mais que torne a verdade evidente, a ilusão termina.\n\nEste feitiço também pode ser usado para enxergar através da ilusão de outra pessoa. Quando usado dessa forma, concede ao personagem Vantagem dupla em seu teste de Ego.",
+    "numbered": 0,
+    "ability": "",
+    "attack": false,
+    "attackKind": "",
+    "attackTarget": "",
+    "damageType": "health",
+    "formula": "{1d6,1dm,1d6}",
+    "quantity": 1,
+    "modifiers": [],
+    "attackRange": 0,
+    "attackMultiplier": 0
+  },
+  "effects": [],
+  "_id": "czCpKLn8T17GsgdV",
+  "folder": "wCDOY8zwDU4tKXQg",
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265833,
+    "modifiedTime": 1797649940303,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!czCpKLn8T17GsgdV"
+}

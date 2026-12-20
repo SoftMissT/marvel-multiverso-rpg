@@ -1,0 +1,23 @@
+{
+  "name": "Capangas (Ranque 1)",
+  "type": "Actor",
+  "sorting": "a",
+  "sort": 10000,
+  "color": "#475569",
+  "_id": "R5iUN3utdokedv48",
+  "description": "",
+  "folder": null,
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.4",
+    "createdTime": 1797650115811,
+    "modifiedTime": 1797650115811,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!folders!R5iUN3utdokedv48"
+}

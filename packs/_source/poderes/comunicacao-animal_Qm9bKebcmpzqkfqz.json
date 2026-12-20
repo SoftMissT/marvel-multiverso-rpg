@@ -1,0 +1,49 @@
+{
+  "name": "Comunicação Animal",
+  "type": "power",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+  "system": {
+    "description": "O personagem consegue se comunicar com um tipo de animal.",
+    "powerSet": "Telepathy",
+    "isElemental": false,
+    "prerequisites": "",
+    "action": "Padrão",
+    "trigger": "",
+    "duration": "Concentração",
+    "range": "",
+    "cost": "",
+    "effect": "O personagem consegue se comunicar telepaticamente com uma ordem taxonômica de animais, como aves, mamíferos, peixes, anfíbios e assim por diante. Ele pode chamá-los em grupo a até 500 espaços por Ranque de distância e pode se comunicar especificamente com aqueles que já encontrou ou ao menos viu.\n\nNão é possível trocar para outra ordem taxonômica, mas o personagem pode escolher este poder várias vezes se desejar.\n\nA comunicação com os animais pode ser verbal, visual ou até mais complexa, como transmitir informações de localização. Não há limite de distância para a comunicação, desde que o personagem e os animais estejam na mesma dimensão.\n\nAnimais amigáveis costumam fazer tudo o que o personagem pedir, desde que não os coloque em perigo — e podem até arriscar isso por quem consideram um amigo. Animais hostis simplesmente ignoram tais pedidos, o que os torna uma péssima escolha para comunicação.",
+    "numbered": 0,
+    "ability": "",
+    "attack": false,
+    "attackKind": "",
+    "attackTarget": "",
+    "damageType": "health",
+    "formula": "{1d6,1dm,1d6}",
+    "quantity": 1,
+    "modifiers": [],
+    "attackRange": 0,
+    "attackMultiplier": 0
+  },
+  "effects": [],
+  "_id": "Qm9bKebcmpzqkfqz",
+  "folder": "kSPEyQzSHMfxzgvk",
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265778,
+    "modifiedTime": 1797649940301,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!Qm9bKebcmpzqkfqz"
+}

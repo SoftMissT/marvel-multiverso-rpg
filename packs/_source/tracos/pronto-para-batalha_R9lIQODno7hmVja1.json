@@ -1,0 +1,81 @@
+{
+  "name": "Pronto para Batalha",
+  "type": "trait",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/trait.svg",
+  "system": {
+    "description": "O personagem está sempre mentalmente preparado para o início de qualquer confusão. Adicione +30 de Foco.",
+    "restriction": "",
+    "multiple": false,
+    "quantity": 1,
+    "ability": "",
+    "attack": false,
+    "formula": "{1d6,1dm,1d6}"
+  },
+  "effects": [
+    {
+      "name": "Pronto para Batalha",
+      "disabled": false,
+      "transfer": true,
+      "system": {
+        "changes": [
+          {
+            "key": "system.focus.max",
+            "value": 30,
+            "type": "add",
+            "phase": "initial"
+          }
+        ]
+      },
+      "_id": "Rp74Z0JLPTCeJpcl",
+      "img": "icons/svg/aura.svg",
+      "type": "base",
+      "start": null,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "statuses": [],
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "marvel-multiverso-rpg",
+        "systemVersion": "0.1.1",
+        "createdTime": 1797791774896,
+        "modifiedTime": 1797791774896,
+        "lastModifiedBy": "z8UthNVuyfkKa7y6",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!items.effects!R9lIQODno7hmVja1.Rp74Z0JLPTCeJpcl"
+    }
+  ],
+  "_id": "R9lIQODno7hmVja1",
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265267,
+    "modifiedTime": 1797648265284,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!R9lIQODno7hmVja1"
+}

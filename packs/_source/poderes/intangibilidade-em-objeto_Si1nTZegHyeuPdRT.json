@@ -1,0 +1,49 @@
+{
+  "name": "Intangibilidade em Objeto",
+  "type": "power",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+  "system": {
+    "description": "O personagem pode tornar intangível algo que esteja tocando.",
+    "powerSet": "Phasing",
+    "isElemental": false,
+    "prerequisites": "Intangibilidade Pessoal, Ranque 2",
+    "action": "Padrão",
+    "trigger": "",
+    "duration": "Concentração",
+    "range": "",
+    "cost": "5 de Foco",
+    "effect": "O personagem pode tornar qualquer objeto que esteja tocando intangível. O objeto (e as coisas presas a ele ou dentro dele) pode ter até seu Ranque em tamanhos maior que o personagem. Por exemplo, se ele for Ranque 5, o objeto pode ser 5 tamanhos maior que ele. Para uma pessoa de tamanho Médio, isso seria Gigantesco.",
+    "numbered": 0,
+    "ability": "",
+    "attack": false,
+    "attackKind": "",
+    "attackTarget": "",
+    "damageType": "health",
+    "formula": "{1d6,1dm,1d6}",
+    "quantity": 1,
+    "modifiers": [],
+    "attackRange": 0,
+    "attackMultiplier": 0
+  },
+  "effects": [],
+  "_id": "Si1nTZegHyeuPdRT",
+  "folder": "P4ZDr3JrUzD9KrAe",
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265861,
+    "modifiedTime": 1797649940301,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!Si1nTZegHyeuPdRT"
+}

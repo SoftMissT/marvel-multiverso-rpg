@@ -1,0 +1,49 @@
+{
+  "name": "Esfera Telecinética",
+  "type": "power",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+  "system": {
+    "description": "O personagem pode criar uma esfera protetora com a mente.",
+    "powerSet": "Telekinesis",
+    "isElemental": false,
+    "prerequisites": "Proteção Telecinética 1",
+    "action": "Padrão ou Reação",
+    "trigger": "O personagem é atacado ou está em perigo de alguma outra forma.",
+    "duration": "Concentração",
+    "range": "",
+    "cost": "O mesmo que o poder Proteção Telecinética do personagem",
+    "effect": "O personagem envolve a si mesmo — e quaisquer pessoas escolhidas dentro de até 5 espaços vezes seu Ranque — em uma esfera telecinética protetora.\n\nQuando a esfera é formada, o personagem faz um teste de Lógica e compara os resultados contra a defesa de Agilidade de personagens indesejados nos espaços cercados. Em um sucesso, o personagem pode mover quaisquer pessoas indesejadas dentro do perímetro da esfera para espaços fora dela. Em um sucesso Fantástico, essas pessoas movidas sofrem dano total.\n\nAtaques contra a esfera são feitos contra a defesa de Lógica do personagem. Quaisquer ataques contra a esfera são absorvidos como se fossem feitos contra o poder Proteção Telecinética do personagem, e a esfera continua. Se um ataque causar mais dano do que o poder Proteção Telecinética do personagem consegue sustentar, ele destrói a esfera, mas ninguém lá dentro é ferido.",
+    "numbered": 0,
+    "ability": "log",
+    "attack": true,
+    "attackKind": "ranged",
+    "attackTarget": "agl",
+    "damageType": "health",
+    "formula": "{1d6,1dm,1d6}",
+    "quantity": 1,
+    "modifiers": [],
+    "attackRange": 0,
+    "attackMultiplier": 0
+  },
+  "effects": [],
+  "_id": "w82NPpyVnbRR35cD",
+  "folder": "xSP5qOcoLuPYOKLD",
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265896,
+    "modifiedTime": 1797649940305,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!w82NPpyVnbRR35cD"
+}

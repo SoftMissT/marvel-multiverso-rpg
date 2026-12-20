@@ -1,0 +1,148 @@
+{
+  "name": "Alienígena: Skrull",
+  "type": "origin",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/origin.svg",
+  "system": {
+    "description": "O personagem pertence aos Skrulls, uma raça humanoide reptiliana de metamorfos que formou o interestelar Império Skrull. Em sua forma natural, têm pele verde, olhos vermelhos ou verdes, orelhas pontudas e queixos sulcados. Eles surgiram no planeta Skrullos, na Galáxia de Andrômeda.\n\nOs Skrulls originais não podiam mudar de forma, mas os Celestiais fizeram experimentos com eles para criar Skrulls Eternos e Skrulls Deviantes, assim como fizeram com os humanos na Terra. Os Skrulls Deviantes se tornaram a forma dominante da espécie, levando os originais à extinção.",
+    "examples": "Hulkling (meio Skrull e meio Kree), Lyja, Super-Skrull (Kl’rt).",
+    "suggestedOccupation": "Forasteiro.",
+    "limitation": "",
+    "tags": [
+      {
+        "name": "Herança Alienígena",
+        "type": "tag",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/tags.svg",
+        "system": {
+          "description": "O personagem — ou pelo menos um de seus ancestrais — não é da Terra. Escolha uma raça alienígena à qual ele pertença. Se ele não foi criado na Terra, deve considerar escolher a ocupação Forasteiro.",
+          "restriction": "",
+          "rarity": "",
+          "multiple": false
+        }
+      },
+      {
+        "name": "Extreme Appearance (in their natural form)",
+        "type": "tag",
+        "system": {}
+      }
+    ],
+    "traits": [],
+    "powers": [
+      {
+        "name": "Disfarce",
+        "type": "power",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+        "system": {
+          "description": "O personagem assume a aparência de outra pessoa.",
+          "powerSet": "Basic",
+          "isElemental": false,
+          "prerequisites": "",
+          "action": "Padrão",
+          "trigger": "",
+          "duration": "Permanente",
+          "range": "",
+          "cost": "",
+          "effect": "O personagem altera instantaneamente sua aparência para parecer outra pessoa. O número-alvo para qualquer pessoa que tente enxergar através do disfarce é a defesa de Ego do personagem. Se o personagem estiver se passando por alguém conhecido pela outra pessoa, essa pessoa recebe uma Vantagem.",
+          "numbered": 0,
+          "ability": "",
+          "attack": false,
+          "attackKind": "",
+          "attackTarget": "",
+          "damageType": "health",
+          "formula": "{1d6,1dm,1d6}"
+        },
+        "effects": []
+      },
+      {
+        "name": "Extended Reach",
+        "type": "power",
+        "system": {
+          "powerSet": "Basic"
+        }
+      },
+      {
+        "name": "Flexible Bones",
+        "type": "power",
+        "system": {
+          "powerSet": "Basic"
+        }
+      },
+      {
+        "name": "Metamorfose",
+        "type": "power",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+        "system": {
+          "description": "O personagem consegue mudar de forma.",
+          "powerSet": "Basic",
+          "isElemental": false,
+          "prerequisites": "Disfarce, Ranque 3",
+          "action": "Padrão ou Reação",
+          "trigger": "O personagem é atacado ou está em perigo de alguma outra forma.",
+          "duration": "Permanente",
+          "range": "",
+          "cost": "",
+          "effect": "O personagem pode se transformar em outra forma com no máximo uma categoria de tamanho maior ou menor que sua forma normal.\n\nQuando estiver em qualquer forma, o personagem tem acesso às habilidades naturais daquela forma. Por exemplo, se ele se transformar em um pássaro, poderá voar. Quando transformado em um peixe, poderá respirar debaixo d'água.",
+          "numbered": 0,
+          "ability": "",
+          "attack": false,
+          "attackKind": "",
+          "attackTarget": "",
+          "damageType": "health",
+          "formula": "{1d6,1dm,1d6}"
+        },
+        "effects": []
+      },
+      {
+        "name": "Escapar Livre",
+        "type": "power",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+        "system": {
+          "description": "O personagem é impossível de conter.",
+          "powerSet": "Plasticity",
+          "isElemental": false,
+          "prerequisites": "",
+          "action": "Reação",
+          "trigger": "O personagem é agarrado ou imobilizado.",
+          "duration": "Instantânea",
+          "range": "",
+          "cost": "",
+          "effect": "O personagem não fica agarrado nem imobilizado.",
+          "numbered": 0,
+          "ability": "",
+          "attack": false,
+          "attackKind": "",
+          "attackTarget": "",
+          "damageType": "health",
+          "formula": "{1d6,1dm,1d6}"
+        },
+        "effects": []
+      }
+    ],
+    "quantity": 1,
+    "ability": "",
+    "attack": false,
+    "formula": "{1d6,1dm,1d6}",
+    "suggestedTags": [],
+    "minimumRank": 0
+  },
+  "_id": "joYe88Bhpj7kaJ15",
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265081,
+    "modifiedTime": 1797648265100,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!joYe88Bhpj7kaJ15"
+}

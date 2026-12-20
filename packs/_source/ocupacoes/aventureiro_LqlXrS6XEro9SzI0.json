@@ -1,0 +1,71 @@
+{
+  "name": "Aventureiro",
+  "type": "occupation",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/work.svg",
+  "system": {
+    "description": "O personagem foca em viver aventuras. Talvez seja rico de forma independente e não precise de outra ocupação, ou talvez alugue seus serviços.",
+    "examples": "Punho de Ferro (Danny Rand), Luke Cage, Gaviã Arqueira (Kate Bishop).",
+    "tags": [
+      {
+        "name": "Acesso ao Mercado Negro",
+        "type": "tag",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/tags.svg",
+        "system": {
+          "description": "O personagem sabe como e onde comprar e vender itens difíceis de encontrar e potencialmente ilegais.",
+          "restriction": "",
+          "rarity": "",
+          "multiple": false
+        }
+      }
+    ],
+    "traits": [
+      {
+        "name": "Destemido",
+        "type": "trait",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/trait.svg",
+        "system": {
+          "description": "O personagem é extremamente corajoso. Ele tem Vantagem em quaisquer testes de ação necessários para lidar com o medo.",
+          "restriction": "",
+          "multiple": false
+        },
+        "effects": []
+      },
+      {
+        "name": "Conexões: Super-Heróis ou Vilões",
+        "type": "trait",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/trait.svg",
+        "system": {
+          "description": "O personagem conhece alguém com acesso e conhecimento em uma área específica. A conexão pode ser um repórter, policial, político, mafioso e assim por diante. Ao fazer um teste de Ego, o personagem pode recorrer ao seu contato para obter ajuda na forma de pistas, informações ou recursos. O Narrador determina o NA do teste de Ego com base no favor solicitado.\n\nEste traço pode ser selecionado várias vezes, usando muitos tipos diferentes. Isso inclui Celebridades, Comunidade, Crime, Espionagem, Militar, Forasteiros, Polícia, Profissional, Fontes, Super-Heróis e assim por diante.",
+          "restriction": "",
+          "multiple": true
+        },
+        "effects": []
+      }
+    ],
+    "quantity": 1,
+    "ability": "",
+    "attack": false,
+    "formula": "{1d6,1dm,1d6}"
+  },
+  "_id": "LqlXrS6XEro9SzI0",
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265174,
+    "modifiedTime": 1797648265182,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!LqlXrS6XEro9SzI0"
+}

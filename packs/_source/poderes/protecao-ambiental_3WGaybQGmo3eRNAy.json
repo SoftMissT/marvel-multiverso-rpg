@@ -1,0 +1,49 @@
+{
+  "name": "Proteção Ambiental",
+  "type": "power",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+  "system": {
+    "description": "Efeitos ambientais não incomodam o personagem.",
+    "powerSet": "Basic",
+    "isElemental": false,
+    "prerequisites": "",
+    "action": "",
+    "trigger": "",
+    "duration": "Permanente",
+    "range": "",
+    "cost": "",
+    "effect": "O personagem não é ferido por frio ou calor intenso, pela pressão das profundezas oceânicas ou pela radiação intensa e vácuo do espaço.\n\nO jogador pode escolher qualquer uma ou todas essas proteções, conforme melhor se ajuste ao conceito do personagem.",
+    "numbered": 0,
+    "ability": "",
+    "attack": false,
+    "attackKind": "",
+    "attackTarget": "",
+    "damageType": "health",
+    "formula": "{1d6,1dm,1d6}",
+    "quantity": 1,
+    "modifiers": [],
+    "attackRange": 0,
+    "attackMultiplier": 0
+  },
+  "effects": [],
+  "_id": "3WGaybQGmo3eRNAy",
+  "folder": "XFYYoC7MQLQCwzJn",
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265814,
+    "modifiedTime": 1797649940296,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!3WGaybQGmo3eRNAy"
+}

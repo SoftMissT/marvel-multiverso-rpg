@@ -1,0 +1,23 @@
+{
+  "name": "Artes Marciais",
+  "type": "Item",
+  "sorting": "a",
+  "sort": 50000,
+  "color": "#b91c1c",
+  "_id": "0QQrmxZFo5HCfG8I",
+  "description": "",
+  "folder": null,
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.4",
+    "createdTime": 1797649940253,
+    "modifiedTime": 1797649940253,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!folders!0QQrmxZFo5HCfG8I"
+}

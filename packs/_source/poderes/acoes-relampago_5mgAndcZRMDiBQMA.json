@@ -1,0 +1,49 @@
+{
+  "name": "Ações Relâmpago",
+  "type": "power",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+  "system": {
+    "description": "O personagem possui movimentos rápidos como um raio.",
+    "powerSet": "Super-Speed",
+    "isElemental": false,
+    "prerequisites": "Ranque 4",
+    "action": "",
+    "trigger": "",
+    "duration": "Permanente",
+    "range": "",
+    "cost": "",
+    "effect": "O personagem tem uma ação Padrão extra e uma reação extra a cada turno. Além disso, ele pode transformar seu dado Marvel em um sucesso Fantástico ao fazer um teste de iniciativa.",
+    "numbered": 0,
+    "ability": "",
+    "attack": false,
+    "attackKind": "",
+    "attackTarget": "",
+    "damageType": "health",
+    "formula": "{1d6,1dm,1d6}",
+    "quantity": 1,
+    "modifiers": [],
+    "attackRange": 0,
+    "attackMultiplier": 0
+  },
+  "effects": [],
+  "_id": "5mgAndcZRMDiBQMA",
+  "folder": "1RWczpYUgFquXRj0",
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265845,
+    "modifiedTime": 1797649940296,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!5mgAndcZRMDiBQMA"
+}

@@ -1,7 +1,71 @@
-import { MarvelMultiverseRoll } from '../dice/roll.mjs';
+import {
+    getD616Faces,
+    isRollFantastic,
+    isUltimateFantastic,
+    pickTroubleIndex,
+    rerollAllD616Dice,
+    rerollD616Die,
+} from '../dice/roll.mjs';
 import { MARVEL_MULTIVERSE } from '../config.mjs';
 
+const SYSTEM_ID = 'marvel-multiverso-rpg';
+
+/**
+ * Messages whose roll is being changed on this client (Edge, Trouble or Offensive Lv. 2 reroll).
+ * Checked and filled synchronously, before the first await, so a double click cannot reroll twice.
+ * @type {Set<string>}
+ */
+const ROLL_ACTIONS_IN_FLIGHT = new Set();
+
+/**
+ * Independent copy of an evaluated Roll, made the way v14 rebuilds chat rolls from their stored JSON
+ * (client/documents/chat-message.mjs:127-134, client/dice/roll.mjs:1063-1104). `toJSON` shares result
+ * objects by reference (client/dice/terms/term.mjs:246-247), so the copy goes through a JSON string.
+ * @param {Roll} roll
+ * @returns {Roll|null}
+ */
+function cloneRoll(roll) {
+    if (!roll || typeof roll.constructor?.fromJSON !== 'function') return null;
+    return roll.constructor.fromJSON(JSON.stringify(roll));
+}
+
+const HTML_ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+
+/**
+ * Escape user-controlled text before interpolating it into HTML (A-02).
+ * Delegates to `foundry.utils.escapeHTML` (v14) and never falls back to the raw text.
+ * @param {unknown} value
+ * @returns {string}
+ */
+function escapeHTML(value) {
+    const text = String(value ?? '');
+    const coreEscape = globalThis.foundry?.utils?.escapeHTML;
+    if (typeof coreEscape === 'function') return coreEscape(text);
+    return text.replace(/[&<>"']/g, (ch) => HTML_ESCAPES[ch]);
+}
+
 export class ChatMessageMarvel extends ChatMessage {
+    /**
+     * Resource paths the undo-damage button may restore (A-11). The damage card only ever
+     * writes these two paths (`_handleDamageChatButton` / `_onClickApplyDamageButton`).
+     * @type {Set<string>}
+     */
+    static UNDO_DAMAGE_PATHS = new Set(['system.health.value', 'system.focus.value']);
+
+    /**
+     * Can the user change the rolls of a message? Updating a ChatMessage needs OWNER, which only its
+     * author and GMs have (common/documents/chat-message.mjs:94-99, common/abstract/document.mjs:407-414).
+     * @param {ChatMessage} message
+     * @param {User} [user]
+     * @returns {boolean}
+     */
+    static canModifyRolls(message, user = game.user) {
+        if (!message || !user) return false;
+        if (user.isGM) return true;
+        const authorId = message.author?.id;
+        return Boolean(authorId && authorId === user.id);
+    }
+
     /** @inheritDoc */
     _initialize(options = {}) {
         super._initialize(options);
@@ -143,7 +207,7 @@ export class ChatMessageMarvel extends ChatMessage {
         <section class="card-header description">
           <header class="summary">
             <div class="name-stacked">
-              <span class="title">${this.title ?? ''}</span>
+              <span class="title">${escapeHTML(this.title)}</span>
             </div>
           </header>
         </section>
@@ -162,13 +226,39 @@ export class ChatMessageMarvel extends ChatMessage {
                 rollResult.prepend(label);
             }
 
-            const isInitiative = /(?:initiative|iniciativa)/i.test(flavorText?.textContent ?? '');
+            const isInitiative =
+                Boolean(this.flags?.core?.initiativeRoll) ||
+                /(?:initiative|iniciativa)/i.test(flavorText?.textContent ?? '');
+            const troubleIndices = this._getTroubleCandidates(roll);
+            // p. 36: a recovery check cannot be rerolled with another Karma.
+            const isRecovery = Boolean(this.flags?.[SYSTEM_ID]?.recovery);
+            // A-22: only the author or a GM can update the message, so the reroll buttons are hidden
+            // from everyone else (their update would be refused by the server).
+            const canReroll = ChatMessageMarvel.canModifyRolls(this);
             for (const el of html.querySelectorAll('button.retroEdgeMode')) {
+                if (isRecovery) {
+                    el.disabled = true;
+                    continue;
+                }
+                if (!canReroll) {
+                    el.disabled = true;
+                    if (el.style) el.style.display = 'none';
+                    continue;
+                }
                 if (isInitiative) {
                     el.setAttribute('data-initiative', true);
                 }
+                // p. 15: Trouble must reroll the best die (M is the best); a 6 M 6 ignores Trouble.
+                if (
+                    troubleIndices &&
+                    el.dataset?.retroAction === 'trouble' &&
+                    !troubleIndices.includes(Number(el.dataset.index))
+                ) {
+                    el.disabled = true;
+                }
                 el.addEventListener('click', this._onClickRetroButton.bind(this));
             }
+            this._addOffensiveRerollButton(html);
             html.querySelector('button.damage')?.addEventListener(
                 'click',
                 this._onClickDamageButton.bind(this)
@@ -200,7 +290,7 @@ export class ChatMessageMarvel extends ChatMessage {
             if (isNormalD6(left) && middle instanceof MarvelDie && isNormalD6(right)) {
                 // Chat rerolls persist the selected keep modifier on the rerolled die.
                 for (const die of dice) {
-                    if (die.number !== 2) continue;
+                    if (!(die.number >= 2)) continue;
                     if (die.modifiers.includes('kh')) modes.add('edge');
                     if (die.modifiers.includes('kl')) modes.add('trouble');
                 }
@@ -222,17 +312,11 @@ export class ChatMessageMarvel extends ChatMessage {
         const targets = this.getFlag('marvel-multiverso-rpg', 'targets');
         if (!attackRoll || !targets?.length) return;
 
-        const isFantastic = Boolean(
-            attackRoll.isFantastic ||
-                attackRoll.terms?.some(
-                    (t) =>
-                        t?.denomination === 'm' &&
-                        t?.results?.some((r) => r.active && r.result === 1)
-                )
-        );
+        // The Marvel die is identified by its class DENOMINATION ("m"); v14 `Die#denomination` is "d6".
+        const isFantastic = isRollFantastic(attackRoll);
         const evaluation = document.createElement('ul');
         evaluation.classList.add('marvel-multiverse', 'evaluation', 'mm-target-eval');
-        const esc = (v) => foundry.utils?.escapeHTML?.(String(v ?? '')) ?? String(v ?? '');
+        const esc = escapeHTML;
         evaluation.innerHTML = targets
             .map(({ name, img, ac, autoHit, uuid }) => {
                 const isHit = autoHit || attackRoll.total >= ac;
@@ -296,12 +380,15 @@ export class ChatMessageMarvel extends ChatMessage {
         event.stopPropagation();
         const eventTarget = event.currentTarget;
         const messageId = eventTarget.closest('[data-message-id]').dataset.messageId;
-        const fantastic = eventTarget.parentNode.querySelector('li.roll.marvel-roll.fantastic');
+        // A-08 (p. 13, 34): double damage only if the M is still the kept Marvel die result.
+        // Read it from the Roll, not from the tooltip DOM (a discarded M keeps the `fantastic` CSS class).
+        const message = game.messages?.get(messageId) ?? this;
+        const fantastic = isRollFantastic(message.rolls?.[0]);
 
         const messageHeader = eventTarget.closest('li.chat-message');
         const flavorText = messageHeader.querySelector('span.flavor-text').innerHTML;
 
-        this._handleDamageChatButton(messageId, flavorText, fantastic);
+        return this._handleDamageChatButton(messageId, flavorText, fantastic);
     }
 
     /**
@@ -332,7 +419,8 @@ export class ChatMessageMarvel extends ChatMessage {
             );
             abilityAbr = matched ? matched[0] : 'mle';
         }
-        const ability = actor.system.abilities[abilityAbr]?.label ?? abilityAbr;
+        // Escaped once here: only interpolated into the HTML content below.
+        const ability = escapeHTML(actor.system.abilities[abilityAbr]?.label ?? abilityAbr);
 
         const sixOneSixPool = chatMessage.rolls[0].terms[0];
         const marvelRoll = sixOneSixPool.rolls[1];
@@ -405,7 +493,8 @@ export class ChatMessageMarvel extends ChatMessage {
                 const maxRes = isFocusDamage
                     ? (t.system.focus?.max || 10)
                     : (t.system.health?.max || 10);
-                let next = Math.max(-300, prev - dmg);
+                // A-16 (p. 33–34): no fixed floor, so death/shattering stays reachable when max > 300.
+                let next = prev - dmg;
                 let heldBack = false;
                 if (hasHeroicTag && prev > -maxRes && next <= -maxRes) {
                     next = -maxRes + 1;
@@ -429,11 +518,11 @@ export class ChatMessageMarvel extends ChatMessage {
                     statusBadge = ` <strong>(${game.i18n.localize('MARVEL_MULTIVERSE.Sheet.StatusDemoralized')})</strong>`;
                 }
 
-                appliedHtml = `<br/>${damageTypeLabel}: <b>${prev} &rarr; ${next}</b>${statusBadge} <button type="button" class="mm-chat-action-btn" data-action="undoDamage" data-uuid="${t.uuid}" data-path="${resourcePath}" data-prev="${prev}">${undoLabel}</button>`;
+                appliedHtml = `<br/>${damageTypeLabel}: <b>${prev} &rarr; ${next}</b>${statusBadge} <button type="button" class="mm-chat-action-btn" data-action="undoDamage" data-uuid="${escapeHTML(t.uuid)}" data-path="${resourcePath}" data-prev="${prev}">${undoLabel}</button>`;
             }
 
             damageContent.push(
-                `<p><b>${t.name}</b> sofre <b>${dmg}${fantasticLabel}</b> de dano em ${damageTypeLabel}.<br/>Dado Marvel: ${marvelDie.total} &times; (${multFormulaNote} - RD ${damageReduction} = ${dmgMultiplier}) + ${ability} (${abilityValue}).${appliedHtml}</p>`
+                `<p><b>${escapeHTML(t.name)}</b> sofre <b>${dmg}${fantasticLabel}</b> de dano em ${damageTypeLabel}.<br/>Dado Marvel: ${marvelDie.total} &times; (${multFormulaNote} - RD ${damageReduction} = ${dmgMultiplier}) + ${ability} (${abilityValue}).${appliedHtml}</p>`
             );
         }
 
@@ -445,11 +534,15 @@ export class ChatMessageMarvel extends ChatMessage {
             );
         }
 
+        // The damage card keeps the visibility of the attack card (whisper/blind), not the current
+        // global mode. v14 only applies a mode when the `messageMode` creation option is passed
+        // (client/documents/chat-message.mjs:552-555), so the copied whisper/blind are kept as they are.
         const msgData = {
             speaker: ChatMessageMarvel.getSpeaker({ actor: actor }),
-            rollMode: game.settings.get('core', 'rollMode'),
             flavor: flavorText,
             content: damageContent.join(''),
+            whisper: Array.from(chatMessage.whisper ?? []),
+            blind: Boolean(chatMessage.blind),
         };
         return await ChatMessageMarvel.create(msgData);
     }
@@ -492,12 +585,14 @@ export class ChatMessageMarvel extends ChatMessage {
             const maxRes = isFocusDamage
                 ? (targetActor.system.focus?.max || 10)
                 : (targetActor.system.health?.max || 10);
-            const next = Math.max(-300, prev - dmg);
+            const next = prev - dmg;
             await targetActor.update({ [resourcePath]: next });
             if (typeof targetActor.syncDamageStatuses === 'function') {
                 await targetActor.syncDamageStatuses(isFocusDamage, next, maxRes);
             }
-            ui.notifications.info(`${targetActor.name}: ${damageTypeLabel} ${prev} → ${next} (-${dmg})`);
+            ui.notifications.info(
+                `${escapeHTML(targetActor.name)}: ${damageTypeLabel} ${prev} → ${next} (-${dmg})`
+            );
         }
     }
 
@@ -511,16 +606,23 @@ export class ChatMessageMarvel extends ChatMessage {
         const btn = event.currentTarget;
         const uuid = btn.dataset.uuid;
         const resourcePath = btn.dataset.path;
-        const prev = Number(btn.dataset.prev);
-        if (!uuid || !resourcePath || !Number.isFinite(prev)) return;
+        const rawPrev = String(btn.dataset.prev ?? '');
+        // A-11: any message can carry a forged button. Accept only the paths the damage card
+        // writes, integer values and Actor targets.
+        if (!uuid || !ChatMessageMarvel.UNDO_DAMAGE_PATHS.has(resourcePath)) return;
+        if (!/^-?\d+$/.test(rawPrev)) return;
+        const prev = Number(rawPrev);
 
         const targetDoc = await fromUuid(uuid);
         const targetActor = targetDoc?.actor ?? targetDoc;
-        if (!targetActor || (!targetActor.isOwner && !game.user.isGM)) return;
+        if (targetActor?.documentName !== 'Actor') return;
+        if (!targetActor.isOwner && !game.user.isGM) return;
+        // A legitimate undo button is created by whoever applied the damage (GM or target owner).
+        if (!this.author || !targetActor.testUserPermission(this.author, 'OWNER')) return;
 
         await targetActor.update({ [resourcePath]: prev });
         if (typeof targetActor.syncDamageStatuses === 'function') {
-            const isFocusDamage = resourcePath.includes('focus');
+            const isFocusDamage = resourcePath === 'system.focus.value';
             const maxRes = isFocusDamage
                 ? (targetActor.system.focus?.max || 10)
                 : (targetActor.system.health?.max || 10);
@@ -559,134 +661,153 @@ export class ChatMessageMarvel extends ChatMessage {
     }
 
     /**
-     * Handles our button clicks from the chat log
-     * @param {string} action
-     * @param {string} messageId
-     * @param {number} dieIndex
+     * Die indices a Trouble button may target on this roll: only the best die (M is the best),
+     * none on a 6 M 6 (Core Rulebook p. 14–15). Returns null when the roll is not a d616.
+     * @param {Roll} roll
+     * @returns {number[]|null}
+     * @protected
      */
-    async _handleChatButton(action, messageId, dieIndex, isInit, flavor) {
+    _getTroubleCandidates(roll) {
+        const faces = getD616Faces(roll);
+        if (!faces) return null;
+        if (isUltimateFantastic(faces)) return [];
+        const best = Math.max(...faces.map((f) => f.rank));
+        return faces.flatMap((f, i) => (f.rank === best ? [i] : []));
+    }
+
+    /**
+     * Handles our button clicks from the chat log.
+     * Edge: the player picks the die and keeps the better number. Trouble: the best die is always
+     * rerolled (M counts as the best) and the worse number is kept; a 6 M 6 ignores Trouble (p. 14–15).
+     * @param {string} action      "edge" or "trouble"
+     * @param {string} messageId
+     * @param {number} dieIndex    Clicked die (0 = left d6, 1 = Marvel die, 2 = right d6)
+     * @param {boolean} [isInit]   Whether the roll is an initiative check
+     */
+    async _handleChatButton(action, messageId, dieIndex, isInit, _flavor) {
         if (!action || !messageId) throw new Error('Missing Information');
 
         const chatMessage = game.messages.get(messageId);
-        const modifier = action === 'edge' ? 'kh' : 'kl';
-        const [roll] = chatMessage.rolls;
-        const firstRollTerm = roll.terms[0];
-
-        let rollTerm;
-
-        if (
-            firstRollTerm instanceof foundry.dice.terms.ParentheticalTerm &&
-            firstRollTerm.roll.terms[0] instanceof foundry.dice.terms.PoolTerm
-        ) {
-            rollTerm = firstRollTerm.roll.terms[0];
-        } else if (firstRollTerm instanceof foundry.dice.terms.PoolTerm) {
-            rollTerm = firstRollTerm;
-        }
-
-        if (!(
-            rollTerm.rolls.length === 3 &&
-            rollTerm.rolls[1].terms[0] instanceof game.MarvelMultiverse.dice.MarvelDie
-        ))
+        if (!chatMessage) return;
+        if (!ChatMessageMarvel.canModifyRolls(chatMessage)) {
+            ui.notifications?.warn(game.i18n.localize('MARVEL_MULTIVERSE.RerollNotAllowed'));
             return;
-
-        const targetRoll = rollTerm.rolls[dieIndex];
-        const targetDie = targetRoll.terms[0];
-        const targetIsMarvel = targetDie instanceof game.MarvelMultiverse.dice.MarvelDie;
-        const formulaReg = /(?<number>\d)d(?<dieType>\d|m).*/;
-        const formulaGroups = formulaReg.exec(targetRoll._formula)?.groups;
-
-        const formulaDie = formulaGroups.dieType;
-
-        targetDie.number = 2;
-
-        const targetFormula = `${targetDie.number}d${formulaDie}`;
-
-        targetRoll._formula = `${targetFormula}${modifier}`;
-
-        rollTerm.terms[dieIndex] = targetRoll._formula;
-
-        targetDie.modifiers = [modifier];
-
-        const oldRollResult = targetDie.results.find((r) => r.active);
-        const oldFantastic = targetIsMarvel && oldRollResult.result === 1;
-        const oldResult = targetIsMarvel && oldRollResult.result === 1 ? 6 : oldRollResult.result;
-
-        const newRoll = new MarvelMultiverseRoll(targetRoll._formula, {
-            ...targetRoll.data,
-        });
-        await newRoll.roll();
-
-        const newRollResult = newRoll.terms[0].results[0];
-        const newFantastic = targetIsMarvel && newRollResult.result === 1;
-        const newResult = targetIsMarvel && newRollResult.result === 1 ? 6 : newRollResult.result;
-
-        if (modifier === 'kh') {
-            if (newFantastic || newResult >= oldResult) {
-                this._handleEdge(false, oldRollResult);
-                this._handleEdge(true, newRollResult);
-            } else if (oldFantastic || oldResult >= newResult) {
-                this._handleEdge(false, newRollResult);
-            }
-        } else if (modifier === 'kl') {
-            if (newFantastic) {
-                this._handleEdge(false, newRollResult);
-                this._handleEdge(true, oldRollResult);
-            } else if (newResult <= oldResult) {
-                this._handleEdge(false, oldRollResult);
-                this._handleEdge(true, newRollResult);
-            } else if (newResult > oldResult) {
-                this._handleEdge(false, newRollResult);
-                this._handleEdge(true, oldRollResult);
-            }
         }
+        // One roll change per message at a time: a double click must not reroll twice.
+        if (ROLL_ACTIONS_IN_FLIGHT.has(messageId)) return;
+        ROLL_ACTIONS_IN_FLIGHT.add(messageId);
+        try {
+            const faces = getD616Faces(chatMessage.rolls?.[0]);
+            if (!faces) return;
 
-        targetDie.results.push(newRollResult);
-
-        const re = /(\(?{)(\dd\d),(\ddm),(\dd\d)(}.*)/;
-
-        let replacedFormula;
-        switch (dieIndex) {
-            case 0: {
-                replacedFormula = roll.formula.replace(
-                    re,
-                    `$1${targetDie.number}d6${modifier},$3,$4$5`
-                );
-                break;
+            const mode = action === 'edge' ? 'edge' : 'trouble';
+            let index = [0, 1, 2].includes(dieIndex) ? dieIndex : 0;
+            if (mode === 'trouble') {
+                if (isUltimateFantastic(faces)) {
+                    ui.notifications?.info(
+                        game.i18n.localize('MARVEL_MULTIVERSE.StatusEffectNote.UltimateIgnoresTrouble')
+                    );
+                    return;
+                }
+                index = pickTroubleIndex(faces, index);
             }
-            case 1: {
-                replacedFormula = roll.formula.replace(
-                    re,
-                    `$1$2,${targetDie.number}dm${modifier},$4$5`
-                );
-                break;
+
+            // Reroll a copy: the message keeps its current roll until the new one is written.
+            const roll = cloneRoll(chatMessage.rolls[0]);
+            const result = roll ? await rerollD616Die(roll, index, mode) : null;
+            if (!result) return;
+
+            if (isInit) await this._updateInitiativeFromRoll(chatMessage, roll);
+
+            // Keep the original visibility (whisper/blind): only the roll and its total change.
+            return await chatMessage.update({ rolls: [JSON.stringify(roll)], content: String(roll.total) });
+        } finally {
+            ROLL_ACTIONS_IN_FLIGHT.delete(messageId);
+        }
+    }
+
+    /**
+     * Update the combatant of an initiative card after a reroll, matching the token first.
+     * @param {ChatMessage} chatMessage
+     * @param {Roll} roll
+     * @protected
+     */
+    async _updateInitiativeFromRoll(chatMessage, roll) {
+        const { token, actor } = chatMessage.speaker ?? {};
+        const combatants = game.combat?.combatants?.contents ?? [];
+        const combatant =
+            (token && combatants.find((c) => c.tokenId === token)) ||
+            (actor && combatants.find((c) => c.actorId === actor));
+        if (combatant) await combatant.update({ initiative: roll.total });
+    }
+
+    /**
+     * Offensive Team Maneuver Lv. 2 (p. 39): offer "reroll all dice" once on the attack card.
+     * @param {HTMLElement} html
+     * @protected
+     */
+    _addOffensiveRerollButton(html) {
+        if (this.getFlag?.(SYSTEM_ID, 'offensiveReroll') !== 'available') return;
+        if (!ChatMessageMarvel.canModifyRolls(this)) return;
+        const result = html.querySelector('.dice-result');
+        if (!result || typeof document === 'undefined') return;
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.classList.add('mm-chat-action-btn', 'mm-offensive-reroll');
+        button.dataset.action = 'offensiveReroll';
+        button.textContent = game.i18n.localize('MARVEL_MULTIVERSE.TeamManeuver.RerollAll');
+        button.addEventListener('click', this._onClickOffensiveReroll.bind(this));
+        result.appendChild?.(button);
+    }
+
+    /**
+     * Reroll all three dice of this attack and keep the better result (Offensive Lv. 2), once.
+     * The single use is reserved first (in-memory lock + `offensiveReroll: "used"` written before any
+     * die is rolled), the dice are rerolled on a copy of the roll, and only then is the result written.
+     * If anything fails after the reservation, the flag goes back to "available".
+     * Across two clients this narrows but cannot close the race: Foundry has no compare-and-set.
+     * @param {PointerEvent} event
+     * @returns {Promise<ChatMessage|void>}
+     */
+    async _onClickOffensiveReroll(event) {
+        event?.preventDefault?.();
+        event?.stopPropagation?.();
+        if (!ChatMessageMarvel.canModifyRolls(this)) return;
+        const key = this.id;
+        if (ROLL_ACTIONS_IN_FLIGHT.has(key)) return;
+        if (this.getFlag?.(SYSTEM_ID, 'offensiveReroll') !== 'available') return;
+        ROLL_ACTIONS_IN_FLIGHT.add(key);
+
+        const flagPath = `flags.${SYSTEM_ID}.offensiveReroll`;
+        let reserved = false;
+        try {
+            await this.update({ [flagPath]: 'used' });
+            reserved = true;
+
+            const roll = cloneRoll(this.rolls?.[0]);
+            const outcome = roll ? await rerollAllD616Dice(roll) : null;
+            if (!outcome) {
+                reserved = false;
+                await this.update({ [flagPath]: 'available' });
+                return;
             }
-            case 2: {
-                replacedFormula = roll.formula.replace(
-                    re,
-                    `$1$2,$3,${targetDie.number}d6${modifier}$5`
-                );
-                break;
-            }
+            const note = game.i18n.format('MARVEL_MULTIVERSE.TeamManeuver.RerollAllResult', {
+                old: outcome.oldSum,
+                new: outcome.newSum,
+            });
+            const updated = await this.update({
+                rolls: [JSON.stringify(roll)],
+                content: String(roll.total),
+                flavor: `${this.flavor ?? ''}<br/><em>${note}</em>`,
+            });
+            reserved = false;
+            return updated;
+        } catch (err) {
+            if (reserved) await this.update({ [flagPath]: 'available' }).catch(() => {});
+            throw err;
+        } finally {
+            ROLL_ACTIONS_IN_FLIGHT.delete(key);
         }
-
-        roll._formula = replacedFormula;
-
-        if (newRollResult.active) {
-            roll._total = roll.total - oldResult + newResult;
-        }
-
-        let update = await roll.toMessage({ flavor: flavor }, { create: false });
-        update = foundry.utils.mergeObject(chatMessage.toJSON(), update);
-
-        if (isInit) {
-            const actorId = game.actors.contents.find((a) => a.name === chatMessage.alias)._id;
-            const combatant = game.combat.combatants.contents.find(
-                (combatant) => combatant.actorId === actorId
-            );
-            await combatant.update({ initiative: roll.total });
-        }
-
-        return chatMessage.update(update);
     }
 
     /* -------------------------------------------- */

@@ -1,8 +1,25 @@
 import { onManageActiveEffect, prepareActiveEffectCategories } from '../helpers/effects.mjs';
+import { rollRecovery } from '../helpers/recovery.mjs';
+import {
+    actorLockKey,
+    appendConditionNotes,
+    buildD616RollOptions,
+    commitResourceSpend,
+    getMessageMode,
+    runExclusive,
+} from '../helpers/roll-support.mjs';
+import {
+    canActivateTeamManeuver,
+    teamManeuverDuration,
+    teamManeuverFlags,
+} from '../helpers/team-maneuver.mjs';
 import { MarvelMultiverseCharacterWizard } from './character-wizard.mjs';
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ActorSheetV2 } = foundry.applications.sheets;
+
+/** Actors whose Team Maneuver activation is in progress on this client (re-entry guard for double clicks). */
+const TEAM_MANEUVER_IN_FLIGHT = new Set();
 
 export const SHEET_COLOR_PRESETS = [
     { hex: '#e41d18', label: 'MARVEL_MULTIVERSE.Theme.Crimson' },
@@ -420,41 +437,31 @@ export class MarvelMultiverseActorSheetBase extends HandlebarsApplicationMixin(A
             return;
         }
 
-        const doRecovery = async (resourceKey, labelKey) => {
-            const rank = Math.max(1, Number(this.actor.system.attributes?.rank?.value) || 1);
-            const roll = await new Roll('1d6').evaluate();
-            const amount = roll.total * rank;
-            const maxVal = Number(this.actor.system[resourceKey]?.max) || 0;
-            const curVal = Number(this.actor.system[resourceKey]?.value) || 0;
-            const nextVal = Math.min(maxVal, curVal + amount);
-            await this.actor.update({
-                'system.karma.value': karma - 1,
-                [`system.${resourceKey}.value`]: nextVal,
-            });
-            const resLabel = game.i18n.localize(labelKey);
-            const msg = game.i18n.format('MARVEL_MULTIVERSE.Karma.RecoveryResult', {
-                actor: this.actor.name,
-                amount,
-                resource: resLabel,
-                current: nextVal,
-                max: maxVal,
-            });
-            await ChatMessage.create({
-                speaker: ChatMessage.getSpeaker({ actor: this.actor }),
-                content: `<div class="mm-karma-card"><strong>${game.i18n.localize('MARVEL_MULTIVERSE.Sheet.Karma')}</strong><p>${msg}</p></div>`,
-            });
-        };
+        // Core Rulebook p. 19/36: Res (Health) or Vig (Focus) check vs TN 10; amount per world setting.
+        const doRecovery = (resourceKey) => rollRecovery(this.actor, resourceKey, { spendKarma: true });
 
-        const doEdge = async () => {
-            await this.actor.update({ 'system.karma.value': karma - 1 });
-            const msg = game.i18n.format('MARVEL_MULTIVERSE.Karma.EdgeGranted', {
-                actor: this.actor.name,
+        // Karma is re-read under the actor lock (the value above may be stale once the dialog closes);
+        // the message is posted first and the Karma is debited right after, as before.
+        const doEdge = () =>
+            runExclusive(actorLockKey(this.actor), async () => {
+                if ((Number(this.actor.system.karma?.value) || 0) < 1) {
+                    ui.notifications.warn(
+                        game.i18n.format('MARVEL_MULTIVERSE.Karma.NoKarma', { actor: this.actor.name })
+                    );
+                    return;
+                }
+                const msg = game.i18n.format('MARVEL_MULTIVERSE.Karma.EdgeGranted', {
+                    actor: this.actor.name,
+                });
+                await ChatMessage.create(
+                    {
+                        speaker: ChatMessage.getSpeaker({ actor: this.actor }),
+                        content: `<div class="mm-karma-card"><strong>${game.i18n.localize('MARVEL_MULTIVERSE.Sheet.Karma')}</strong><p>${msg}</p></div>`,
+                    },
+                    { messageMode: getMessageMode() }
+                );
+                await commitResourceSpend(this.actor, 'system.karma.value', 1);
             });
-            await ChatMessage.create({
-                speaker: ChatMessage.getSpeaker({ actor: this.actor }),
-                content: `<div class="mm-karma-card"><strong>${game.i18n.localize('MARVEL_MULTIVERSE.Sheet.Karma')}</strong><p>${msg}</p></div>`,
-            });
-        };
 
         await foundry.applications.api.DialogV2.wait({
             window: { title: game.i18n.localize('MARVEL_MULTIVERSE.Karma.DialogTitle') },
@@ -464,13 +471,13 @@ export class MarvelMultiverseActorSheetBase extends HandlebarsApplicationMixin(A
                     action: 'health',
                     label: game.i18n.localize('MARVEL_MULTIVERSE.Karma.RecoveryHealth'),
                     icon: 'fas fa-heart',
-                    callback: () => doRecovery('health', 'MARVEL_MULTIVERSE.Sheet.Health'),
+                    callback: () => doRecovery('health'),
                 },
                 {
                     action: 'focus',
                     label: game.i18n.localize('MARVEL_MULTIVERSE.Karma.RecoveryFocus'),
                     icon: 'fas fa-bolt',
-                    callback: () => doRecovery('focus', 'MARVEL_MULTIVERSE.Sheet.Focus'),
+                    callback: () => doRecovery('focus'),
                 },
                 {
                     action: 'edge',
@@ -484,10 +491,29 @@ export class MarvelMultiverseActorSheetBase extends HandlebarsApplicationMixin(A
     }
 
     static async #onActivateTeamManeuver() {
+        // A second click while this actor's activation is still running is ignored (double click).
+        const guardKey = actorLockKey(this.actor);
+        if (TEAM_MANEUVER_IN_FLIGHT.has(guardKey)) return;
+        TEAM_MANEUVER_IN_FLIGHT.add(guardKey);
+        try {
+            return await MarvelMultiverseActorSheetBase.#activateTeamManeuver.call(this);
+        } finally {
+            TEAM_MANEUVER_IN_FLIGHT.delete(guardKey);
+        }
+    }
+
+    static async #activateTeamManeuver() {
         const tmType = String(this.actor.system.teamManeuver?.maneuverType || '').toLowerCase();
         const tmLevel = Number(this.actor.system.teamManeuver?.level) || 0;
         if (!tmType || !tmLevel) {
             ui.notifications.warn(game.i18n.localize('MARVEL_MULTIVERSE.TeamManeuver.SelectFirst'));
+            return;
+        }
+
+        // p. 38: activated only at the start of a round, so a combat must be running. This also makes
+        // the "this round" benefits expire instead of lasting indefinitely outside combat.
+        if (!canActivateTeamManeuver()) {
+            ui.notifications.warn(game.i18n.localize('MARVEL_MULTIVERSE.TeamManeuver.NeedsCombat'));
             return;
         }
 
@@ -498,8 +524,64 @@ export class MarvelMultiverseActorSheetBase extends HandlebarsApplicationMixin(A
         if (!maneuver || !levelData) return;
 
         const focusCost = Number(levelData.focusCost) || tmLevel * 5;
-        const currentFocus = Number(this.actor.system.focus?.value) || 0;
-        if (currentFocus - focusCost < 1) {
+        const typeLabel = game.i18n.localize(`MARVEL_MULTIVERSE.TeamManeuver.${tmType}`);
+        const title = game.i18n.format('MARVEL_MULTIVERSE.TeamManeuver.Activated', {
+            type: typeLabel,
+            level: tmLevel,
+        });
+
+        // Core Rulebook p. 38–39: the maneuver lasts "this round". Defensive DR is an AE change; the
+        // Offensive benefits are read by the roll pipeline only while the stamped round is current
+        // (see helpers/team-maneuver.mjs), so they never leak into later rounds or non-attack checks.
+        const changes = [];
+        if (tmType === 'defensive') {
+            const drValue = tmLevel === 1 ? '2' : tmLevel === 2 ? '4' : '8';
+            changes.push(
+                { key: 'system.healthDamageReduction', mode: 4, value: drValue },
+                { key: 'system.focusDamageReduction', mode: 4, value: drValue }
+            );
+        }
+
+        // M3: Focus is re-read and debited under the actor lock shared with powers and recovery checks
+        // (p. 81: never below 1). The lock is released before the Rally dialog below, whose recovery
+        // check takes the same lock.
+        const spent = await runExclusive(actorLockKey(this.actor), async () => {
+            const result = await commitResourceSpend(this.actor, 'system.focus.value', focusCost, {
+                minRemaining: 1,
+            });
+            if (!result.ok) return result;
+
+            // Remove previous Team Maneuver effect on this actor before applying the new one.
+            const prevTmIds = this.actor.effects
+                .filter((ae) => ae.getFlag('marvel-multiverso-rpg', 'teamManeuver'))
+                .map((ae) => ae.id);
+            if (prevTmIds.length > 0) {
+                await this.actor.deleteEmbeddedDocuments('ActiveEffect', prevTmIds);
+            }
+
+            await ActiveEffect.create(
+                {
+                    name: title,
+                    img:
+                        tmType === 'defensive'
+                            ? 'icons/svg/shield.svg'
+                            : tmType === 'offensive'
+                              ? 'icons/svg/sword.svg'
+                              : 'icons/svg/aura.svg',
+                    disabled: false,
+                    transfer: false,
+                    // M5: expires at the end of the activation round (v14 duration semantics are
+                    // documented in teamManeuverDuration).
+                    duration: teamManeuverDuration(),
+                    changes,
+                    description: levelData.description,
+                    flags: { 'marvel-multiverso-rpg': teamManeuverFlags(tmType, tmLevel) },
+                },
+                { parent: this.actor }
+            );
+            return result;
+        });
+        if (!spent.ok) {
             ui.notifications.warn(
                 game.i18n.format('MARVEL_MULTIVERSE.TeamManeuver.FocusInsufficient', {
                     actor: this.actor.name,
@@ -508,62 +590,11 @@ export class MarvelMultiverseActorSheetBase extends HandlebarsApplicationMixin(A
             );
             return;
         }
+        const remaining = spent.remaining;
 
-        const remaining = currentFocus - focusCost;
-        await this.actor.update({ 'system.focus.value': remaining });
-
-        // Remove previous Team Maneuver effect on this actor before applying the new 1-round effect
-        const prevTmIds = this.actor.effects
-            .filter((ae) => ae.getFlag('marvel-multiverso-rpg', 'teamManeuver'))
-            .map((ae) => ae.id);
-        if (prevTmIds.length > 0) {
-            await this.actor.deleteEmbeddedDocuments('ActiveEffect', prevTmIds);
-        }
-
-        const typeLabel = game.i18n.localize(`MARVEL_MULTIVERSE.TeamManeuver.${tmType}`);
-        const title = game.i18n.format('MARVEL_MULTIVERSE.TeamManeuver.Activated', {
-            type: typeLabel,
-            level: tmLevel,
-        });
-
-        // Core Rulebook p. 38: apply automatic 1-round mechanical ActiveEffect
-        const changes = [];
-        if (tmType === 'defensive') {
-            const drValue = tmLevel === 1 ? '2' : tmLevel === 2 ? '4' : '8';
-            changes.push(
-                { key: 'system.healthDamageReduction', mode: 4, value: drValue },
-                { key: 'system.focusDamageReduction', mode: 4, value: drValue }
-            );
-        } else if (tmType === 'offensive' && tmLevel === 1) {
-            changes.push(
-                { key: 'system.abilities.mle.edge', mode: 5, value: 'true' },
-                { key: 'system.abilities.agl.edge', mode: 5, value: 'true' },
-                { key: 'system.abilities.ego.edge', mode: 5, value: 'true' },
-                { key: 'system.abilities.log.edge', mode: 5, value: 'true' }
-            );
-        }
-
-        await ActiveEffect.create(
-            {
-                name: title,
-                img:
-                    tmType === 'defensive'
-                        ? 'icons/svg/shield.svg'
-                        : tmType === 'offensive'
-                          ? 'icons/svg/sword.svg'
-                          : 'icons/svg/aura.svg',
-                disabled: false,
-                transfer: false,
-                duration: { rounds: 1 },
-                changes,
-                description: levelData.description,
-                flags: { 'marvel-multiverso-rpg': { teamManeuver: true } },
-            },
-            { parent: this.actor }
-        );
-
-        if (tmType === 'offensive' && tmLevel === 3) {
-            await this.actor.setFlag('marvel-multiverso-rpg', 'forceFantastic', true);
+        // Older versions stored Offensive Lv. 3 as a boolean actor flag; the AE replaces it.
+        if (this.actor.getFlag('marvel-multiverso-rpg', 'forceFantastic') !== undefined) {
+            await this.actor.unsetFlag('marvel-multiverso-rpg', 'forceFantastic');
         }
 
         const focusNote = game.i18n.format('MARVEL_MULTIVERSE.Sheet.FocusCostSpent', {
@@ -571,19 +602,43 @@ export class MarvelMultiverseActorSheetBase extends HandlebarsApplicationMixin(A
             remaining,
         });
 
-        await ChatMessage.create({
-            speaker: ChatMessage.getSpeaker({ actor: this.actor }),
-            content: `<div class="mm-tm-card"><strong>${title}</strong><p>${levelData.description}</p><small>${focusNote}</small></div>`,
-        });
+        await ChatMessage.create(
+            {
+                speaker: ChatMessage.getSpeaker({ actor: this.actor }),
+                content: `<div class="mm-tm-card"><strong>${title}</strong><p>${levelData.description}</p><small>${focusNote}</small></div>`,
+            },
+            { messageMode: getMessageMode() }
+        );
 
         if (tmType === 'rally' && tmLevel === 2) {
-            // Core Rulebook p. 38: Rally Lv.2 grants a free Speedy Recovery roll (1d6 × Rank)
-            const rank = Math.max(1, Number(this.actor.system.attributes?.rank?.value) || 1);
-            const roll = await new Roll('1d6').evaluate();
-            const amount = roll.total * rank;
-            await ChatMessage.create({
-                speaker: ChatMessage.getSpeaker({ actor: this.actor }),
-                content: `<div class="mm-karma-card"><strong>Reagrupar Nv. 2 — Recuperação Rápida</strong><p>${this.actor.name} pode recuperar <b>+${amount}</b> de Saúde ou Foco (${roll.total} × Ranque ${rank}).</p></div>`,
+            // Core Rulebook p. 39: Rally Lv. 2 — a recovery roll for Health or Focus "as if they had
+            // spent a Karma" (same check as Karma recovery, without spending Karma).
+            const rallyTitle = game.i18n.localize('MARVEL_MULTIVERSE.TeamManeuver.RallyRecoveryTitle');
+            await foundry.applications.api.DialogV2.wait({
+                window: { title: rallyTitle },
+                content: `<p>${game.i18n.format('MARVEL_MULTIVERSE.TeamManeuver.RallyRecoveryPrompt', { actor: foundry.utils.escapeHTML(this.actor.name) })}</p>`,
+                buttons: [
+                    {
+                        action: 'health',
+                        label: game.i18n.localize('MARVEL_MULTIVERSE.Karma.RecoveryHealth'),
+                        icon: 'fas fa-heart',
+                        default: true,
+                        callback: () =>
+                            rollRecovery(this.actor, 'health', { spendKarma: false, title: rallyTitle }),
+                    },
+                    {
+                        action: 'focus',
+                        label: game.i18n.localize('MARVEL_MULTIVERSE.Karma.RecoveryFocus'),
+                        icon: 'fas fa-bolt',
+                        callback: () =>
+                            rollRecovery(this.actor, 'focus', { spendKarma: false, title: rallyTitle }),
+                    },
+                    {
+                        action: 'skip',
+                        label: game.i18n.localize('MARVEL_MULTIVERSE.TeamManeuver.Skip'),
+                    },
+                ],
+                rejectClose: false,
             });
         }
     }
@@ -773,24 +828,19 @@ export class MarvelMultiverseActorSheetBase extends HandlebarsApplicationMixin(A
             if (item) return item.roll();
         }
 
+        // Power buttons with an ability: one pipeline in Item#roll (A-10). It spends Focus only after
+        // the roll message, applies conditions/Team Maneuvers and uses the item's own formula.
+        if (dataset.formula && item && typeof item.roll === 'function') {
+            return item.roll({ fallbackFormula: '{1d6,1dm,1d6}' });
+        }
+
         if (dataset.formula) {
-            let focusNote = '';
-            if (item?.type === 'power' && typeof item.spendFocusCost === 'function') {
-                focusNote = await item.spendFocusCost();
-            }
             const abilityKey = dataset.label;
             const abilityI18n = CONFIG.MARVEL_MULTIVERSE.abilities[abilityKey];
             const ability = abilityI18n
                 ? game.i18n.localize(abilityI18n)
                 : (CONFIG.MARVEL_MULTIVERSE.damageAbility[abilityKey] ?? abilityKey);
             let label = `${game.i18n.localize('MARVEL_MULTIVERSE.Sheet.Ability')}: ${ability}`;
-            if (item) {
-                const itemTypeLabel = game.i18n.localize(`TYPES.Item.${item.type}`) || item.type;
-                label += `<br/>${itemTypeLabel}: ${item.name}`;
-            }
-            if (focusNote) {
-                label += `<br/>${focusNote}`;
-            }
             const title = dataset.power
                 ? `[${game.i18n.localize('TYPES.Item.power')}] ${dataset.power}`
                 : '';
@@ -803,32 +853,15 @@ export class MarvelMultiverseActorSheetBase extends HandlebarsApplicationMixin(A
             }
 
             const speaker = ChatMessage.getSpeaker({ actor: this.actor });
-            const rollMode = game.settings.get('core', 'rollMode');
+            // v14: visibility comes from `core.messageMode` (A-23).
+            const messageMode = getMessageMode();
 
-            if (item?.system?.description) {
-                ChatMessage.create({
-                    speaker,
-                    rollMode,
-                    flavor: label,
-                    content: `<div>${item.system.description}</div><div>${
-                        item.system.effect ? item.system.effect : ''
-                    }</div>`,
-                });
-            }
-
-            const isCloseAttack = Boolean(
-                item?.system?.attack && item.system.attackKind === 'close'
-            );
-            const isRangedAttack = Boolean(
-                item?.system?.attack && item.system.attackKind === 'ranged'
-            );
             const targetActors = Array.from(game.user?.targets ?? [])
                 .map((t) => t.actor)
                 .filter(Boolean);
             const condInfo = this.actor?.getRollConditionInfo?.({
                 abilityKey,
-                isCloseAttack,
-                isRangedAttack,
+                isAttack: false,
                 targetActors,
             }) ?? {
                 troubleReasons: [],
@@ -837,42 +870,27 @@ export class MarvelMultiverseActorSheetBase extends HandlebarsApplicationMixin(A
                 incapacitated: [],
                 edgeMode: 0,
             };
-            const rollOptions = condInfo.edgeMode ? { edgeMode: condInfo.edgeMode } : {};
-            if (condInfo.edgeReasons.length > 0) {
-                label += `<br/><em>${game.i18n.format('MARVEL_MULTIVERSE.StatusEffectNote.Edge', { status: condInfo.edgeReasons.join(', ') })}</em>`;
-            }
-            if (condInfo.troubleReasons.length > 0) {
-                label += `<br/><em>${game.i18n.format('MARVEL_MULTIVERSE.StatusEffectNote.Trouble', { status: condInfo.troubleReasons.join(', ') })}</em>`;
-            }
-            if (condInfo.reminders.length > 0) {
-                label += `<br/><em>${game.i18n.format('MARVEL_MULTIVERSE.StatusEffectNote.Reminder', { status: condInfo.reminders.join(', ') })}</em>`;
-            }
-            if (condInfo.incapacitated.length > 0) {
-                label += `<br/><strong>${game.i18n.format('MARVEL_MULTIVERSE.StatusEffectNote.Incapacitated', { actor: this.actor.name, status: condInfo.incapacitated.join(', ') })}</strong>`;
-            }
 
+            // p. 15: net Trouble is applied while evaluating; net Edge stays a choice in the chat card.
             const roll = new CONFIG.Dice.MarvelMultiverseRoll(
                 dataset.formula,
                 this.actor.getRollData(),
-                rollOptions
+                buildD616RollOptions(condInfo)
             );
+            await roll.evaluate();
+            label = appendConditionNotes(label, condInfo, { actorName: this.actor.name, roll });
 
-            const targetDefKey = item?.system?.attackTarget || abilityKey || 'mle';
+            const targetDefKey = abilityKey || 'mle';
             const targets = Array.from(game.user?.targets ?? [])
                 .map((token) => {
                     const targetActor = token.actor;
                     if (!targetActor) return null;
                     const ac = Number(targetActor.system?.abilities?.[targetDefKey]?.defense) || 10;
-                    const autoHit = Boolean(
-                        isCloseAttack &&
-                        (targetActor.statuses?.has('unconscious') ||
-                            targetActor.statuses?.has('paralyzed'))
-                    );
                     return {
                         name: token.name || targetActor.name,
                         img: token.document?.texture?.src || targetActor.img,
                         ac,
-                        autoHit,
+                        autoHit: false,
                         uuid: token.document?.uuid || targetActor.uuid,
                         defenseAbility: targetDefKey,
                     };
@@ -883,17 +901,16 @@ export class MarvelMultiverseActorSheetBase extends HandlebarsApplicationMixin(A
                 {
                     speaker,
                     flavor: label,
-                    rollMode,
                     title,
                     flags: {
                         'marvel-multiverso-rpg': {
-                            itemId: itemId ?? null,
+                            itemId: null,
                             actorId: this.actor.id,
                             targets,
                         },
                     },
                 },
-                { rollMode, itemId }
+                { messageMode }
             );
             return roll;
         }

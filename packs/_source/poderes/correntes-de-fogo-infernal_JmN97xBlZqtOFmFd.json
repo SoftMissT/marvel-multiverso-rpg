@@ -1,0 +1,49 @@
+{
+  "name": "Correntes de Fogo Infernal",
+  "type": "power",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+  "system": {
+    "description": "O personagem dispara correntes envoltas em fogo infernal.",
+    "powerSet": "Magic",
+    "isElemental": false,
+    "prerequisites": "Amaldiçoado, Ranque 2",
+    "action": "Padrão",
+    "trigger": "",
+    "duration": "Concentração",
+    "range": "",
+    "cost": "5 de Foco",
+    "effect": "O personagem conjura correntes envoltas em fogo infernal e pode usá-las para prender ou golpear alvos. Ele pode atacar qualquer um em até 10 espaços por Ranque e na linha de visão. Faça um ataque de Ego. Em um sucesso, o alvo sofre dano normal de Saúde. Em um sucesso Fantástico, o alvo também fica agarrado e paralisado.\n\nSe um alvo estiver agarrado pelas correntes de fogo infernal, em cada rodada subsequente o personagem pode fazer um teste de Ego contra a defesa de Resiliência do alvo para causar dano normal de Saúde e dano normal de Foco. Libertar-se das correntes de fogo infernal exige um teste de Corpo a Corpo com número-alvo 20.",
+    "numbered": 0,
+    "ability": "ego",
+    "attack": true,
+    "attackKind": "ranged",
+    "attackTarget": "ego",
+    "damageType": "health",
+    "formula": "{1d6,1dm,1d6}",
+    "quantity": 1,
+    "modifiers": [],
+    "attackRange": 0,
+    "attackMultiplier": 0
+  },
+  "effects": [],
+  "_id": "JmN97xBlZqtOFmFd",
+  "folder": "wCDOY8zwDU4tKXQg",
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265830,
+    "modifiedTime": 1797649940299,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!JmN97xBlZqtOFmFd"
+}

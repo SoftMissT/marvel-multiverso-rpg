@@ -1,0 +1,49 @@
+{
+  "name": "Esquiva em Câmera Lenta",
+  "type": "power",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+  "system": {
+    "description": "O tempo parece desacelerar para o personagem, facilitando esquivar dos ataques inimigos.",
+    "powerSet": "Basic",
+    "isElemental": false,
+    "prerequisites": "",
+    "action": "Reação",
+    "trigger": "Um inimigo faz um ataque contra a defesa de Agilidade do personagem.",
+    "duration": "Instantânea",
+    "range": "",
+    "cost": "",
+    "effect": "O inimigo sofre Problema no ataque.",
+    "numbered": 0,
+    "ability": "",
+    "attack": false,
+    "attackKind": "",
+    "attackTarget": "",
+    "damageType": "health",
+    "formula": "{1d6,1dm,1d6}",
+    "quantity": 1,
+    "modifiers": [],
+    "attackRange": 0,
+    "attackMultiplier": 0
+  },
+  "effects": [],
+  "_id": "RpexBSd24Ng2ZBDN",
+  "folder": "XFYYoC7MQLQCwzJn",
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265875,
+    "modifiedTime": 1797649940301,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!RpexBSd24Ng2ZBDN"
+}

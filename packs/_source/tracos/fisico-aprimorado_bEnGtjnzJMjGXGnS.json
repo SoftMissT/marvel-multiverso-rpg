@@ -1,0 +1,35 @@
+{
+  "name": "Físico Aprimorado",
+  "type": "trait",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/trait.svg",
+  "system": {
+    "description": "O personagem é mais forte que humanos comuns. Considere-o um tamanho maior para erguer, carregar, balançar e arremessar objetos. (Isso não se acumula com outros fatores.)",
+    "restriction": "",
+    "multiple": false,
+    "quantity": 1,
+    "ability": "",
+    "attack": false,
+    "formula": "{1d6,1dm,1d6}"
+  },
+  "effects": [],
+  "_id": "bEnGtjnzJMjGXGnS",
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265271,
+    "modifiedTime": 1797648265287,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!bEnGtjnzJMjGXGnS"
+}

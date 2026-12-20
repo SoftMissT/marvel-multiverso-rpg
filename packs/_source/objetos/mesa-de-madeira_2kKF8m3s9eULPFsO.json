@@ -1,0 +1,34 @@
+{
+  "name": "Mesa de Madeira",
+  "type": "item",
+  "folder": "QZmuXLiIVi495jyI",
+  "img": "icons/svg/chest.svg",
+  "system": {
+    "description": "<p><strong>Tamanho:</strong> Grande | <strong>Limite:</strong> 10 | Pode ser erguida por personagens Grandes ou com <em>Força Poderosa 1</em>.</p>",
+    "quantity": 1,
+    "ability": "",
+    "attack": false,
+    "formula": "{1d6,1dm,1d6}",
+    "weight": 0
+  },
+  "_id": "2kKF8m3s9eULPFsO",
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.4",
+    "createdTime": 1797652109620,
+    "modifiedTime": 1797652109627,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!2kKF8m3s9eULPFsO"
+}

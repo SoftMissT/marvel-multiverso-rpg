@@ -1,0 +1,55 @@
+{
+  "name": "Alta Tecnologia: Partículas Pym",
+  "type": "origin",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/origin.svg",
+  "system": {
+    "description": "O personagem usa Partículas Pym (batizadas em homenagem ao seu inventor, Henry Pym) para crescer ou encolher drasticamente de tamanho.\n\nApós exposição prolongada suficiente às Partículas Pym, muitas pessoas passam a gerar tais partículas por conta própria, sem necessidade de auxílio externo. Elas ainda podem precisar usar Partículas Pym extras para atingir tamanhos extremamente grandes ou pequenos.",
+    "examples": "Homem-Formiga (Scott Lang), Gigante (Rax Malhotra), Vespa (Janet Van Dyne).",
+    "suggestedOccupation": "",
+    "limitation": "",
+    "tags": [],
+    "traits": [
+      {
+        "name": "Tech Reliance (at first)",
+        "type": "trait",
+        "system": {}
+      }
+    ],
+    "powers": [
+      {
+        "name": "Grow 1 and/or Shrink 1 (at least)",
+        "type": "power",
+        "system": {
+          "powerSet": "Basic"
+        }
+      }
+    ],
+    "quantity": 1,
+    "ability": "",
+    "attack": false,
+    "formula": "{1d6,1dm,1d6}",
+    "suggestedTags": [],
+    "minimumRank": 0
+  },
+  "_id": "eK8ycd2JwTta9TS6",
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265086,
+    "modifiedTime": 1797648265102,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!eK8ycd2JwTta9TS6"
+}

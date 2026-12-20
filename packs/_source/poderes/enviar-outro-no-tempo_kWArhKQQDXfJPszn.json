@@ -1,0 +1,49 @@
+{
+  "name": "Enviar Outro no Tempo",
+  "type": "power",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+  "system": {
+    "description": "O personagem envia alguém para outra época.",
+    "powerSet": "Omniversal Travel",
+    "isElemental": false,
+    "prerequisites": "Viagem no Tempo, Ranque 4",
+    "action": "Padrão, Movimento ou Reação",
+    "trigger": "O alvo está agarrado.",
+    "duration": "Instantânea",
+    "range": "",
+    "cost": "15 de Foco",
+    "effect": "O personagem faz um teste de Ego contra a defesa de Vigilância de um alvo que tenha agarrado. Se o teste for bem-sucedido, o personagem pode enviar o alvo para outra época. O alvo pode ser enviado para qualquer local daquela época em que o personagem já tenha estado antes. Caso contrário, o alvo chega ao espaço livre correspondente mais próximo na outra época.",
+    "numbered": 0,
+    "ability": "ego",
+    "attack": true,
+    "attackKind": "ranged",
+    "attackTarget": "vig",
+    "damageType": "health",
+    "formula": "{1d6,1dm,1d6}",
+    "quantity": 1,
+    "modifiers": [],
+    "attackRange": 0,
+    "attackMultiplier": 0
+  },
+  "effects": [],
+  "_id": "kWArhKQQDXfJPszn",
+  "folder": "AW48zktne9o7C0F3",
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265902,
+    "modifiedTime": 1797649940304,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!kWArhKQQDXfJPszn"
+}

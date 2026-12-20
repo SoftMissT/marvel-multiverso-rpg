@@ -1,0 +1,101 @@
+{
+  "name": "Precisão 4",
+  "type": "power",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+  "system": {
+    "description": "O personagem supera quase qualquer um na pontaria.",
+    "powerSet": "Basic",
+    "isElemental": false,
+    "prerequisites": "Precisão 3, Ranque 4",
+    "action": "",
+    "trigger": "",
+    "duration": "Permanente",
+    "range": "",
+    "cost": "",
+    "effect": "O personagem adiciona +4 ao seu Multiplicador de Dano de Agilidade e recebe um bônus de +4 em testes de Agilidade que não sejam ataques.",
+    "numbered": 4,
+    "ability": "",
+    "attack": false,
+    "attackKind": "",
+    "attackTarget": "",
+    "damageType": "health",
+    "formula": "{1d6,1dm,1d6}",
+    "quantity": 1,
+    "modifiers": [],
+    "attackRange": 0,
+    "attackMultiplier": 0
+  },
+  "effects": [
+    {
+      "name": "Precisão 4",
+      "disabled": false,
+      "transfer": true,
+      "system": {
+        "changes": [
+          {
+            "key": "system.abilities.agl.damageMultiplier",
+            "value": 4,
+            "type": "upgrade",
+            "phase": "initial"
+          },
+          {
+            "key": "system.abilities.agl.noncom",
+            "value": 4,
+            "type": "upgrade",
+            "phase": "initial"
+          }
+        ]
+      },
+      "_id": "Y9xtvrdKz7tBd3kL",
+      "img": "icons/svg/aura.svg",
+      "type": "base",
+      "start": null,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "statuses": [],
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "marvel-multiverso-rpg",
+        "systemVersion": "0.0.3",
+        "createdTime": 1797648265776,
+        "modifiedTime": 1797648265776,
+        "lastModifiedBy": "z8UthNVuyfkKa7y6",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!items.effects!eGLgOFBo9hgXNEaC.Y9xtvrdKz7tBd3kL"
+    }
+  ],
+  "_id": "eGLgOFBo9hgXNEaC",
+  "folder": "XFYYoC7MQLQCwzJn",
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265776,
+    "modifiedTime": 1797649940303,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!eGLgOFBo9hgXNEaC"
+}

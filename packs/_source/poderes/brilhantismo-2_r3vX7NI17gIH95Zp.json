@@ -1,0 +1,101 @@
+{
+  "name": "Brilhantismo 2",
+  "type": "power",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+  "system": {
+    "description": "Tudo faz mais sentido para o personagem.",
+    "powerSet": "Basic",
+    "isElemental": false,
+    "prerequisites": "Brilhantismo 1, Ranque 2",
+    "action": "",
+    "trigger": "",
+    "duration": "Permanente",
+    "range": "",
+    "cost": "",
+    "effect": "O personagem adiciona +2 ao seu Multiplicador de Dano de Lógica e recebe um bônus de +2 em testes de Lógica que não sejam ataques.",
+    "numbered": 2,
+    "ability": "",
+    "attack": false,
+    "attackKind": "",
+    "attackTarget": "",
+    "damageType": "health",
+    "formula": "{1d6,1dm,1d6}",
+    "quantity": 1,
+    "modifiers": [],
+    "attackRange": 0,
+    "attackMultiplier": 0
+  },
+  "effects": [
+    {
+      "name": "Brilhantismo 2",
+      "disabled": false,
+      "transfer": true,
+      "system": {
+        "changes": [
+          {
+            "key": "system.abilities.log.damageMultiplier",
+            "value": 2,
+            "type": "upgrade",
+            "phase": "initial"
+          },
+          {
+            "key": "system.abilities.log.noncom",
+            "value": 2,
+            "type": "upgrade",
+            "phase": "initial"
+          }
+        ]
+      },
+      "_id": "nG59QtINXqLPbwwt",
+      "img": "icons/svg/aura.svg",
+      "type": "base",
+      "start": null,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "statuses": [],
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "marvel-multiverso-rpg",
+        "systemVersion": "0.0.3",
+        "createdTime": 1797648265788,
+        "modifiedTime": 1797648265788,
+        "lastModifiedBy": "z8UthNVuyfkKa7y6",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!items.effects!r3vX7NI17gIH95Zp.nG59QtINXqLPbwwt"
+    }
+  ],
+  "_id": "r3vX7NI17gIH95Zp",
+  "folder": "XFYYoC7MQLQCwzJn",
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265788,
+    "modifiedTime": 1797649940305,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!r3vX7NI17gIH95Zp"
+}

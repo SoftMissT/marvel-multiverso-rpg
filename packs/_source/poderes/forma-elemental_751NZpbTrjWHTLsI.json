@@ -1,0 +1,49 @@
+{
+  "name": "Forma Elemental",
+  "type": "power",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+  "system": {
+    "description": "O corpo do personagem é feito de seu elemento.",
+    "powerSet": "Elemental Control",
+    "isElemental": true,
+    "prerequisites": "Reforço Elemental, Ranque 3",
+    "action": "",
+    "trigger": "",
+    "duration": "Permanente",
+    "range": "",
+    "cost": "",
+    "effect": "O corpo do personagem é feito inteiramente de seu elemento, o que lhe dá um suprimento constante desse elemento para usar e o torna essencialmente impossível de matar. Quando perde toda a sua Saúde, sua forma perde a coesão e se desfaz. Quando tiver pelo menos 1 ponto de Saúde — o que pode recuperar normalmente ao longo do tempo —, ele pode se recompor.\n\nSe o personagem desejar usar seu corpo elemental de maneiras incomuns, deve escolher poderes de Elasticidade. Se desejar poder ficar totalmente humano às vezes, deve adquirir o poder Metamorfose.",
+    "numbered": 0,
+    "ability": "",
+    "attack": false,
+    "attackKind": "",
+    "attackTarget": "",
+    "damageType": "health",
+    "formula": "{1d6,1dm,1d6}",
+    "quantity": 1,
+    "modifiers": [],
+    "attackRange": 0,
+    "attackMultiplier": 0
+  },
+  "effects": [],
+  "_id": "751NZpbTrjWHTLsI",
+  "folder": "maBHkuRexv0vzhjq",
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265810,
+    "modifiedTime": 1797649940297,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!751NZpbTrjWHTLsI"
+}

@@ -1,0 +1,49 @@
+{
+  "name": "Vínculo Animal",
+  "type": "power",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+  "system": {
+    "description": "O personagem consegue se comunicar com um amigo animal.",
+    "powerSet": "Telepathy",
+    "isElemental": false,
+    "prerequisites": "",
+    "action": "Padrão",
+    "trigger": "",
+    "duration": "Concentração",
+    "range": "",
+    "cost": "",
+    "effect": "O personagem consegue se comunicar telepaticamente com um animal à sua escolha, desde que tenha feito amizade com ele antes. Não é possível trocar para outro animal, a menos que o animal morra, mas o personagem pode escolher este poder várias vezes se desejar.\n\nA comunicação pode ser verbal, visual ou até mais complexa, como transmitir informações de localização. Não há limite de distância para a comunicação, desde que o personagem e o animal estejam na mesma dimensão.\n\nAnimais com vínculo telepático geralmente estão dispostos a se comunicar, mesmo que não sejam amigáveis. Animais vinculados costumam fazer tudo o que o personagem pedir, mesmo que isso os coloque em perigo.",
+    "numbered": 0,
+    "ability": "",
+    "attack": false,
+    "attackKind": "",
+    "attackTarget": "",
+    "damageType": "health",
+    "formula": "{1d6,1dm,1d6}",
+    "quantity": 1,
+    "modifiers": [],
+    "attackRange": 0,
+    "attackMultiplier": 0
+  },
+  "effects": [],
+  "_id": "FMdgaGsst190wKxA",
+  "folder": "kSPEyQzSHMfxzgvk",
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265778,
+    "modifiedTime": 1797649940298,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!FMdgaGsst190wKxA"
+}

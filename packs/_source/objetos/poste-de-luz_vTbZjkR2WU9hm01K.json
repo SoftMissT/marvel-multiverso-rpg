@@ -1,0 +1,34 @@
+{
+  "name": "Poste de Luz",
+  "type": "item",
+  "folder": "QZmuXLiIVi495jyI",
+  "img": "icons/svg/chest.svg",
+  "system": {
+    "description": "<p><strong>Tamanho:</strong> Enorme | <strong>Limite:</strong> 20 | <strong>Material:</strong> Aço. Excelente arma de alcance com <em>Força Poderosa</em>.</p>",
+    "quantity": 1,
+    "ability": "",
+    "attack": false,
+    "formula": "{1d6,1dm,1d6}",
+    "weight": 0
+  },
+  "_id": "vTbZjkR2WU9hm01K",
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.4",
+    "createdTime": 1797652109621,
+    "modifiedTime": 1797652109628,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!vTbZjkR2WU9hm01K"
+}

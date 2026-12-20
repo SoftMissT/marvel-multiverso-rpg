@@ -1,3 +1,14 @@
+import {
+    actorLockKey,
+    appendConditionNotes,
+    buildD616RollOptions,
+    commitResourceSpend,
+    escapeText,
+    getMessageMode,
+    runExclusive,
+} from '../helpers/roll-support.mjs';
+import { hasTeamManeuver, resolveOffensiveFantastic } from '../helpers/team-maneuver.mjs';
+
 /**
  * Extend the basic Item with some very simple modifications.
  * @extends {Item}
@@ -46,10 +57,34 @@ export class MarvelMultiverseItem extends Item {
      * @returns {Promise<string>} Localized summary note for chat, or empty string.
      */
     async spendFocusCost() {
-        if (this.type !== 'power' || !this.actor) return '';
+        if (!this._getFocusCost()) return '';
+        return runExclusive(actorLockKey(this.actor), async () => {
+            const plan = this._prepareFocusCost();
+            if (!plan) return '';
+            return (await this._commitFocusCost(plan)) ? plan.note : '';
+        });
+    }
+
+    /**
+     * Numeric Focus cost of this power when it belongs to an actor, otherwise 0.
+     * @returns {number}
+     * @protected
+     */
+    _getFocusCost() {
+        if (this.type !== 'power' || !this.actor) return 0;
         const match = String(this.system.cost ?? '').match(/\d+/);
         const cost = match ? Number(match[0]) : 0;
-        if (!Number.isFinite(cost) || cost <= 0) return '';
+        return Number.isFinite(cost) && cost > 0 ? cost : 0;
+    }
+
+    /**
+     * Validate the numeric Focus cost without changing the actor (warnings are shown here).
+     * @returns {{cost: number, remaining: number, note: string}|null}
+     * @protected
+     */
+    _prepareFocusCost() {
+        const cost = this._getFocusCost();
+        if (!cost) return null;
 
         const rank = Math.max(1, Number(this.actor.system.attributes?.rank?.value) || 1);
         const maxPerUse = rank * 5;
@@ -63,7 +98,7 @@ export class MarvelMultiverseItem extends Item {
                     rank,
                 })
             );
-            return '';
+            return null;
         }
 
         const current = Number(this.actor.system.focus?.value) || 0;
@@ -76,28 +111,74 @@ export class MarvelMultiverseItem extends Item {
                     current,
                 })
             );
-            return '';
+            return null;
         }
 
         const remaining = current - cost;
-        await this.actor.update({ 'system.focus.value': remaining });
-        return game.i18n.format('MARVEL_MULTIVERSE.Sheet.FocusCostSpent', {
+        const note = game.i18n.format('MARVEL_MULTIVERSE.Sheet.FocusCostSpent', {
             cost,
             remaining,
         });
+        return { cost, remaining, note };
     }
 
     /**
-     * Handle clickable rolls.
-     * @param {Event} event   The originating click event
-     * @private
+     * Deduct a Focus cost prepared by {@link _prepareFocusCost}. The current Focus is re-read right
+     * before the update and the spend is refused if less than 1 would be left (p. 81). The caller must
+     * hold the actor lock (`runExclusive(actorLockKey(actor))`), as {@link roll} does.
+     * @param {{cost: number}|null} plan
+     * @returns {Promise<boolean>} Whether the Focus was spent.
+     * @protected
      */
-    async roll() {
-        const focusNote = await this.spendFocusCost();
+    async _commitFocusCost(plan) {
+        if (!plan || !this.actor) return false;
+        const result = await commitResourceSpend(this.actor, 'system.focus.value', plan.cost, {
+            minRemaining: 1,
+        });
+        if (!result.ok) {
+            ui.notifications.warn(
+                game.i18n.format('MARVEL_MULTIVERSE.Sheet.FocusInsufficient', {
+                    actor: this.actor.name,
+                    power: this.name,
+                    cost: plan.cost,
+                    current: result.previous,
+                })
+            );
+        }
+        return result.ok;
+    }
 
-        // Initialize chat data.
+    /**
+     * Roll this item: description card, then the d616 check (if any). Focus is spent only after
+     * the roll message exists. The actor sheet delegates power rolls here so every attack goes
+     * through the same pipeline (conditions, Team Maneuvers, message mode).
+     * A power with a Focus cost holds the actor's resource lock for the whole roll, so a double click
+     * cannot validate the same Focus twice: the second roll re-checks after the first one has spent.
+     * @param {object} [options]
+     * @param {string} [options.fallbackFormula]  d616 formula used when the item has an ability but
+     *                                            no formula of its own (sheet power buttons).
+     * @returns {Promise<Roll|void>}
+     */
+    roll(options = {}) {
+        if (!this._getFocusCost()) return this._performRoll(options);
+        return runExclusive(actorLockKey(this.actor), () => this._performRoll(options));
+    }
+
+    /**
+     * Body of {@link roll}; never takes the actor lock itself.
+     * @param {object} [options]
+     * @param {string} [options.fallbackFormula]
+     * @returns {Promise<Roll|void>}
+     * @protected
+     */
+    async _performRoll({ fallbackFormula = '' } = {}) {
+        // Focus is validated now but only deducted after the chat messages exist (A-01).
+        const focusPlan = this._prepareFocusCost();
+        const focusNote = focusPlan?.note ?? '';
+
+        // Initialize chat data. v14: visibility comes from `core.messageMode` (A-23).
         const speaker = ChatMessage.getSpeaker({ actor: this.actor });
-        const rollMode = game.settings.get('core', 'rollMode');
+        const messageMode = getMessageMode();
         const abilityKey = CONFIG.MARVEL_MULTIVERSE.abilities[this.system.ability];
         const abilityLabel = abilityKey
             ? game.i18n.localize(abilityKey)
@@ -119,21 +200,31 @@ export class MarvelMultiverseItem extends Item {
             label = `${label}<br/>${focusNote}`;
         }
 
-        ChatMessage.create({
+        const descriptionData = {
             speaker: speaker,
-            rollMode: rollMode,
             flavor: label,
             content: `<div>${this.system.description}</div><div>${
                 this.system.effect ? this.system.effect : ''
             }</div>`,
-        });
+        };
 
-        if (this.system.formula && this.system.ability) {
+        const baseFormula = this.system.formula || fallbackFormula;
+        const canRoll = Boolean(baseFormula && this.system.ability);
+        if (canRoll && !this.actor) {
+            // Without an owning actor there is no `@ability.value` to resolve: show the card only.
+            ui.notifications.warn(
+                game.i18n.format('MARVEL_MULTIVERSE.Sheet.RollNeedsActor', { item: escapeText(this.name) })
+            );
+        }
+        if (canRoll && this.actor) {
             // Retrieve roll data and use derived formula (includes + @ability.value).
             const rollData = this.getRollData();
-            const formula = this.formula || `${this.system.formula} + @${this.system.ability}.value`;
-            const isCloseAttack = Boolean(this.system.attack && this.system.attackKind === 'close');
-            const isRangedAttack = Boolean(this.system.attack && this.system.attackKind === 'ranged');
+            const formula =
+                (this.system.formula && this.formula) ||
+                `${baseFormula} + @${this.system.ability}.value`;
+            const isAttack = Boolean(this.system.attack);
+            const isCloseAttack = isAttack && this.system.attackKind === 'close';
+            const isRangedAttack = isAttack && this.system.attackKind === 'ranged';
             const targetActors = Array.from(game.user?.targets ?? [])
                 .map((t) => t.actor)
                 .filter(Boolean);
@@ -141,42 +232,37 @@ export class MarvelMultiverseItem extends Item {
                 abilityKey: this.system.ability,
                 isCloseAttack,
                 isRangedAttack,
+                isAttack,
                 targetActors,
+                itemEdgeMode: this.system.attackEdgeMode,
+                itemName: this.name,
             }) ?? { troubleReasons: [], edgeReasons: [], reminders: [], incapacitated: [], edgeMode: 0 };
-            const rollOptions = condInfo.edgeMode ? { edgeMode: condInfo.edgeMode } : {};
-            if (condInfo.edgeReasons.length > 0) {
-                label += `<br/><em>${game.i18n.format('MARVEL_MULTIVERSE.StatusEffectNote.Edge', { status: condInfo.edgeReasons.join(', ') })}</em>`;
-            }
-            if (condInfo.troubleReasons.length > 0) {
-                label += `<br/><em>${game.i18n.format('MARVEL_MULTIVERSE.StatusEffectNote.Trouble', { status: condInfo.troubleReasons.join(', ') })}</em>`;
-            }
-            if (condInfo.reminders.length > 0) {
-                label += `<br/><em>${game.i18n.format('MARVEL_MULTIVERSE.StatusEffectNote.Reminder', { status: condInfo.reminders.join(', ') })}</em>`;
-            }
-            if (condInfo.incapacitated.length > 0) {
-                label += `<br/><strong>${game.i18n.format('MARVEL_MULTIVERSE.StatusEffectNote.Incapacitated', { actor: this.actor.name, status: condInfo.incapacitated.join(', ') })}</strong>`;
-            }
-            const roll = new CONFIG.Dice.MarvelMultiverseRoll(formula, rollData.actor, rollOptions);
+
+            // p. 15: net Trouble is applied while evaluating; net Edge stays a choice in the chat card.
+            const roll = new CONFIG.Dice.MarvelMultiverseRoll(
+                formula,
+                rollData.actor,
+                buildD616RollOptions(condInfo)
+            );
             await roll.evaluate();
-            // Core Rulebook p. 38: Offensive Team Maneuver Lv.3 turns Marvel die into a Fantastic Success.
-            if (this.system.attack && this.actor?.getFlag('marvel-multiverso-rpg', 'forceFantastic')) {
-                await this.actor.unsetFlag('marvel-multiverso-rpg', 'forceFantastic');
-                const pool = roll.terms?.[0];
-                const marvelInner = pool?.rolls?.[1];
-                const mDie = marvelInner?.dice?.[0] ?? roll.dice?.[1];
-                if (mDie?.results?.length) {
-                    mDie.results[0].result = 1;
-                    mDie.results[0].count = 6;
-                    mDie.results[0].active = true;
-                    mDie.results[0].discarded = false;
-                    roll.options.forceFantastic = true;
-                    if (marvelInner) marvelInner._total = 6;
-                    if (pool?.results?.[1]) pool.results[1].result = 6;
-                    roll.options.configured = false;
-                    roll.configureModifiers();
-                    roll._total = roll._evaluateTotal();
-                    label += `<br/><strong>${game.i18n.localize('MARVEL_MULTIVERSE.fantasticRoll')}! (Ofensiva Nv. 3)</strong>`;
+            label = appendConditionNotes(label, condInfo, { actorName: this.actor?.name, roll });
+
+            // Core Rulebook p. 39: Offensive Team Maneuver Lv. 3 turns the Marvel die into a Fantastic
+            // success on attacks this round against targets of equal or higher rank.
+            const offensive = resolveOffensiveFantastic(this.actor, { isAttack, targetActors });
+            const forcedFantastic = offensive.apply && roll.applyForcedFantastic();
+            if (forcedFantastic) {
+                label += `<br/><strong>${game.i18n.localize('MARVEL_MULTIVERSE.fantasticRoll')}! (${game.i18n.localize('MARVEL_MULTIVERSE.TeamManeuver.OffensiveLv3')})</strong>`;
+                if (offensive.unverified) {
+                    label += `<br/><em>${game.i18n.localize('MARVEL_MULTIVERSE.TeamManeuver.OffensiveLv3NoTarget')}</em>`;
                 }
+            } else if (offensive.blockedByRank) {
+                label += `<br/><em>${game.i18n.localize('MARVEL_MULTIVERSE.TeamManeuver.OffensiveLv3RankBlocked')}</em>`;
+            }
+            // Offensive Lv. 2 (p. 39): reroll all the dice of an attack this round, keep the better.
+            const offensiveReroll = isAttack && hasTeamManeuver(this.actor, 'offensive', 2);
+            if (offensiveReroll) {
+                label += `<br/><em>${game.i18n.localize('MARVEL_MULTIVERSE.TeamManeuver.OffensiveLv2Available')}</em>`;
             }
             const modLabel = `${label}, [ability] ${this.system.ability}`;
 
@@ -202,22 +288,29 @@ export class MarvelMultiverseItem extends Item {
                 })
                 .filter(Boolean);
 
+            await ChatMessage.create(descriptionData, { messageMode });
             await roll.toMessage(
                 {
                     title: this.name,
                     speaker: speaker,
-                    rollMode: rollMode,
                     flavor: modLabel,
                     flags: {
                         'marvel-multiverso-rpg': {
                             itemId: this.id,
                             actorId: this.actor?.id ?? null,
                             targets,
+                            ...(offensiveReroll ? { offensiveReroll: 'available' } : {}),
                         },
                     },
                 },
-                { rollMode: rollMode, itemId: this._id }
+                { messageMode, itemId: this._id }
             );
+
+            // A boolean flag left by older versions is single use; it is consumed after the message.
+            if (forcedFantastic && offensive.legacy) {
+                await this.actor.unsetFlag('marvel-multiverso-rpg', 'forceFantastic');
+            }
+            await this._commitFocusCost(focusPlan);
 
             if (this.system.attack) {
                 Hooks.callAll('marvel-multiverse.rollAttack', this, roll);
@@ -225,5 +318,8 @@ export class MarvelMultiverseItem extends Item {
             }
             return roll;
         }
+
+        await ChatMessage.create(descriptionData, { messageMode });
+        await this._commitFocusCost(focusPlan);
     }
 }

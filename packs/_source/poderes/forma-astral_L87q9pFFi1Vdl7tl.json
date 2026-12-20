@@ -1,0 +1,49 @@
+{
+  "name": "Forma Astral",
+  "type": "power",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+  "system": {
+    "description": "O personagem consegue entrar no Plano Astral.",
+    "powerSet": "Magic",
+    "isElemental": false,
+    "prerequisites": "Feiticeiro, Ranque 2",
+    "action": "Padrão",
+    "trigger": "",
+    "duration": "Concentração",
+    "range": "",
+    "cost": "5 de Foco",
+    "effect": "O personagem pode projetar um avatar no Plano Astral, deixando seu corpo físico em transe profundo no mundo real, onde fica vulnerável a ataques. Enquanto estiver no Plano Astral, pode interagir com outros personagens no Plano Astral, mas é intangível, invisível e geralmente indetectável no mundo real. Contudo, consegue perceber o que acontece no mundo real. Se o personagem for Ranque 4 ou superior, também pode assumir uma forma transparente que pode ser vista no mundo real.\n\nEnquanto estiver no Plano Astral, o personagem pode voar e, em combate, sua Velocidade de Voo é igual ao seu Ranque vezes sua Velocidade de Corrida. Fora de combate, pode se mover 10 vezes mais rápido.",
+    "numbered": 0,
+    "ability": "",
+    "attack": false,
+    "attackKind": "",
+    "attackTarget": "",
+    "damageType": "health",
+    "formula": "{1d6,1dm,1d6}",
+    "quantity": 1,
+    "modifiers": [],
+    "attackRange": 0,
+    "attackMultiplier": 0
+  },
+  "effects": [],
+  "_id": "L87q9pFFi1Vdl7tl",
+  "folder": "wCDOY8zwDU4tKXQg",
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265780,
+    "modifiedTime": 1797649940300,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!L87q9pFFi1Vdl7tl"
+}

@@ -1,0 +1,35 @@
+{
+  "name": "Comentarista",
+  "type": "trait",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/trait.svg",
+  "system": {
+    "description": "O personagem sabe analisar notícias e contextualizá-las para construir uma história em torno delas. Ele tem Vantagem em rolagens de Ego ou Lógica feitas ao dar sua opinião pela mídia.",
+    "restriction": "",
+    "multiple": false,
+    "quantity": 1,
+    "ability": "",
+    "attack": false,
+    "formula": "{1d6,1dm,1d6}"
+  },
+  "effects": [],
+  "_id": "xTg9NJmNFdROR49p",
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265280,
+    "modifiedTime": 1797648265291,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!xTg9NJmNFdROR49p"
+}

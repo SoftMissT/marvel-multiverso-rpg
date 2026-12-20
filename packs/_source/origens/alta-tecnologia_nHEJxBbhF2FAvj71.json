@@ -1,0 +1,53 @@
+{
+  "name": "Alta Tecnologia",
+  "type": "origin",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/origin.svg",
+  "system": {
+    "description": "Os poderes do personagem provêm de dispositivos de alta tecnologia que estão muito além dos limites da engenharia moderna. Isso pode assumir diversas formas.",
+    "examples": "Doutor Octopus (Otto Octavius), Manopla (Joseph Green), Mystério (Quentin Beck), Ardiloso.",
+    "suggestedOccupation": "",
+    "limitation": "",
+    "tags": [],
+    "traits": [
+      {
+        "name": "Dependência Tecnológica",
+        "type": "trait",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/trait.svg",
+        "system": {
+          "description": "O personagem depende de tecnologia para seus poderes. Quando sofrer dano que o deixaria inconsciente, ele pode, em vez disso, escolher perder todos os seus poderes relacionados a tecnologia e permanecer consciente com 1 ponto de Saúde restante.\n\nSupondo que o personagem tenha acesso a peças e ferramentas, os poderes perdidos podem ser consertados após a batalha.",
+          "restriction": "",
+          "multiple": false
+        },
+        "effects": []
+      }
+    ],
+    "powers": [],
+    "quantity": 1,
+    "ability": "",
+    "attack": false,
+    "formula": "{1d6,1dm,1d6}",
+    "suggestedTags": [],
+    "minimumRank": 0
+  },
+  "_id": "nHEJxBbhF2FAvj71",
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265084,
+    "modifiedTime": 1797648265101,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!nHEJxBbhF2FAvj71"
+}

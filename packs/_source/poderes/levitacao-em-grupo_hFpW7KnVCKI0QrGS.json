@@ -1,0 +1,49 @@
+{
+  "name": "Levitação em Grupo",
+  "type": "power",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+  "system": {
+    "description": "O personagem também pode erguer outras pessoas no ar.",
+    "powerSet": "Telekinesis",
+    "isElemental": false,
+    "prerequisites": "Levitação, Ranque 2",
+    "action": "Padrão",
+    "trigger": "",
+    "duration": "Concentração",
+    "range": "",
+    "cost": "5 de Foco",
+    "effect": "O personagem pode mover até uma pessoa por Ranque pelo ar em qualquer direção no Deslocamento de Corrida do personagem. Os alvos levitados devem permanecer dentro de 5 espaços vezes o Ranque do personagem. Se algum alvo não desejar ser movido dessa forma, deve ser agarrado telecineticamente primeiro.",
+    "numbered": 0,
+    "ability": "",
+    "attack": false,
+    "attackKind": "",
+    "attackTarget": "",
+    "damageType": "health",
+    "formula": "{1d6,1dm,1d6}",
+    "quantity": 1,
+    "modifiers": [],
+    "attackRange": 0,
+    "attackMultiplier": 0
+  },
+  "effects": [],
+  "_id": "hFpW7KnVCKI0QrGS",
+  "folder": "xSP5qOcoLuPYOKLD",
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265827,
+    "modifiedTime": 1797649940303,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!hFpW7KnVCKI0QrGS"
+}

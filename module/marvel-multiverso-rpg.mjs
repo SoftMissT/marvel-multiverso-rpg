@@ -2,6 +2,7 @@
 import { MarvelMultiverseActor } from './documents/actor.mjs';
 import { MarvelMultiverseItem } from './documents/item.mjs';
 import { ChatMessageMarvel } from './documents/chat-message.mjs';
+import { MarvelMultiverseCombatant } from './documents/combatant.mjs';
 // Import sheet classes.
 import { MarvelMultiverseCharacterSheet } from './sheets/character-sheet.mjs';
 import { MarvelMultiverseNPCSheet } from './sheets/npc-sheet.mjs';
@@ -19,6 +20,8 @@ import {
   openRulesHub,
 } from "./helpers/rules-tools.mjs";
 import { errorLogger, openErrorLog } from "./helpers/error-logger.mjs";
+import { onCombatTurnChange } from "./helpers/combat-turn.mjs";
+import { registerSystemSettings } from "./helpers/settings.mjs";
 import { MARVEL_MULTIVERSE } from "./config.mjs";
 // Import DataModel classes
 import * as models from './data/_module.mjs';
@@ -107,7 +110,11 @@ Hooks.once('init', () => {
         npc: models.MarvelMultiverseNPC,
     };
     CONFIG.ChatMessage.documentClass = ChatMessageMarvel;
+    CONFIG.Combatant.documentClass = MarvelMultiverseCombatant;
     CONFIG.Item.documentClass = MarvelMultiverseItem;
+
+    // World settings (Karma recovery mode, p. 36).
+    registerSystemSettings();
     CONFIG.Item.dataModels = {
         item: models.MarvelMultiverseItem,
         weapon: models.MarvelMultiverseWeapon,
@@ -314,17 +321,8 @@ Hooks.on('renderChatLog', (app, html, data) => {
 });
 
 // Core Rulebook p. 37: Ablaze & Bleeding deal 5 Health damage at the end of the affected character's turn.
-Hooks.on('updateCombat', async (combat, changed) => {
-    if (!game.user?.isGM) return;
-    if (!('turn' in changed) && !('round' in changed)) return;
-    const prevTurnId = combat.previous?.combatantId;
-    if (!prevTurnId) return;
-    const prevCombatant = combat.combatants.get(prevTurnId);
-    const prevActor = prevCombatant?.actor;
-    if (prevActor && typeof prevActor.applyTurnEndConditions === 'function') {
-        await prevActor.applyTurnEndConditions();
-    }
-});
+// v14 public hook; only the active GM applies it, and only when the turn moves forward (A-12).
+Hooks.on('combatTurnChange', onCombatTurnChange);
 
 Hooks.once('diceSoNiceReady', async (dice3d) => {
     const texWhite = 'systems/marvel-multiverso-rpg/assets/ui/marvel-default-die.png';

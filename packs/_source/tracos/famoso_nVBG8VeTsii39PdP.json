@@ -1,0 +1,35 @@
+{
+  "name": "Famoso",
+  "type": "trait",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/trait.svg",
+  "system": {
+    "description": "O personagem é amplamente conhecido — pelo menos entre um certo grupo de pessoas ou uma população. Ele pode ser querido ou odiado, mas, de qualquer forma, é famoso. Ele tem Vantagem ao fazer um teste de Ego para persuadir alguém que tenha uma opinião favorável sobre ele. Ele tem Problema ao fazer um teste de Ego para persuadir alguém que não goste dele.\n\nSe o personagem tiver Identidade Secreta, este traço funciona apenas para uma de suas identidades. No entanto, pode ser escolhido várias vezes para múltiplas identidades.",
+    "restriction": "",
+    "multiple": true,
+    "quantity": 1,
+    "ability": "",
+    "attack": false,
+    "formula": "{1d6,1dm,1d6}"
+  },
+  "effects": [],
+  "_id": "nVBG8VeTsii39PdP",
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265272,
+    "modifiedTime": 1797648265287,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!nVBG8VeTsii39PdP"
+}

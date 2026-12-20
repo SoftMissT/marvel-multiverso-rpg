@@ -1,0 +1,49 @@
+{
+  "name": "Intangibilidade Parcial",
+  "type": "power",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+  "system": {
+    "description": "O personagem pode tornar uma parte de si tangível ou intangível.",
+    "powerSet": "Phasing",
+    "isElemental": false,
+    "prerequisites": "Intangibilidade Pessoal, Ranque 2",
+    "action": "Padrão",
+    "trigger": "",
+    "duration": "Concentração",
+    "range": "",
+    "cost": "5 de Foco",
+    "effect": "O personagem tem maior controle sobre sua habilidade de intangibilidade. Ele pode tornar qualquer parte de seu corpo e de suas roupas tangível ou intangível, como preferir.",
+    "numbered": 0,
+    "ability": "",
+    "attack": false,
+    "attackKind": "",
+    "attackTarget": "",
+    "damageType": "health",
+    "formula": "{1d6,1dm,1d6}",
+    "quantity": 1,
+    "modifiers": [],
+    "attackRange": 0,
+    "attackMultiplier": 0
+  },
+  "effects": [],
+  "_id": "ZMjZoPApPLyiBQaz",
+  "folder": "P4ZDr3JrUzD9KrAe",
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265860,
+    "modifiedTime": 1797649940302,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!ZMjZoPApPLyiBQaz"
+}

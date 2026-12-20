@@ -1,0 +1,36 @@
+{
+  "name": "Falecido",
+  "type": "tag",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/tags.svg",
+  "system": {
+    "description": "O personagem está tecnicamente morto — embora presumivelmente ainda consiga interagir com o resto do mundo de alguma forma. Ele pode ser um vampiro, um fantasma, um zumbi ou até mesmo um cérebro flutuando em um frasco.",
+    "restriction": "",
+    "rarity": "",
+    "multiple": false,
+    "quantity": 1,
+    "ability": "",
+    "attack": false,
+    "formula": "{1d6,1dm,1d6}"
+  },
+  "_id": "ZD2Dbup0EJ2b14J6",
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265373,
+    "modifiedTime": 1797648265385,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!ZD2Dbup0EJ2b14J6"
+}

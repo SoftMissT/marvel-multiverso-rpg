@@ -1,0 +1,49 @@
+{
+  "name": "Portal Dimensional",
+  "type": "power",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+  "system": {
+    "description": "O personagem abre um portal para outro lugar.",
+    "powerSet": "Omniversal Travel",
+    "isElemental": false,
+    "prerequisites": "Viagem Dimensional em Grupo, Ranque 4",
+    "action": "Padrão",
+    "trigger": "",
+    "duration": "Concentração",
+    "range": "",
+    "cost": "15 de Foco",
+    "effect": "O personagem abre um portal brilhante em um espaço adjacente a ele, que transporta qualquer coisa que entre nele entre esse espaço e seu destino, onde se forma um portal brilhante correspondente no outro lugar. A outra extremidade do portal deve ficar em um espaço livre em outra dimensão onde o personagem já tenha estado. Qualquer coisa pode atravessar o portal em ambas as direções até que seja fechado, o que o personagem pode fazer à vontade.",
+    "numbered": 0,
+    "ability": "",
+    "attack": false,
+    "attackKind": "",
+    "attackTarget": "",
+    "damageType": "health",
+    "formula": "{1d6,1dm,1d6}",
+    "quantity": 1,
+    "modifiers": [],
+    "attackRange": 0,
+    "attackMultiplier": 0
+  },
+  "effects": [],
+  "_id": "DezbTV0fr7phhN7O",
+  "folder": "AW48zktne9o7C0F3",
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265802,
+    "modifiedTime": 1797649940298,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!DezbTV0fr7phhN7O"
+}

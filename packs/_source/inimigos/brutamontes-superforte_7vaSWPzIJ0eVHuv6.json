@@ -1,0 +1,440 @@
+{
+  "name": "Brutamontes Superforte",
+  "type": "npc",
+  "folder": "8wM5hj2lW6wjbbMC",
+  "system": {
+    "sheetColor": "#1d9a4b",
+    "size": "big",
+    "attributes": {
+      "rank": {
+        "value": 3
+      },
+      "init": {
+        "value": 0,
+        "edge": false,
+        "trouble": false
+      }
+    },
+    "abilities": {
+      "mle": {
+        "value": 5,
+        "defense": 0,
+        "noncom": 0,
+        "edge": false,
+        "damageMultiplier": 0,
+        "label": ""
+      },
+      "agl": {
+        "value": 1,
+        "defense": 0,
+        "noncom": 0,
+        "edge": false,
+        "damageMultiplier": 0,
+        "label": ""
+      },
+      "res": {
+        "value": 5,
+        "defense": 0,
+        "noncom": 0,
+        "edge": false,
+        "damageMultiplier": 0,
+        "label": ""
+      },
+      "vig": {
+        "value": 2,
+        "defense": 0,
+        "noncom": 0,
+        "edge": false,
+        "damageMultiplier": 0,
+        "label": ""
+      },
+      "ego": {
+        "value": 1,
+        "defense": 0,
+        "noncom": 0,
+        "edge": false,
+        "damageMultiplier": 0,
+        "label": ""
+      },
+      "log": {
+        "value": 1,
+        "defense": 0,
+        "noncom": 0,
+        "edge": false,
+        "damageMultiplier": 0,
+        "label": ""
+      }
+    },
+    "health": {
+      "value": 150,
+      "max": 150
+    },
+    "focus": {
+      "value": 60,
+      "max": 60
+    },
+    "karma": {
+      "value": 2,
+      "max": 3
+    },
+    "history": "<p><strong>Tática:</strong> Avança direto para o combate corpo a corpo, arremessa objetos pesados e protege aliados mais frágeis.</p>",
+    "healthDamageReduction": 0,
+    "focusDamageReduction": 0,
+    "codename": "",
+    "realname": "",
+    "height": "",
+    "weight": "",
+    "gender": "",
+    "eyes": "",
+    "hair": "",
+    "distinguishingFeatures": "",
+    "teams": "",
+    "personality": "",
+    "actorSizes": {
+      "microscopic": {
+        "label": "MARVEL_MULTIVERSE.Size.Microscopic"
+      },
+      "miniature": {
+        "label": "MARVEL_MULTIVERSE.Size.Miniature"
+      },
+      "tiny": {
+        "label": "MARVEL_MULTIVERSE.Size.Tiny"
+      },
+      "little": {
+        "label": "MARVEL_MULTIVERSE.Size.Little"
+      },
+      "small": {
+        "label": "MARVEL_MULTIVERSE.Size.Small"
+      },
+      "average": {
+        "label": "MARVEL_MULTIVERSE.Size.Average"
+      },
+      "big": {
+        "label": "MARVEL_MULTIVERSE.Size.Big"
+      },
+      "huge": {
+        "label": "MARVEL_MULTIVERSE.Size.Huge"
+      },
+      "gigantic": {
+        "label": "MARVEL_MULTIVERSE.Size.Gigantic"
+      },
+      "titanic": {
+        "label": "MARVEL_MULTIVERSE.Size.Titanic"
+      },
+      "gargantuan": {
+        "label": "MARVEL_MULTIVERSE.Size.Gargantuan"
+      }
+    },
+    "movement": {
+      "run": {
+        "label": "MARVEL_MULTIVERSE.Movement.Run",
+        "value": 5,
+        "noncom": 5,
+        "active": true,
+        "rankMode": ""
+      },
+      "climb": {
+        "label": "MARVEL_MULTIVERSE.Movement.Climb",
+        "value": 5,
+        "noncom": 5,
+        "active": true,
+        "rankMode": ""
+      },
+      "swim": {
+        "label": "MARVEL_MULTIVERSE.Movement.Swim",
+        "value": 5,
+        "noncom": 5,
+        "active": true,
+        "rankMode": ""
+      },
+      "jump": {
+        "label": "MARVEL_MULTIVERSE.Movement.Jump",
+        "value": 5,
+        "noncom": 5,
+        "active": true,
+        "rankMode": ""
+      },
+      "flight": {
+        "label": "MARVEL_MULTIVERSE.Movement.Flight",
+        "value": 5,
+        "noncom": 5,
+        "active": false,
+        "rankMode": ""
+      },
+      "glide": {
+        "label": "MARVEL_MULTIVERSE.Movement.Glide",
+        "value": 5,
+        "noncom": 5,
+        "active": false,
+        "rankMode": ""
+      },
+      "swingline": {
+        "label": "MARVEL_MULTIVERSE.Movement.Swingline",
+        "value": 5,
+        "noncom": 5,
+        "active": false,
+        "rankMode": ""
+      },
+      "levitation": {
+        "label": "MARVEL_MULTIVERSE.Movement.Levitation",
+        "value": 5,
+        "noncom": 5,
+        "active": false,
+        "rankMode": ""
+      }
+    },
+    "base": "",
+    "occupations": [],
+    "weapons": [],
+    "origins": [],
+    "gear": [],
+    "tags": [],
+    "traits": [],
+    "powers": {
+      "basic": [],
+      "elementalControl": [],
+      "healing": [],
+      "illusion": [],
+      "luck": [],
+      "magic": [],
+      "martialArts": [],
+      "meleeWeapons": [],
+      "narrative": [],
+      "omniversalTravel": [],
+      "phasing": [],
+      "plasticity": [],
+      "powerControl": [],
+      "rangedWeapons": [],
+      "resize": [],
+      "shieldBearer": [],
+      "sixthSense": [],
+      "spiderPowers": [],
+      "superSpeed": [],
+      "superStrength": [],
+      "tactics": [],
+      "telekinesis": [],
+      "telepathy": [],
+      "teleportation": [],
+      "translation": [],
+      "weatherControl": []
+    },
+    "reach": 1,
+    "defaultElement": ""
+  },
+  "items": [
+    {
+      "name": "Força Poderosa 2",
+      "type": "power",
+      "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+      "system": {
+        "description": "O personagem conseguiria erguer um ônibus.",
+        "powerSet": "Basic",
+        "isElemental": false,
+        "prerequisites": "Força Poderosa 1, Ranque 2",
+        "action": "",
+        "trigger": "",
+        "duration": "Permanente",
+        "range": "",
+        "cost": "",
+        "effect": "Considere o personagem dois tamanhos maior para erguer, carregar, balançar e arremessar coisas. Ele também adiciona +2 ao seu Multiplicador de Dano de Corpo a Corpo e recebe um bônus de +2 em testes de Corpo a Corpo que não sejam ataques.",
+        "numbered": 2,
+        "ability": "",
+        "attack": false,
+        "attackKind": "",
+        "attackTarget": "",
+        "damageType": "health",
+        "formula": "{1d6,1dm,1d6}",
+        "quantity": 1,
+        "modifiers": [],
+        "attackRange": 0,
+        "attackMultiplier": 0
+      },
+      "effects": [
+        {
+          "name": "Força Poderosa 2",
+          "disabled": false,
+          "transfer": true,
+          "system": {
+            "changes": [
+              {
+                "key": "system.abilities.mle.damageMultiplier",
+                "value": 2,
+                "type": "upgrade",
+                "phase": "initial"
+              },
+              {
+                "key": "system.abilities.mle.noncom",
+                "value": 2,
+                "type": "upgrade",
+                "phase": "initial"
+              }
+            ]
+          },
+          "_id": "lleXbg4v09WyRB4G",
+          "img": "icons/svg/aura.svg",
+          "type": "base",
+          "start": null,
+          "duration": {
+            "value": null,
+            "units": "seconds",
+            "expiry": null,
+            "expired": false
+          },
+          "description": "",
+          "origin": null,
+          "tint": "#ffffff",
+          "statuses": [],
+          "showIcon": 1,
+          "folder": null,
+          "sort": 0,
+          "flags": {},
+          "_stats": {
+            "coreVersion": "14.367",
+            "systemId": "marvel-multiverso-rpg",
+            "systemVersion": "0.0.4",
+            "createdTime": 1797650115918,
+            "modifiedTime": 1797650115918,
+            "lastModifiedBy": "z8UthNVuyfkKa7y6",
+            "compendiumSource": null,
+            "duplicateSource": null,
+            "exportSource": null
+          },
+          "_key": "!actors.items.effects!7vaSWPzIJ0eVHuv6.w1Iiq7c9OqbRQXEB.lleXbg4v09WyRB4G"
+        }
+      ],
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "z8UthNVuyfkKa7y6": 3
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "marvel-multiverso-rpg",
+        "systemVersion": "0.0.4",
+        "createdTime": 1797650115918,
+        "modifiedTime": 1797650115918,
+        "lastModifiedBy": "z8UthNVuyfkKa7y6",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_id": "w1Iiq7c9OqbRQXEB",
+      "folder": null,
+      "_key": "!actors.items!7vaSWPzIJ0eVHuv6.w1Iiq7c9OqbRQXEB"
+    }
+  ],
+  "_id": "7vaSWPzIJ0eVHuv6",
+  "img": "icons/svg/mystery-man.svg",
+  "prototypeToken": {
+    "name": "Brutamontes Superforte",
+    "displayName": 0,
+    "actorLink": false,
+    "width": 1,
+    "height": 1,
+    "depth": 1,
+    "texture": {
+      "src": "icons/svg/mystery-man.svg",
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "fit": "contain",
+      "scaleX": 1,
+      "scaleY": 1,
+      "tint": "#ffffff",
+      "alphaThreshold": 0.75
+    },
+    "lockRotation": false,
+    "rotation": 0,
+    "alpha": 1,
+    "disposition": -1,
+    "displayBars": 0,
+    "bar1": {
+      "attribute": "health"
+    },
+    "bar2": {
+      "attribute": "focus"
+    },
+    "light": {
+      "negative": false,
+      "priority": 0,
+      "alpha": 0.5,
+      "angle": 360,
+      "bright": 0,
+      "color": null,
+      "coloration": 1,
+      "dim": 0,
+      "attenuation": 0.5,
+      "luminosity": 0.5,
+      "saturation": 0,
+      "contrast": 0,
+      "shadows": 0,
+      "animation": {
+        "type": null,
+        "speed": 5,
+        "intensity": 5,
+        "reverse": false
+      },
+      "darkness": {
+        "min": 0,
+        "max": 1
+      }
+    },
+    "sight": {
+      "enabled": false,
+      "range": 0,
+      "angle": 360,
+      "visionMode": "basic",
+      "color": null,
+      "attenuation": 0.1,
+      "brightness": 0,
+      "saturation": 0,
+      "contrast": 0
+    },
+    "detectionModes": {},
+    "occludable": {
+      "radius": 0
+    },
+    "ring": {
+      "enabled": false,
+      "colors": {
+        "ring": null,
+        "background": null
+      },
+      "effects": 1,
+      "subject": {
+        "scale": 1,
+        "texture": null
+      }
+    },
+    "turnMarker": {
+      "mode": 1,
+      "animation": null,
+      "src": null,
+      "disposition": false
+    },
+    "movementAction": null,
+    "flags": {},
+    "randomImg": false,
+    "appendNumber": false,
+    "prependAdjective": false
+  },
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.4",
+    "createdTime": 1797650115918,
+    "modifiedTime": 1797650115927,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!actors!7vaSWPzIJ0eVHuv6"
+}

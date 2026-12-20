@@ -1,0 +1,71 @@
+{
+  "name": "Magnata",
+  "type": "occupation",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/work.svg",
+  "system": {
+    "description": "O personagem é imensamente rico e famoso. Não lhe falta nada e causa impacto por onde passa. É convidado para as melhores festas e tem acesso a todas as áreas VIP.",
+    "examples": "Homem de Ferro (Tony Stark), Monge de Ferro (Obadiah Stane), Mandarim, Mancha Solar, Vespa (Janet Van Dyne).",
+    "tags": [
+      {
+        "name": "Rico",
+        "type": "tag",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/tags.svg",
+        "system": {
+          "description": "O personagem tem acesso a bastante dinheiro. Se quiser algo normalmente e legalmente disponível para as pessoas, ele pode simplesmente comprar.",
+          "restriction": "",
+          "rarity": "",
+          "multiple": false
+        }
+      }
+    ],
+    "traits": [
+      {
+        "name": "Conexões: Celebridades",
+        "type": "trait",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/trait.svg",
+        "system": {
+          "description": "O personagem conhece alguém com acesso e conhecimento em uma área específica. A conexão pode ser um repórter, policial, político, mafioso e assim por diante. Ao fazer um teste de Ego, o personagem pode recorrer ao seu contato para obter ajuda na forma de pistas, informações ou recursos. O Narrador determina o NA do teste de Ego com base no favor solicitado.\n\nEste traço pode ser selecionado várias vezes, usando muitos tipos diferentes. Isso inclui Celebridades, Comunidade, Crime, Espionagem, Militar, Forasteiros, Polícia, Profissional, Fontes, Super-Heróis e assim por diante.",
+          "restriction": "",
+          "multiple": true
+        },
+        "effects": []
+      },
+      {
+        "name": "Famoso",
+        "type": "trait",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/trait.svg",
+        "system": {
+          "description": "O personagem é amplamente conhecido — pelo menos entre um certo grupo de pessoas ou uma população. Ele pode ser querido ou odiado, mas, de qualquer forma, é famoso. Ele tem Vantagem ao fazer um teste de Ego para persuadir alguém que tenha uma opinião favorável sobre ele. Ele tem Problema ao fazer um teste de Ego para persuadir alguém que não goste dele.\n\nSe o personagem tiver Identidade Secreta, este traço funciona apenas para uma de suas identidades. No entanto, pode ser escolhido várias vezes para múltiplas identidades.",
+          "restriction": "",
+          "multiple": true
+        },
+        "effects": []
+      }
+    ],
+    "quantity": 1,
+    "ability": "",
+    "attack": false,
+    "formula": "{1d6,1dm,1d6}"
+  },
+  "_id": "Ym8NC96nOteNxfPy",
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265181,
+    "modifiedTime": 1797648265186,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!Ym8NC96nOteNxfPy"
+}

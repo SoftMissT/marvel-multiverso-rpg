@@ -1,0 +1,93 @@
+{
+  "name": "Pequeno",
+  "type": "trait",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/trait.svg",
+  "system": {
+    "description": "O tamanho do personagem é Pequeno, o que adiciona +1 às suas defesas de Corpo a Corpo e Agilidade e reduz em -1 seu Deslocamento de Corrida.",
+    "restriction": "",
+    "multiple": false,
+    "quantity": 1,
+    "ability": "",
+    "attack": false,
+    "formula": "{1d6,1dm,1d6}"
+  },
+  "effects": [
+    {
+      "name": "Pequeno",
+      "disabled": false,
+      "transfer": true,
+      "system": {
+        "changes": [
+          {
+            "key": "system.abilities.mle.defense",
+            "value": 1,
+            "type": "add",
+            "phase": "initial"
+          },
+          {
+            "key": "system.abilities.agl.defense",
+            "value": 1,
+            "type": "add",
+            "phase": "initial"
+          },
+          {
+            "key": "system.movement.run.value",
+            "value": -1,
+            "type": "add",
+            "phase": "initial"
+          }
+        ]
+      },
+      "_id": "Ca61Qa3afoRCw7iJ",
+      "img": "icons/svg/aura.svg",
+      "type": "base",
+      "start": null,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "statuses": [],
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "marvel-multiverso-rpg",
+        "systemVersion": "0.1.1",
+        "createdTime": 1797791774896,
+        "modifiedTime": 1797791774896,
+        "lastModifiedBy": "z8UthNVuyfkKa7y6",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!items.effects!W6Mjo04bRTrXzKr2.Ca61Qa3afoRCw7iJ"
+    }
+  ],
+  "_id": "W6Mjo04bRTrXzKr2",
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265282,
+    "modifiedTime": 1797648265292,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!W6Mjo04bRTrXzKr2"
+}

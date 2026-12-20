@@ -1,0 +1,49 @@
+{
+  "name": "Clonar Movimentos",
+  "type": "power",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+  "system": {
+    "description": "O personagem duplica os movimentos de combate de outro personagem.",
+    "powerSet": "Power Control",
+    "isElemental": false,
+    "prerequisites": "Ranque 2",
+    "action": "Padrão",
+    "trigger": "",
+    "duration": "Concentração",
+    "range": "",
+    "cost": "5 ou mais de Foco",
+    "effect": "O personagem escolhe outro personagem a até 10 espaços e em sua linha de visão e duplica todos os poderes dele que poderiam ser selecionados com a origem Treinamento Especial. Ele agora pode usar esses poderes como se sempre fossem seus. Se os poderes copiados tiverem custos, o personagem deve pagar o maior deles ou um mínimo de 5 de Foco.\n\nQuando o personagem usa um poder copiado, também deve pagar qualquer custo normalmente.",
+    "numbered": 0,
+    "ability": "",
+    "attack": false,
+    "attackKind": "",
+    "attackTarget": "",
+    "damageType": "health",
+    "formula": "{1d6,1dm,1d6}",
+    "quantity": 1,
+    "modifiers": [],
+    "attackRange": 0,
+    "attackMultiplier": 0
+  },
+  "effects": [],
+  "_id": "idFhfn0HP1HCHL1v",
+  "folder": "uTDKFulg2l2FGglV",
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265792,
+    "modifiedTime": 1797649940303,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!idFhfn0HP1HCHL1v"
+}

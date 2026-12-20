@@ -1,0 +1,49 @@
+{
+  "name": "Explorar Brecha",
+  "type": "power",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+  "system": {
+    "description": "O personagem encontra um ponto fraco e o explora.",
+    "powerSet": "Melee Weapons",
+    "isElemental": false,
+    "prerequisites": "Ataque Cruel, Ranque 2",
+    "action": "Reação",
+    "trigger": "Um sucesso Fantástico em um ataque usando a arma do personagem que cause pelo menos 1 ponto de dano.",
+    "duration": "Instantânea",
+    "range": "",
+    "cost": "5 de Foco",
+    "effect": "O personagem realiza um ataque de Corpo a Corpo contra a defesa de Resiliência do alvo. Se o ataque for bem-sucedido, o dano causado ignora Redução de Dano de Saúde. Em um sucesso Fantástico, o alvo sofre o dobro de dano e o efeito especial da arma.",
+    "numbered": 0,
+    "ability": "mle",
+    "attack": true,
+    "attackKind": "close",
+    "attackTarget": "res",
+    "damageType": "health",
+    "formula": "{1d6,1dm,1d6}",
+    "quantity": 1,
+    "modifiers": [],
+    "attackRange": 0,
+    "attackMultiplier": 0
+  },
+  "effects": [],
+  "_id": "T6EYxNx02ZwVAUwO",
+  "folder": "oxhKXk76l7cf4qnF",
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265814,
+    "modifiedTime": 1797649940301,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!T6EYxNx02ZwVAUwO"
+}

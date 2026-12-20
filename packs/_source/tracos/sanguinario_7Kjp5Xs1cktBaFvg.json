@@ -1,0 +1,35 @@
+{
+  "name": "Sanguinário",
+  "type": "trait",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/trait.svg",
+  "system": {
+    "description": "O personagem gosta de ferir pessoas — até mesmo matá-las. Depois de deixar alguém inconsciente, ele deve fazer um teste Desafiador de Ego para evitar continuar atacando até que a vítima esteja morta.\n\nUm personagem com este traço não pode escolher a tag Heroico.",
+    "restriction": "",
+    "multiple": false,
+    "quantity": 1,
+    "ability": "",
+    "attack": false,
+    "formula": "{1d6,1dm,1d6}"
+  },
+  "effects": [],
+  "_id": "7Kjp5Xs1cktBaFvg",
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265268,
+    "modifiedTime": 1797648265285,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!7Kjp5Xs1cktBaFvg"
+}

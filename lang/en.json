@@ -4,6 +4,7 @@
     "Issues": "Issues",
     "Wiki": "Wiki",
     "AdditionalControls": "Additional Controls",
+    "RerollNotAllowed": "Only the message author or the GM can reroll these dice.",
     "edgeMode": {
       "trouble": "Trouble",
       "edge": "Edge",
@@ -151,6 +152,7 @@
       "FocusCostSpent": "Focus Cost: -{cost} (remaining: {remaining})",
       "FocusInsufficient": "{actor} does not have enough Focus for {power} (cost: {cost}, current: {current}; must keep at least 1 Focus).",
       "FocusExceedsRankCap": "{actor} cannot spend {cost} Focus at once on {power} (Rank {rank} limit: {max} Focus).",
+      "RollNeedsActor": "{item} must be on a character sheet to roll; only its description was posted to chat.",
       "ApplyDamageSelected": "Apply to Selected",
       "UndoDamage": "Undo",
       "DamageUndone": "Undone",
@@ -275,7 +277,18 @@
       "Activate": "Activate Maneuver",
       "SelectFirst": "Select a Team Maneuver type and level before activating.",
       "Activated": "Team Maneuver: {type} (Level {level})",
-      "FocusInsufficient": "{actor} needs {cost} Focus (at least 1 remaining) to activate this Team Maneuver."
+      "FocusInsufficient": "{actor} needs {cost} Focus (at least 1 remaining) to activate this Team Maneuver.",
+      "OffensiveLv1": "Offensive Maneuver Lv. 1",
+      "OffensiveLv2Available": "Offensive Lv. 2: you can reroll all the dice of this attack and keep the better result.",
+      "OffensiveLv3": "Offensive Lv. 3",
+      "OffensiveLv3NoTarget": "Offensive Lv. 3 with no target selected: confirm the target has equal or higher rank.",
+      "OffensiveLv3RankBlocked": "Offensive Lv. 3 does not apply: a target has a lower rank than the attacker.",
+      "RerollAll": "Reroll all dice (Offensive Lv. 2)",
+      "RerollAllResult": "Offensive Lv. 2: dice rerolled (sum {old} → {new}); the better result was kept.",
+      "RallyRecoveryTitle": "Rally Lv. 2 — Recovery",
+      "RallyRecoveryPrompt": "{actor} can make a Health or Focus recovery roll as if they had spent a Karma.",
+      "Skip": "Skip",
+      "NeedsCombat": "Team Maneuvers can only be activated at the start of a combat round (start the combat first)."
     },
     "Karma": {
       "SpendBtn": "Karma",
@@ -285,7 +298,24 @@
       "RecoveryFocus": "Speedy Recovery (Focus)",
       "GrantEdge": "Grant Edge / Trouble",
       "RecoveryResult": "{actor} spent 1 Karma and recovered +{amount} {resource} ({current}/{max}).",
-      "EdgeGranted": "{actor} spent 1 Karma to gain an Edge (or impose Trouble on a foe)!"
+      "EdgeGranted": "{actor} spent 1 Karma to gain an Edge (or impose Trouble on a foe)!",
+      "RecoveryCheck": "{resource} recovery: {ability} check against TN 10",
+      "RecoverySuccess": "Success: +{amount} {resource} ({current}/{max}) — {detail}.",
+      "RecoveryFailure": "Failed (total {total} against TN 10): nothing is recovered.",
+      "RecoveryBlocked": "{actor} is {status} and cannot recover with Karma.",
+      "RecoveryKarmaSpent": "1 Karma spent ({remaining} left).",
+      "RecoveryActionReminder": "In combat, recovering takes an action. Another Karma cannot be spent to reroll it.",
+      "DetailRule": "total {total} × Rank {rank}",
+      "DetailRuleFantastic": "total {total} × Rank {rank} × 2 (Fantastic)",
+      "DetailExample": "dice {dice} × Rank {rank}"
+    },
+    "Settings": {
+      "KarmaRecoveryMode": {
+        "Name": "Karma Recovery",
+        "Hint": "How recovery is calculated when Karma is spent (Core Rulebook, p. 36). Both modes make a Resilience (Health) or Vigilance (Focus) check against TN 10.",
+        "Rule": "Rule text: total × Rank; Fantastic doubles",
+        "Example": "Book example: dice only × Rank, no ability and no doubling"
+      }
     },
     "AttackResult": {
       "Hit": "HIT",
@@ -294,8 +324,15 @@
       "Miss": "MISS"
     },
     "StatusEffectNote": {
-      "Trouble": "Condition ({status}): automatic Trouble",
-      "Edge": "Target ({status}): automatic Edge",
+      "Trouble": "Trouble ({status})",
+      "Edge": "Edge ({status})",
+      "AbilityEdge": "Edge on {ability}",
+      "EdgeAvailable": "Net Edge ×{count}: pick the die and use the Edge button in chat.",
+      "TroubleApplied": "Trouble applied ×{count}: the best die was rerolled and the worse kept.",
+      "Cancelled": "Edges and Troubles cancelled out.",
+      "UltimateIgnoresTrouble": "6 M 6: the Ultimate Fantastic ignores Trouble.",
+      "InitiativeEdge": "Initiative Edge",
+      "InitiativeTrouble": "Initiative Trouble",
       "Reminder": "Check ({status}): verify if sight/hearing/fear source applies",
       "Incapacitated": "Warning: {actor} is {status} (cannot act)",
       "AblazeTick": "{actor} is Ablaze and loses 5 Health at end of turn ({prev} → {next}). To extinguish: Action + Agility TN 10.",

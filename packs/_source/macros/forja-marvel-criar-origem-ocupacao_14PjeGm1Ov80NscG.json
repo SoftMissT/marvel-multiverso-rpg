@@ -1,0 +1,28 @@
+{
+  "name": "Forja Marvel — Criar Origem / Ocupação",
+  "type": "script",
+  "img": "icons/sundries/books/book-red-exclamation.webp",
+  "command": "game.MarvelMultiverse.openItemForge({ type: 'origin' });",
+  "_id": "14PjeGm1Ov80NscG",
+  "author": "z8UthNVuyfkKa7y6",
+  "scope": "global",
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.2",
+    "createdTime": 1797645046609,
+    "modifiedTime": 1797645046611,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!macros!14PjeGm1Ov80NscG"
+}

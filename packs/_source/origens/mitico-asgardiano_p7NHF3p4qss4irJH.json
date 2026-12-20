@@ -1,0 +1,87 @@
+{
+  "name": "Mítico: Asgardiano",
+  "type": "origin",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/origin.svg",
+  "system": {
+    "description": "O personagem pertence ao povo asgardiano, semelhante aos deuses nórdicos. Eles chamam Asgard de lar.\n\nO personagem pode ser um dos muitos deuses nomeados ao longo da história, ou um dos deuses menos conhecidos de Asgard. Ele deve escolher do que é deus.",
+    "examples": "Hela, Heimdall, Loki, Sif, Thor (Odinson).",
+    "suggestedOccupation": "",
+    "limitation": "",
+    "tags": [
+      {
+        "name": "Sobrenatural",
+        "type": "tag",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/tags.svg",
+        "system": {
+          "description": "O personagem tem poderes que são mágicos ou baseados em algo mágico.",
+          "restriction": "",
+          "rarity": "",
+          "multiple": false
+        }
+      },
+      {
+        "name": "Adorado",
+        "type": "tag",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/tags.svg",
+        "system": {
+          "description": "O personagem é adorado por outros como um deus.",
+          "restriction": "",
+          "rarity": "",
+          "multiple": false
+        }
+      }
+    ],
+    "traits": [
+      {
+        "name": "Herança Divina",
+        "type": "trait",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/trait.svg",
+        "system": {
+          "description": "O personagem — ou pelo menos um de seus ancestrais — é um deus. Escolha algo do qual ele seja o deus.\n\nEle não precisa ser um deus que a maioria das pessoas já tenha ouvido falar. Na verdade, pode ser o deus de algo totalmente novo. Contudo, em geral não pode ser o deus de algo que já tenha sido reivindicado por outro integrante do seu panteão. Outros deuses costumam ser ciumentos de suas posições e se incomodam com tais rivais.\n\nO personagem tem Vantagem ao lidar com algo do qual ele é o deus.",
+          "restriction": "Este traço só pode ser selecionado por personagens com uma origem mítica e vínculo com um panteão específico, como asgardiano ou olimpiano.",
+          "multiple": false
+        },
+        "effects": []
+      },
+      {
+        "name": "Físico Aprimorado",
+        "type": "trait",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/trait.svg",
+        "system": {
+          "description": "O personagem é mais forte que humanos comuns. Considere-o um tamanho maior para erguer, carregar, balançar e arremessar objetos. (Isso não se acumula com outros fatores.)",
+          "restriction": "",
+          "multiple": false
+        },
+        "effects": []
+      }
+    ],
+    "powers": [],
+    "quantity": 1,
+    "ability": "",
+    "attack": false,
+    "formula": "{1d6,1dm,1d6}",
+    "suggestedTags": [],
+    "minimumRank": 0
+  },
+  "_id": "p7NHF3p4qss4irJH",
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265093,
+    "modifiedTime": 1797648265105,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!p7NHF3p4qss4irJH"
+}

@@ -1,0 +1,36 @@
+{
+  "name": "Mentor",
+  "type": "tag",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/tags.svg",
+  "system": {
+    "description": "O personagem conhece uma pessoa mais velha a quem pode pedir conselhos, mesmo quando se trata de ter superpoderes. Esta tag pode ser selecionada várias vezes.",
+    "restriction": "",
+    "rarity": "",
+    "multiple": true,
+    "quantity": 1,
+    "ability": "",
+    "attack": false,
+    "formula": "{1d6,1dm,1d6}"
+  },
+  "_id": "PpqqYEio4bTycCn3",
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265378,
+    "modifiedTime": 1797648265388,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!PpqqYEio4bTycCn3"
+}

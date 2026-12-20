@@ -1,0 +1,49 @@
+{
+  "name": "Leitura Mental",
+  "type": "power",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+  "system": {
+    "description": "O personagem pode ler pensamentos.",
+    "powerSet": "Telepathy",
+    "isElemental": false,
+    "prerequisites": "Elo Telepático",
+    "action": "Padrão",
+    "trigger": "",
+    "duration": "1 rodada",
+    "range": "",
+    "cost": "",
+    "effect": "O personagem pode ler os pensamentos de uma única pessoa com a qual tenha estabelecido um Elo Telepático. Isso exige um teste de Lógica contra a defesa de Lógica do alvo. Em um sucesso, o personagem consegue ler os pensamentos superficiais do alvo. Em um sucesso Fantástico, o personagem pode fazer uma única pergunta simples e obter a resposta da mente do alvo.",
+    "numbered": 0,
+    "ability": "log",
+    "attack": true,
+    "attackKind": "ranged",
+    "attackTarget": "log",
+    "damageType": "health",
+    "formula": "{1d6,1dm,1d6}",
+    "quantity": 1,
+    "modifiers": [],
+    "attackRange": 0,
+    "attackMultiplier": 0
+  },
+  "effects": [],
+  "_id": "ycxtqQFNTi87huie",
+  "folder": "kSPEyQzSHMfxzgvk",
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265853,
+    "modifiedTime": 1797649940306,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!ycxtqQFNTi87huie"
+}

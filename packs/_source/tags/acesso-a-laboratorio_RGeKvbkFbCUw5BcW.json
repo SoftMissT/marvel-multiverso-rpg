@@ -1,0 +1,36 @@
+{
+  "name": "Acesso a Laboratório",
+  "type": "tag",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/tags.svg",
+  "system": {
+    "description": "O personagem possui ou tem acesso a um laboratório equipado com aparelhos técnicos, suprimentos e ferramentas de que precisa para seu trabalho. Pode ser desde uma sala de aula de ensino médio bem equipada até um laboratório forense ou uma instalação industrial.",
+    "restriction": "",
+    "rarity": "",
+    "multiple": false,
+    "quantity": 1,
+    "ability": "",
+    "attack": false,
+    "formula": "{1d6,1dm,1d6}"
+  },
+  "_id": "RGeKvbkFbCUw5BcW",
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265377,
+    "modifiedTime": 1797648265387,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!RGeKvbkFbCUw5BcW"
+}

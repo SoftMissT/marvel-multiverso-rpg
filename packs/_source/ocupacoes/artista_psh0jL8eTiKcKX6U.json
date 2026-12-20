@@ -1,0 +1,70 @@
+{
+  "name": "Artista",
+  "type": "occupation",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/work.svg",
+  "system": {
+    "description": "O personagem entretém outras pessoas como meio de vida. Pode ser cantor, dançarino, ator, músico, escritor, cineasta, palestrante ou algo semelhante. Ele não é tímido — pelo menos quando está trabalhando — e se esforça bastante tanto para conquistar um público quanto para mantê-lo engajado.",
+    "examples": "Cristal, Eco, Mystério, Magnum.",
+    "tags": [],
+    "traits": [
+      {
+        "name": "Famoso",
+        "type": "trait",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/trait.svg",
+        "system": {
+          "description": "O personagem é amplamente conhecido — pelo menos entre um certo grupo de pessoas ou uma população. Ele pode ser querido ou odiado, mas, de qualquer forma, é famoso. Ele tem Vantagem ao fazer um teste de Ego para persuadir alguém que tenha uma opinião favorável sobre ele. Ele tem Problema ao fazer um teste de Ego para persuadir alguém que não goste dele.\n\nSe o personagem tiver Identidade Secreta, este traço funciona apenas para uma de suas identidades. No entanto, pode ser escolhido várias vezes para múltiplas identidades.",
+          "restriction": "",
+          "multiple": true
+        },
+        "effects": []
+      },
+      {
+        "name": "Presença",
+        "type": "trait",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/trait.svg",
+        "system": {
+          "description": "O personagem sabe atrair a atenção quando quiser. Ele tem Vantagem em testes de Ego que envolvam fazer as pessoas prestarem atenção nele ou fazerem coisas por ele voluntariamente.",
+          "restriction": "",
+          "multiple": false
+        },
+        "effects": []
+      },
+      {
+        "name": "Oratória",
+        "type": "trait",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/trait.svg",
+        "system": {
+          "description": "O personagem sabe prender a atenção de uma multidão, seja em um comício político, diante de um júri ou em uma sala de aula. Ele tem Vantagem em testes de Ego ao tentar persuadir grupos.",
+          "restriction": "",
+          "multiple": false
+        },
+        "effects": []
+      }
+    ],
+    "quantity": 1,
+    "ability": "",
+    "attack": false,
+    "formula": "{1d6,1dm,1d6}"
+  },
+  "_id": "psh0jL8eTiKcKX6U",
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265176,
+    "modifiedTime": 1797648265183,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!psh0jL8eTiKcKX6U"
+}

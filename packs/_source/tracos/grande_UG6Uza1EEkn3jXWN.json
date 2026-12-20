@@ -1,0 +1,99 @@
+{
+  "name": "Grande",
+  "type": "trait",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/trait.svg",
+  "system": {
+    "description": "O tamanho do personagem é Grande, o que aplica -1 às suas defesas de Corpo a Corpo e Agilidade, adiciona +1 ao seu Deslocamento de Corrida e aumenta seu Alcance para 2. Ele ainda ocupa um único espaço.",
+    "restriction": "",
+    "multiple": false,
+    "quantity": 1,
+    "ability": "",
+    "attack": false,
+    "formula": "{1d6,1dm,1d6}"
+  },
+  "effects": [
+    {
+      "name": "Grande",
+      "disabled": false,
+      "transfer": true,
+      "system": {
+        "changes": [
+          {
+            "key": "system.abilities.mle.defense",
+            "value": -1,
+            "type": "add",
+            "phase": "initial"
+          },
+          {
+            "key": "system.abilities.agl.defense",
+            "value": -1,
+            "type": "add",
+            "phase": "initial"
+          },
+          {
+            "key": "system.movement.run.value",
+            "value": 1,
+            "type": "add",
+            "phase": "initial"
+          },
+          {
+            "key": "system.reach",
+            "value": 2,
+            "type": "upgrade",
+            "phase": "initial"
+          }
+        ]
+      },
+      "_id": "ueNFRvC4CQW161XT",
+      "img": "icons/svg/aura.svg",
+      "type": "base",
+      "start": null,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "statuses": [],
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "marvel-multiverso-rpg",
+        "systemVersion": "0.1.1",
+        "createdTime": 1797791774896,
+        "modifiedTime": 1797791774896,
+        "lastModifiedBy": "z8UthNVuyfkKa7y6",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!items.effects!UG6Uza1EEkn3jXWN.ueNFRvC4CQW161XT"
+    }
+  ],
+  "_id": "UG6Uza1EEkn3jXWN",
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265268,
+    "modifiedTime": 1797648265285,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!UG6Uza1EEkn3jXWN"
+}

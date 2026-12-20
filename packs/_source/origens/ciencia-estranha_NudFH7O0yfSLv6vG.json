@@ -1,0 +1,53 @@
+{
+  "name": "Ciência Estranha",
+  "type": "origin",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/origin.svg",
+  "system": {
+    "description": "Os poderes do personagem surgiram de um experimento científico ou acidente difícil — se não impossível — de reproduzir. Muitas vezes, ele tinha o potencial genético latente para desenvolver poderes e acabou exposto aos gatilhos certos, que provavelmente teriam matado a maioria das outras pessoas.\n\nEsses tipos de personagens às vezes são chamados de mutados. A diferença entre um mutado e um mutante é que os poderes de um mutante surgem naturalmente, enquanto os poderes de um mutado exigem um incidente desencadeador que pode nunca acontecer. Nesse sentido, os Inumanos são todos mutados que compartilham um gene com um gatilho conhecido: a Névoa Terrígena.",
+    "examples": "Capitão América (Steve Rogers), Demolidor (Matt Murdock), Mulher Invisível, Jessica Jones, Luke Cage, Homem-Aranha (Miles Morales), Homem-Aranha (Peter Parker).",
+    "suggestedOccupation": "",
+    "limitation": "",
+    "tags": [],
+    "traits": [
+      {
+        "name": "Excêntrico",
+        "type": "trait",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/trait.svg",
+        "system": {
+          "description": "O personagem tem algo estranho (ou até maravilhoso) a seu respeito. Isso faz com que as pessoas tenham reações fortes em relação a ele, tanto boas quanto ruins. Ele tem Vantagem em todos os testes de Ego para persuadir pessoas inclinadas a gostar dele e Problema em todos os testes de Ego contra pessoas inclinadas a não gostar dele.",
+          "restriction": "",
+          "multiple": false
+        },
+        "effects": []
+      }
+    ],
+    "powers": [],
+    "quantity": 1,
+    "ability": "",
+    "attack": false,
+    "formula": "{1d6,1dm,1d6}",
+    "suggestedTags": [],
+    "minimumRank": 0
+  },
+  "_id": "NudFH7O0yfSLv6vG",
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265098,
+    "modifiedTime": 1797648265106,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!NudFH7O0yfSLv6vG"
+}

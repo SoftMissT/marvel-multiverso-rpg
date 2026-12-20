@@ -1,0 +1,36 @@
+{
+  "name": "Poliglota",
+  "type": "tag",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/tags.svg",
+  "system": {
+    "description": "O personagem é fluente em outro idioma além de sua língua nativa. Esta tag pode ser selecionada várias vezes, uma para cada idioma.",
+    "restriction": "",
+    "rarity": "",
+    "multiple": true,
+    "quantity": 1,
+    "ability": "",
+    "attack": false,
+    "formula": "{1d6,1dm,1d6}"
+  },
+  "_id": "Q8uECbzIrqCTlzRq",
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265377,
+    "modifiedTime": 1797648265387,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!Q8uECbzIrqCTlzRq"
+}

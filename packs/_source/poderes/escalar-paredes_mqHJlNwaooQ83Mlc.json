@@ -1,0 +1,95 @@
+{
+  "name": "Escalar Paredes",
+  "type": "power",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+  "system": {
+    "description": "O personagem consegue escalar como uma aranha.",
+    "powerSet": "Spider-Powers",
+    "isElemental": false,
+    "prerequisites": "",
+    "action": "",
+    "trigger": "",
+    "duration": "Permanente",
+    "range": "",
+    "cost": "",
+    "effect": "O personagem consegue escalar com um deslocamento igual ao seu deslocamento normal. Em condições normais, ele nunca perde a aderência, independentemente do ângulo da superfície.",
+    "numbered": 0,
+    "ability": "",
+    "attack": false,
+    "attackKind": "",
+    "attackTarget": "",
+    "damageType": "health",
+    "formula": "{1d6,1dm,1d6}",
+    "quantity": 1,
+    "modifiers": [],
+    "attackRange": 0,
+    "attackMultiplier": 0
+  },
+  "effects": [
+    {
+      "name": "Escalar Paredes",
+      "disabled": false,
+      "transfer": true,
+      "system": {
+        "changes": [
+          {
+            "key": "system.movement.climb.calc",
+            "value": "runspeed",
+            "type": "override",
+            "phase": "initial"
+          }
+        ]
+      },
+      "_id": "qJARtuKeRGI1U1jC",
+      "img": "icons/svg/aura.svg",
+      "type": "base",
+      "start": null,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "statuses": [],
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "marvel-multiverso-rpg",
+        "systemVersion": "0.1.1",
+        "createdTime": 1797791774896,
+        "modifiedTime": 1797791774896,
+        "lastModifiedBy": "z8UthNVuyfkKa7y6",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!items.effects!mqHJlNwaooQ83Mlc.qJARtuKeRGI1U1jC"
+    }
+  ],
+  "_id": "mqHJlNwaooQ83Mlc",
+  "folder": "wScUoxYA29XO5Y97",
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265906,
+    "modifiedTime": 1797649940304,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!mqHJlNwaooQ83Mlc"
+}

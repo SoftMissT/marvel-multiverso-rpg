@@ -1,0 +1,49 @@
+{
+  "name": "Escudo 4",
+  "type": "power",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+  "system": {
+    "description": "O escudo do personagem protege como uma barreira de concreto.",
+    "powerSet": "Shield Bearer",
+    "isElemental": false,
+    "prerequisites": "Escudo 3, Ranque 6",
+    "action": "Padrão ou Reação",
+    "trigger": "O personagem é atacado.",
+    "duration": "Concentração",
+    "range": "",
+    "cost": "25 de Foco",
+    "effect": "O personagem recebe Redução de Dano de Saúde 4.",
+    "numbered": 4,
+    "ability": "",
+    "attack": false,
+    "attackKind": "",
+    "attackTarget": "",
+    "damageType": "health",
+    "formula": "{1d6,1dm,1d6}",
+    "quantity": 1,
+    "modifiers": [],
+    "attackRange": 0,
+    "attackMultiplier": 0
+  },
+  "effects": [],
+  "_id": "AQ6LeOygss0fXPPA",
+  "folder": "lIXHjrw5PFrHvjJ9",
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265872,
+    "modifiedTime": 1797649940298,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!AQ6LeOygss0fXPPA"
+}

@@ -1,0 +1,49 @@
+{
+  "name": "Desestabilizar Pessoa",
+  "type": "power",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+  "system": {
+    "description": "O personagem consegue ferir alguém com seus poderes de intangibilidade.",
+    "powerSet": "Phasing",
+    "isElemental": false,
+    "prerequisites": "Intangibilidade Pessoal, Ranque 3",
+    "action": "Padrão",
+    "trigger": "",
+    "duration": "Instantânea",
+    "range": "",
+    "cost": "10 de Foco",
+    "effect": "O personagem se torna minimamente sólido enquanto atravessa a si mesmo ou uma arma intangível através de alguém. Ele realiza um ataque corpo a corpo. Em um sucesso, o ataque causa dano normal, ignorando qualquer Redução de Dano de Saúde. Em um sucesso Fantástico, o ataque causa o dobro de dano, ignorando qualquer Redução de Dano de Saúde, e o alvo fica atordoado por 1 rodada.",
+    "numbered": 0,
+    "ability": "mle",
+    "attack": true,
+    "attackKind": "close",
+    "attackTarget": "mle",
+    "damageType": "health",
+    "formula": "{1d6,1dm,1d6}",
+    "quantity": 1,
+    "modifiers": [],
+    "attackRange": 0,
+    "attackMultiplier": 0
+  },
+  "effects": [],
+  "_id": "dDUOlrOeBqfmYK3T",
+  "folder": "P4ZDr3JrUzD9KrAe",
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265807,
+    "modifiedTime": 1797649940303,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!dDUOlrOeBqfmYK3T"
+}

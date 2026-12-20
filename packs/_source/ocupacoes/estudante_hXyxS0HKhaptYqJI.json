@@ -1,0 +1,71 @@
+{
+  "name": "Estudante",
+  "type": "occupation",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/work.svg",
+  "system": {
+    "description": "O personagem frequenta a escola ou a faculdade em tempo integral. O que ele estuda ou em que se concentra fica a critério dele e de sua instituição.\n\nA maioria das pessoas começa com esta ocupação, mas assim que se forma, segue para algo novo. Se isso acontecer com seu personagem, você poderá escolher uma nova ocupação para substituir esta.",
+    "examples": "Garota da Lua, Ms. Marvel (Kamala Khan), Homem-Aranha (Miles Morales).",
+    "tags": [
+      {
+        "name": "Mentor",
+        "type": "tag",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/tags.svg",
+        "system": {
+          "description": "O personagem conhece uma pessoa mais velha a quem pode pedir conselhos, mesmo quando se trata de ter superpoderes. Esta tag pode ser selecionada várias vezes.",
+          "restriction": "",
+          "rarity": "",
+          "multiple": true
+        }
+      },
+      {
+        "name": "Obrigação: School",
+        "type": "tag",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/tags.svg",
+        "system": {
+          "description": "O personagem tem responsabilidades com certas pessoas, lugares ou organizações que dependem dele. Esta tag pode ser selecionada várias vezes, usando muitas categorias diferentes. Isso inclui família, escola, sociedade, esportes, trabalho e assim por diante.",
+          "restriction": "",
+          "rarity": "",
+          "multiple": true
+        }
+      }
+    ],
+    "traits": [
+      {
+        "name": "Aprendizado Rápido",
+        "type": "trait",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/trait.svg",
+        "system": {
+          "description": "Se o personagem falhar em um teste de ação, ele ganha Vantagem no teste caso tente a mesma ação novamente no seu próximo turno.",
+          "restriction": "",
+          "multiple": false
+        },
+        "effects": []
+      }
+    ],
+    "quantity": 1,
+    "ability": "",
+    "attack": false,
+    "formula": "{1d6,1dm,1d6}"
+  },
+  "_id": "hXyxS0HKhaptYqJI",
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265182,
+    "modifiedTime": 1797648265186,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!hXyxS0HKhaptYqJI"
+}

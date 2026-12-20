@@ -1,0 +1,49 @@
+{
+  "name": "Barreira Elemental",
+  "type": "power",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+  "system": {
+    "description": "O personagem ergue uma muralha de seu elemento.",
+    "powerSet": "Elemental Control",
+    "isElemental": true,
+    "prerequisites": "Rajada Elemental, Ranque 2",
+    "action": "Padrão",
+    "trigger": "",
+    "duration": "Concentração",
+    "range": "",
+    "cost": "5 de Foco",
+    "effect": "O personagem ergue uma muralha de seu elemento dentro de sua linha de visão e a até 10 espaços de distância por Ranque. Ela cobre até 2 espaços de extensão (vertical ou horizontalmente) por Ranque. O personagem faz um teste de Agilidade e compara os resultados com a defesa de Agilidade de qualquer alvo nos espaços afetados. Em um sucesso, o personagem escolhe de que lado da barreira o alvo fica. Em uma falha, o alvo escolhe. Em um sucesso Fantástico, o alvo também sofre o efeito especial do elemento.\n\nAtaques contra a barreira miram a defesa de Ego do personagem. Quaisquer ataques contra ela que causem 10 pontos de dano ou menos são instantaneamente absorvidos, e a barreira continua. Se um ataque causar mais de 10 pontos de dano, ele destrói a barreira. De qualquer forma, o ataque deixa quem está atrás da barreira ileso.",
+    "numbered": 0,
+    "ability": "agl",
+    "attack": true,
+    "attackKind": "ranged",
+    "attackTarget": "agl",
+    "damageType": "health",
+    "formula": "{1d6,1dm,1d6}",
+    "quantity": 1,
+    "modifiers": [],
+    "attackRange": 0,
+    "attackMultiplier": 0
+  },
+  "effects": [],
+  "_id": "xY6orSfVufTlKwGd",
+  "folder": "maBHkuRexv0vzhjq",
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265808,
+    "modifiedTime": 1797649940306,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!xY6orSfVufTlKwGd"
+}

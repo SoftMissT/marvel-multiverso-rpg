@@ -1,0 +1,23 @@
+{
+  "name": "Armas à Distância",
+  "type": "Item",
+  "sorting": "a",
+  "sort": 20000,
+  "color": "#334155",
+  "_id": "clqs7qL5Lvoa9eEl",
+  "description": "",
+  "folder": null,
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.4",
+    "createdTime": 1797650115790,
+    "modifiedTime": 1797650115790,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!folders!clqs7qL5Lvoa9eEl"
+}

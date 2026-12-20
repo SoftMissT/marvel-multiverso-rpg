@@ -1,0 +1,49 @@
+{
+  "name": "Avançar",
+  "type": "power",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+  "system": {
+    "description": "O personagem consegue fazer seus aliados avançarem no campo de batalha.",
+    "powerSet": "Tactics",
+    "isElemental": false,
+    "prerequisites": "Reagrupem-se Comigo, Dispersar, Ranque 4",
+    "action": "Reação",
+    "trigger": "O personagem (ou um aliado em linha de visão) atordoa ou derrota um inimigo.",
+    "duration": "1 rodada",
+    "range": "",
+    "cost": "15 de Foco",
+    "effect": "Qualquer aliado ao alcance da voz pode ser afetado, até um número igual à defesa de Ego do personagem. Cada aliado afetado pode imediatamente usar uma ação de Movimento livre para se mover em direção ao inimigo que ativou a Reação.",
+    "numbered": 0,
+    "ability": "",
+    "attack": false,
+    "attackKind": "",
+    "attackTarget": "",
+    "damageType": "health",
+    "formula": "{1d6,1dm,1d6}",
+    "quantity": 1,
+    "modifiers": [],
+    "attackRange": 0,
+    "attackMultiplier": 0
+  },
+  "effects": [],
+  "_id": "We7oro27NvDTjNHA",
+  "folder": "hzPRcRt8mY3TVm9H",
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265777,
+    "modifiedTime": 1797649940302,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!We7oro27NvDTjNHA"
+}

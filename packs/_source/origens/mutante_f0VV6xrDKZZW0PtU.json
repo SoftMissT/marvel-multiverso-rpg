@@ -1,0 +1,75 @@
+{
+  "name": "Mutante",
+  "type": "origin",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/origin.svg",
+  "system": {
+    "description": "Os poderes do personagem surgem por ele pertencer à subespécie Homo superior. Ele possui um Gene-X latente que lhe concede poderes, muitas vezes ativado na adolescência.",
+    "examples": "Ciclope, Jean Grey, Tempestade, Wolverine (Logan), Wolverine (Laura Kinney).",
+    "suggestedOccupation": "",
+    "limitation": "",
+    "tags": [
+      {
+        "name": "Perseguido",
+        "type": "tag",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/tags.svg",
+        "system": {
+          "description": "O personagem faz parte de um grupo de pessoas que são perseguidas simplesmente por serem quem são.",
+          "restriction": "",
+          "rarity": "",
+          "multiple": false
+        }
+      },
+      {
+        "name": "Krakoano",
+        "type": "tag",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/tags.svg",
+        "system": {
+          "description": "Como mutante, o personagem é automaticamente cidadão da ilha-nação de Krakoa e pode viajar livremente de e para lá. Além disso, se for morto e os Cinco — um grupo de mutantes poderosos — puderem trabalhar juntos, o personagem pode ser ressuscitado em um novo corpo idêntico com a maior parte de suas memórias intactas.\n\nSe for morto no Extramundo, o personagem ainda pode ser ressuscitado, mas será alterado de maneiras imprevisíveis. Como exatamente isso pode afetar o personagem fica a critério do Narrador.",
+          "restriction": "Apenas para mutantes.",
+          "rarity": "",
+          "multiple": false
+        }
+      },
+      {
+        "name": "Gene X",
+        "type": "tag",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/tags.svg",
+        "system": {
+          "description": "O personagem possui genes mutantes que o fazem desenvolver superpoderes.",
+          "restriction": "Apenas para mutantes.",
+          "rarity": "",
+          "multiple": false
+        }
+      }
+    ],
+    "traits": [],
+    "powers": [],
+    "quantity": 1,
+    "ability": "",
+    "attack": false,
+    "formula": "{1d6,1dm,1d6}",
+    "suggestedTags": [],
+    "minimumRank": 0
+  },
+  "_id": "f0VV6xrDKZZW0PtU",
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265092,
+    "modifiedTime": 1797648265104,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!f0VV6xrDKZZW0PtU"
+}

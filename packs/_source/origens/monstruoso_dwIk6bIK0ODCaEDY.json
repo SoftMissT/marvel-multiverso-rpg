@@ -1,0 +1,53 @@
+{
+  "name": "Monstruoso",
+  "type": "origin",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/origin.svg",
+  "system": {
+    "description": "O personagem é algum tipo de monstro. Ele pode ter uma forma humana — ou pode já ter sido humano —, mas obtém seus poderes de sua monstruosidade antinatural.",
+    "examples": "Cullen Bloodstone, Múmia Viva, Homem-Coisa.",
+    "suggestedOccupation": "",
+    "limitation": "",
+    "tags": [],
+    "traits": [
+      {
+        "name": "Monstro",
+        "type": "trait",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/trait.svg",
+        "system": {
+          "description": "O personagem é algum tipo de monstro, frequentemente de um tipo falado em lendas. Ele tem Vantagem sempre que tentar intimidar alguém.",
+          "restriction": "",
+          "multiple": false
+        },
+        "effects": []
+      }
+    ],
+    "powers": [],
+    "quantity": 1,
+    "ability": "",
+    "attack": false,
+    "formula": "{1d6,1dm,1d6}",
+    "suggestedTags": [],
+    "minimumRank": 0
+  },
+  "_id": "dwIk6bIK0ODCaEDY",
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265090,
+    "modifiedTime": 1797648265103,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!dwIk6bIK0ODCaEDY"
+}

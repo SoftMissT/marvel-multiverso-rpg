@@ -1,0 +1,53 @@
+{
+  "name": "Magia",
+  "type": "origin",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/origin.svg",
+  "system": {
+    "description": "Os poderes do personagem vêm de meios sobrenaturais. Existem muitas tradições diferentes dentro da magia, cada uma com seus próprios ensinamentos.",
+    "examples": "Clea, Doutor Vodu (Jericho Drumm), Encantor.",
+    "suggestedOccupation": "",
+    "limitation": "",
+    "tags": [
+      {
+        "name": "Sobrenatural",
+        "type": "tag",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/tags.svg",
+        "system": {
+          "description": "O personagem tem poderes que são mágicos ou baseados em algo mágico.",
+          "restriction": "",
+          "rarity": "",
+          "multiple": false
+        }
+      }
+    ],
+    "traits": [],
+    "powers": [],
+    "quantity": 1,
+    "ability": "",
+    "attack": false,
+    "formula": "{1d6,1dm,1d6}",
+    "suggestedTags": [],
+    "minimumRank": 0
+  },
+  "_id": "oiRPcNFDeUjQJLIF",
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265088,
+    "modifiedTime": 1797648265103,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!oiRPcNFDeUjQJLIF"
+}

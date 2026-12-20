@@ -1,0 +1,49 @@
+{
+  "name": "Disparo Duplo",
+  "type": "power",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+  "system": {
+    "description": "Para garantir duas vezes.",
+    "powerSet": "Ranged Weapons",
+    "isElemental": false,
+    "prerequisites": "",
+    "action": "Padrão",
+    "trigger": "",
+    "duration": "Instantânea",
+    "range": "",
+    "cost": "",
+    "effect": "O personagem realiza um ataque à distância contra um inimigo a até 2 espaços. Se o ataque for bem-sucedido, o inimigo sofre dano regular. Em um sucesso Fantástico, o inimigo sofre o dobro de dano e fica sangrando.",
+    "numbered": 0,
+    "ability": "agl",
+    "attack": true,
+    "attackKind": "ranged",
+    "attackTarget": "agl",
+    "damageType": "health",
+    "formula": "{1d6,1dm,1d6}",
+    "quantity": 1,
+    "modifiers": [],
+    "attackRange": 0,
+    "attackMultiplier": 0
+  },
+  "effects": [],
+  "_id": "I7BCHamxRu0dE5BB",
+  "folder": "cmDdO5uReNARiXSd",
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265808,
+    "modifiedTime": 1797649940299,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!I7BCHamxRu0dE5BB"
+}

@@ -1,0 +1,70 @@
+{
+  "name": "Investigador",
+  "type": "occupation",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/work.svg",
+  "system": {
+    "description": "O personagem é treinado para resolver mistérios. Isso pode ocorrer como detetive particular ou como parte de uma organização oficial de aplicação da lei, desde o Departamento de Polícia de Nova York até o FBI, a S.H.I.E.L.D. ou mesmo a Tropa Nova.",
+    "examples": "Jessica Jones, Misty Knight.",
+    "tags": [],
+    "traits": [
+      {
+        "name": "Conexões: Polícia",
+        "type": "trait",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/trait.svg",
+        "system": {
+          "description": "O personagem conhece alguém com acesso e conhecimento em uma área específica. A conexão pode ser um repórter, policial, político, mafioso e assim por diante. Ao fazer um teste de Ego, o personagem pode recorrer ao seu contato para obter ajuda na forma de pistas, informações ou recursos. O Narrador determina o NA do teste de Ego com base no favor solicitado.\n\nEste traço pode ser selecionado várias vezes, usando muitos tipos diferentes. Isso inclui Celebridades, Comunidade, Crime, Espionagem, Militar, Forasteiros, Polícia, Profissional, Fontes, Super-Heróis e assim por diante.",
+          "restriction": "",
+          "multiple": true
+        },
+        "effects": []
+      },
+      {
+        "name": "Interrogatório",
+        "type": "trait",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/trait.svg",
+        "system": {
+          "description": "O personagem sabe fazer as perguntas certas do jeito certo. Ele tem Vantagem em testes de Ego ou Lógica feitos ao fazer perguntas.",
+          "restriction": "",
+          "multiple": false
+        },
+        "effects": []
+      },
+      {
+        "name": "Investigação",
+        "type": "trait",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/trait.svg",
+        "system": {
+          "description": "O personagem é um investigador especialista. Ele tem Vantagem em testes de Vigilância para localizar pistas e em testes de Lógica relacionados a interpretar pistas. Se tiver acesso a um laboratório forense no momento, ganha uma segunda Vantagem nesses testes.",
+          "restriction": "",
+          "multiple": false
+        },
+        "effects": []
+      }
+    ],
+    "quantity": 1,
+    "ability": "",
+    "attack": false,
+    "formula": "{1d6,1dm,1d6}"
+  },
+  "_id": "WXQAtmV2687IqGYw",
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265177,
+    "modifiedTime": 1797648265184,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!WXQAtmV2687IqGYw"
+}

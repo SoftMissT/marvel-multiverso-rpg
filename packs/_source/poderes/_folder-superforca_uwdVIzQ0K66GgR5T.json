@@ -1,0 +1,23 @@
+{
+  "name": "Superforça",
+  "type": "Item",
+  "sorting": "a",
+  "sort": 150000,
+  "color": "#166534",
+  "_id": "uwdVIzQ0K66GgR5T",
+  "description": "",
+  "folder": null,
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.4",
+    "createdTime": 1797649940253,
+    "modifiedTime": 1797649940253,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!folders!uwdVIzQ0K66GgR5T"
+}

@@ -1,0 +1,49 @@
+{
+  "name": "Mãos Rápidas",
+  "type": "power",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+  "system": {
+    "description": "O personagem consegue atirar mais rápido que um piscar de olhos.",
+    "powerSet": "Ranged Weapons",
+    "isElemental": false,
+    "prerequisites": "Aparar à Queima-Roupa, Ranque 3",
+    "action": "",
+    "trigger": "",
+    "duration": "Permanente",
+    "range": "",
+    "cost": "",
+    "effect": "O personagem recebe uma reação adicional por rodada. Essa reação só pode ser usada para ativar um poder de Armas à Distância.",
+    "numbered": 0,
+    "ability": "",
+    "attack": false,
+    "attackKind": "",
+    "attackTarget": "",
+    "damageType": "health",
+    "formula": "{1d6,1dm,1d6}",
+    "quantity": 1,
+    "modifiers": [],
+    "attackRange": 0,
+    "attackMultiplier": 0
+  },
+  "effects": [],
+  "_id": "UZVPOWIlkUIg1a1E",
+  "folder": "cmDdO5uReNARiXSd",
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265816,
+    "modifiedTime": 1797649940301,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!UZVPOWIlkUIg1a1E"
+}

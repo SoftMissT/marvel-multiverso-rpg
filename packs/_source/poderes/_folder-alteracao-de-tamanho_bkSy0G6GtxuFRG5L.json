@@ -1,0 +1,23 @@
+{
+  "name": "Alteração de Tamanho",
+  "type": "Item",
+  "sorting": "a",
+  "sort": 20000,
+  "color": "#a16207",
+  "_id": "bkSy0G6GtxuFRG5L",
+  "description": "",
+  "folder": null,
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.4",
+    "createdTime": 1797649940252,
+    "modifiedTime": 1797649940252,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!folders!bkSy0G6GtxuFRG5L"
+}

@@ -1,0 +1,42 @@
+{
+  "name": "Espada",
+  "type": "weapon",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/weapons.svg",
+  "system": {
+    "description": "",
+    "kind": "close",
+    "attackKind": "close",
+    "range": "Alcance",
+    "ability": "mle",
+    "attack": true,
+    "attackTarget": "mle",
+    "damageMultiplierBonus": "+2",
+    "damageType": "health",
+    "formula": "{1d6,1dm,1d6}",
+    "quantity": 1,
+    "equipped": false,
+    "attackRange": 0,
+    "attackMultiplier": 0
+  },
+  "_id": "pkunXf7L6EmaACDH",
+  "effects": [],
+  "folder": "L8O4vzgErMclMpMs",
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648266668,
+    "modifiedTime": 1797650115803,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!pkunXf7L6EmaACDH"
+}

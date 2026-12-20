@@ -1,4 +1,12 @@
 import { MarvelMultiverseRoll } from '../dice/roll.mjs';
+import {
+    actorLockKey,
+    buildD616RollOptions,
+    commitResourceSpend,
+    escapeText,
+    runExclusive,
+} from '../helpers/roll-support.mjs';
+import { hasTeamManeuver } from '../helpers/team-maneuver.mjs';
 
 /**
  * Extend the base Actor document by defining a custom roll data structure which is ideal for the Simple system.
@@ -101,6 +109,32 @@ export class MarvelMultiverseActor extends Actor {
 
     /* -------------------------------------------- */
 
+    /**
+     * Spend Focus under the actor's resource lock, re-reading the current value first. Core Rulebook
+     * p. 81: Focus cannot be voluntarily reduced below 1. Concurrent calls (double clicks, a power and a
+     * Team Maneuver at once) are queued, so Focus is never spent beyond what is available.
+     * @param {number} cost
+     * @returns {Promise<{ok: boolean, previous: number, remaining: number}>}
+     */
+    spendFocus(cost) {
+        return runExclusive(actorLockKey(this), () =>
+            commitResourceSpend(this, 'system.focus.value', cost, { minRemaining: 1 })
+        );
+    }
+
+    /**
+     * Spend Karma under the actor's resource lock, re-reading the current value first (p. 19).
+     * @param {number} [cost=1]
+     * @returns {Promise<{ok: boolean, previous: number, remaining: number}>}
+     */
+    spendKarma(cost = 1) {
+        return runExclusive(actorLockKey(this), () =>
+            commitResourceSpend(this, 'system.karma.value', cost, { minRemaining: 0 })
+        );
+    }
+
+    /* -------------------------------------------- */
+
     /** @inheritdoc */
     async rollInitiative(options = {}, rollOptions = {}) {
         const combat = await super.rollInitiative(options);
@@ -110,23 +144,56 @@ export class MarvelMultiverseActor extends Actor {
     /* -------------------------------------------- */
 
     /**
-     * Get an un-evaluated MarvelMultiverseRoll instance used to roll initiative for this Actor.
-     * @param {object} [options]                        Options which modify the roll
-     * @param {MarvelMultiverseRoll.edgeMode} [options.edgeMode]    A specific edge mode to apply
-     * @param {string} [options.flavor]                     Special flavor text to apply
-     * @returns {MarvelMultiverseRoll}                               The constructed but unevaluated MarvelMultiverseRoll
+     * Edge/Trouble of this actor's initiative check (Core Rulebook p. 20, 27–28): the "E" flag on the
+     * Initiative Modifier gives Edge, the Trouble flag and being Surprised give Trouble.
+     * @returns {{edgeReasons: string[], troubleReasons: string[], reminders: string[], incapacitated: string[], edgeMode: number, edgeLevel: number}}
      */
-    getInitiativeRoll(options = {}) {
+    getInitiativeConditionInfo() {
+        const init = this.system.attributes?.init ?? {};
+        const edgeReasons = [];
+        const troubleReasons = [];
+        if (init.edge) edgeReasons.push(game.i18n.localize('MARVEL_MULTIVERSE.StatusEffectNote.InitiativeEdge'));
+        if (init.trouble) troubleReasons.push(game.i18n.localize('MARVEL_MULTIVERSE.StatusEffectNote.InitiativeTrouble'));
+        if (this.statuses?.has('surprised')) {
+            troubleReasons.push(game.i18n.localize('MARVEL_MULTIVERSE.Status.Surprised'));
+        }
+        const { EDGE_MODE } = MarvelMultiverseRoll;
+        const net = edgeReasons.length - troubleReasons.length;
+        return {
+            edgeReasons,
+            troubleReasons,
+            reminders: [],
+            incapacitated: [],
+            edgeMode: net > 0 ? EDGE_MODE.EDGE : net < 0 ? EDGE_MODE.TROUBLE : EDGE_MODE.NORMAL,
+            edgeLevel: Math.abs(net),
+        };
+    }
+
+    /**
+     * Get an un-evaluated MarvelMultiverseRoll used to roll initiative for this Actor (A-15).
+     * Called by MarvelMultiverseCombatant#getInitiativeRoll. Trouble is applied when the roll is
+     * evaluated; Edge stays available through the chat card, which also updates the combatant.
+     * @param {object} [options]
+     * @param {string} [options.formula]   Formula override (defaults to CONFIG.Combat.initiative.formula)
+     * @returns {MarvelMultiverseRoll}
+     */
+    getInitiativeRoll({ formula = '', ...options } = {}) {
         // Use a temporarily cached initiative roll
         if (this._cachedInitiativeRoll) return this._cachedInitiativeRoll.clone();
 
-        const init = this.system.attributes?.init;
-        const data = this.getRollData();
-        const parts = ['{1d6,1dm,1d6}'];
-        if (init?.value) parts.push('@attributes.init.value');
-        const formula = parts.join(' + ');
-
-        return new CONFIG.Dice.MarvelMultiverseRoll(formula, data, options);
+        const condInfo = this.getInitiativeConditionInfo();
+        const rollFormula =
+            formula ||
+            CONFIG.Combat?.initiative?.formula ||
+            '{1d6,1dm,1d6} + @attributes.init.value';
+        const rollOptions = {
+            ...buildD616RollOptions(condInfo),
+            ...(condInfo.edgeReasons.length || condInfo.troubleReasons.length
+                ? { conditionInfo: condInfo }
+                : {}),
+            ...options,
+        };
+        return new CONFIG.Dice.MarvelMultiverseRoll(rollFormula, this.getRollData(), rollOptions);
     }
 
     /* -------------------------------------------- */
@@ -145,7 +212,10 @@ export class MarvelMultiverseActor extends Actor {
         abilityKey = '',
         isCloseAttack = false,
         isRangedAttack = false,
+        isAttack,
         targetActors = [],
+        itemEdgeMode = '',
+        itemName = '',
     } = {}) {
         const statuses = this.statuses;
         const troubleReasons = [];
@@ -153,6 +223,24 @@ export class MarvelMultiverseActor extends Actor {
         const reminders = [];
         const incapacitated = [];
         const labelOf = (key) => game.i18n.localize(`MARVEL_MULTIVERSE.Status.${key}`);
+        const attack = isAttack ?? (isCloseAttack || isRangedAttack);
+
+        // A-05 (p. 20): the "E" (edge) flag of an ability, set by effects, gives Edge on its checks.
+        const ability = abilityKey ? this.system.abilities?.[abilityKey] : null;
+        if (ability?.edge) {
+            edgeReasons.push(
+                game.i18n.format('MARVEL_MULTIVERSE.StatusEffectNote.AbilityEdge', {
+                    ability: ability.label || abilityKey,
+                })
+            );
+        }
+        // Attack edge mode declared on the power/weapon itself.
+        if (attack && itemEdgeMode === 'edge') edgeReasons.push(escapeText(itemName));
+        if (attack && itemEdgeMode === 'trouble') troubleReasons.push(escapeText(itemName));
+        // A-04 (p. 38): Offensive Team Maneuver Lv. 1 gives Edge on any attack this round.
+        if (attack && hasTeamManeuver(this, 'offensive', 1)) {
+            edgeReasons.push(game.i18n.localize('MARVEL_MULTIVERSE.TeamManeuver.OffensiveLv1'));
+        }
 
         if (statuses?.size) {
             for (const [id, key] of [
@@ -197,15 +285,12 @@ export class MarvelMultiverseActor extends Actor {
             }
         }
 
-        const uniqueEdge = [...new Set(edgeReasons)];
-        const uniqueTrouble = [...new Set(troubleReasons)];
-        const { EDGE_MODE } = CONFIG.Dice.MarvelMultiverseRoll;
-        const edgeMode =
-            uniqueEdge.length > uniqueTrouble.length
-                ? EDGE_MODE.EDGE
-                : uniqueTrouble.length > uniqueEdge.length
-                  ? EDGE_MODE.TROUBLE
-                  : EDGE_MODE.NORMAL;
+        // p. 15 "Mixing Things Up": edges and troubles cancel one for one; the rest stacks.
+        const uniqueEdge = [...new Set(edgeReasons.filter(Boolean))];
+        const uniqueTrouble = [...new Set(troubleReasons.filter(Boolean))];
+        const { EDGE_MODE } = MarvelMultiverseRoll;
+        const net = uniqueEdge.length - uniqueTrouble.length;
+        const edgeMode = net > 0 ? EDGE_MODE.EDGE : net < 0 ? EDGE_MODE.TROUBLE : EDGE_MODE.NORMAL;
 
         return {
             troubleReasons: uniqueTrouble,
@@ -213,6 +298,7 @@ export class MarvelMultiverseActor extends Actor {
             reminders: [...new Set(reminders)],
             incapacitated: [...new Set(incapacitated)],
             edgeMode,
+            edgeLevel: Math.abs(net),
         };
     }
 
@@ -232,7 +318,7 @@ export class MarvelMultiverseActor extends Actor {
 
         if (hasAblaze) {
             const prev = current;
-            current = Math.max(-300, prev - 5);
+            current = prev - 5; // A-16: no fixed floor (p. 33: killed at -max Health or worse)
             notes.push(
                 game.i18n.format('MARVEL_MULTIVERSE.StatusEffectNote.AblazeTick', {
                     actor: this.name,
@@ -243,7 +329,7 @@ export class MarvelMultiverseActor extends Actor {
         }
         if (hasBleeding) {
             const prev = current;
-            current = Math.max(-300, prev - 5);
+            current = prev - 5; // A-16: no fixed floor (p. 33: killed at -max Health or worse)
             notes.push(
                 game.i18n.format('MARVEL_MULTIVERSE.StatusEffectNote.BleedingTick', {
                     actor: this.name,

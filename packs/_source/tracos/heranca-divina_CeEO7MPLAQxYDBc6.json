@@ -1,0 +1,35 @@
+{
+  "name": "Herança Divina",
+  "type": "trait",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/trait.svg",
+  "system": {
+    "description": "O personagem — ou pelo menos um de seus ancestrais — é um deus. Escolha algo do qual ele seja o deus.\n\nEle não precisa ser um deus que a maioria das pessoas já tenha ouvido falar. Na verdade, pode ser o deus de algo totalmente novo. Contudo, em geral não pode ser o deus de algo que já tenha sido reivindicado por outro integrante do seu panteão. Outros deuses costumam ser ciumentos de suas posições e se incomodam com tais rivais.\n\nO personagem tem Vantagem ao lidar com algo do qual ele é o deus.",
+    "restriction": "Este traço só pode ser selecionado por personagens com uma origem mítica e vínculo com um panteão específico, como asgardiano ou olimpiano.",
+    "multiple": false,
+    "quantity": 1,
+    "ability": "",
+    "attack": false,
+    "formula": "{1d6,1dm,1d6}"
+  },
+  "effects": [],
+  "_id": "CeEO7MPLAQxYDBc6",
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265275,
+    "modifiedTime": 1797648265288,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!CeEO7MPLAQxYDBc6"
+}

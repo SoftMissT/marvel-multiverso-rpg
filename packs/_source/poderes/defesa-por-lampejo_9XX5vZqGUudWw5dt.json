@@ -1,0 +1,49 @@
+{
+  "name": "Defesa por Lampejo",
+  "type": "power",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+  "system": {
+    "description": "O personagem se teleporta a uma curta distância.",
+    "powerSet": "Teleportation",
+    "isElemental": false,
+    "prerequisites": "Lampejo, Ranque 3",
+    "action": "Reação",
+    "trigger": "O personagem ou um aliado ao alcance é alvo de um ataque à distância.",
+    "duration": "Instantânea",
+    "range": "",
+    "cost": "10 de Foco",
+    "effect": "O personagem some exatamente quando o ataque o atinge e reaparece no mesmo espaço, deixando o projétil para trás. O personagem faz um teste de Ego com Vantagem contra o resultado do teste de Agilidade do atacante. Em um sucesso, o projétil do ataque é teleportado para algum lugar seguro. Em um sucesso Fantástico, o ataque é voltado contra o atacante, usando o teste de Ego recém-realizado como o teste de ataque.",
+    "numbered": 0,
+    "ability": "",
+    "attack": false,
+    "attackKind": "",
+    "attackTarget": "",
+    "damageType": "health",
+    "formula": "{1d6,1dm,1d6}",
+    "quantity": 1,
+    "modifiers": [],
+    "attackRange": 0,
+    "attackMultiplier": 0
+  },
+  "effects": [],
+  "_id": "9XX5vZqGUudWw5dt",
+  "folder": "eUmezzXbIR4fZgxO",
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265784,
+    "modifiedTime": 1797649940298,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!9XX5vZqGUudWw5dt"
+}

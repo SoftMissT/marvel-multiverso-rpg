@@ -1,0 +1,49 @@
+{
+  "name": "Pescoço Elástico",
+  "type": "power",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+  "system": {
+    "description": "O personagem pode alongar e torcer o próprio pescoço.",
+    "powerSet": "Plasticity",
+    "isElemental": false,
+    "prerequisites": "Ossos Flexíveis 1, Alcance Estendido 1",
+    "action": "",
+    "trigger": "",
+    "duration": "Permanente",
+    "range": "",
+    "cost": "",
+    "effect": "O personagem pode afastar sua cabeça do corpo, até o limite do seu Alcance, para estabelecer linha de visão com um alvo.",
+    "numbered": 0,
+    "ability": "",
+    "attack": false,
+    "attackKind": "",
+    "attackTarget": "",
+    "damageType": "health",
+    "formula": "{1d6,1dm,1d6}",
+    "quantity": 1,
+    "modifiers": [],
+    "attackRange": 0,
+    "attackMultiplier": 0
+  },
+  "effects": [],
+  "_id": "zEvC86jPafHvCg6e",
+  "folder": "aAk6HImLslHbXDZE",
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265867,
+    "modifiedTime": 1797649940306,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!zEvC86jPafHvCg6e"
+}

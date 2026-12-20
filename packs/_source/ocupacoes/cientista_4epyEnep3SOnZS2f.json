@@ -1,0 +1,71 @@
+{
+  "name": "Cientista",
+  "type": "occupation",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/work.svg",
+  "system": {
+    "description": "O personagem resolve problemas por meio de pesquisa científica. Muitas vezes está entre as pessoas mais inteligentes do mundo, e outros heróis recorrem a ele por sua especialização.",
+    "examples": "Doutor Octopus (Otto Octavius), Hulk (Bruce Banner), Senhor Fantástico, Garota da Lua.",
+    "tags": [
+      {
+        "name": "Acesso a Laboratório",
+        "type": "tag",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/tags.svg",
+        "system": {
+          "description": "O personagem possui ou tem acesso a um laboratório equipado com aparelhos técnicos, suprimentos e ferramentas de que precisa para seu trabalho. Pode ser desde uma sala de aula de ensino médio bem equipada até um laboratório forense ou uma instalação industrial.",
+          "restriction": "",
+          "rarity": "",
+          "multiple": false
+        }
+      }
+    ],
+    "traits": [
+      {
+        "name": "Inventor",
+        "type": "trait",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/trait.svg",
+        "system": {
+          "description": "O personagem é bom em criar soluções na hora. Ele tem Vantagem em testes de Lógica ao criar ou consertar coisas.",
+          "restriction": "",
+          "multiple": false
+        },
+        "effects": []
+      },
+      {
+        "name": "Especialização Científica",
+        "type": "trait",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/trait.svg",
+        "system": {
+          "description": "O personagem possui amplo treinamento científico. Ele tem Vantagem em testes de Lógica feitos ao lidar com pesquisa científica. Se tiver acesso a um laboratório apropriado no momento, ganha uma segunda Vantagem nesses testes.",
+          "restriction": "",
+          "multiple": false
+        },
+        "effects": []
+      }
+    ],
+    "quantity": 1,
+    "ability": "",
+    "attack": false,
+    "formula": "{1d6,1dm,1d6}"
+  },
+  "_id": "4epyEnep3SOnZS2f",
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265180,
+    "modifiedTime": 1797648265186,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!4epyEnep3SOnZS2f"
+}

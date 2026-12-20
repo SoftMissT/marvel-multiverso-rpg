@@ -1,0 +1,76 @@
+{
+  "name": "Alienígena: Shi’ar",
+  "type": "origin",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/origin.svg",
+  "system": {
+    "description": "O personagem pertence aos Shi’ar, uma raça humanoide aviária do planeta Chandilar que formou o interestelar Império Shi’ar na Galáxia Shi’ar. Eles se parecem com humanos, mas são muito mais fortes e têm penas em vez de cabelo na cabeça.",
+    "examples": "Adam-X, Rapina, Majestrix Lilandra Neramani.",
+    "suggestedOccupation": "Forasteiro.",
+    "limitation": "",
+    "tags": [
+      {
+        "name": "Herança Alienígena",
+        "type": "tag",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/tags.svg",
+        "system": {
+          "description": "O personagem — ou pelo menos um de seus ancestrais — não é da Terra. Escolha uma raça alienígena à qual ele pertença. Se ele não foi criado na Terra, deve considerar escolher a ocupação Forasteiro.",
+          "restriction": "",
+          "rarity": "",
+          "multiple": false
+        }
+      },
+      {
+        "name": "Aparência Extrema",
+        "type": "tag",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/tags.svg",
+        "system": {
+          "description": "O personagem tem uma aparência muito diferente da de uma pessoa comum (onde quer que esteja) e não consegue esconder sua identidade facilmente. Quando esta tag aparece nas origens deste capítulo, ela pode trazer outras informações úteis, como se uma aparência extrema é comum.",
+          "restriction": "",
+          "rarity": "",
+          "multiple": false
+        }
+      }
+    ],
+    "traits": [
+      {
+        "name": "Físico Aprimorado",
+        "type": "trait",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/trait.svg",
+        "system": {
+          "description": "O personagem é mais forte que humanos comuns. Considere-o um tamanho maior para erguer, carregar, balançar e arremessar objetos. (Isso não se acumula com outros fatores.)",
+          "restriction": "",
+          "multiple": false
+        },
+        "effects": []
+      }
+    ],
+    "powers": [],
+    "quantity": 1,
+    "ability": "",
+    "attack": false,
+    "formula": "{1d6,1dm,1d6}",
+    "suggestedTags": [],
+    "minimumRank": 0
+  },
+  "_id": "nDjwbeJeXtsOlAES",
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265081,
+    "modifiedTime": 1797648265100,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!nDjwbeJeXtsOlAES"
+}

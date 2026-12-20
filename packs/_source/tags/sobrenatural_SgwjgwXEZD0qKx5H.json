@@ -1,0 +1,36 @@
+{
+  "name": "Sobrenatural",
+  "type": "tag",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/tags.svg",
+  "system": {
+    "description": "O personagem tem poderes que são mágicos ou baseados em algo mágico.",
+    "restriction": "",
+    "rarity": "",
+    "multiple": false,
+    "quantity": 1,
+    "ability": "",
+    "attack": false,
+    "formula": "{1d6,1dm,1d6}"
+  },
+  "_id": "SgwjgwXEZD0qKx5H",
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265382,
+    "modifiedTime": 1797648265390,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!SgwjgwXEZD0qKx5H"
+}

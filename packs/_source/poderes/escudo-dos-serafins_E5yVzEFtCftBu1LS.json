@@ -1,0 +1,49 @@
+{
+  "name": "Escudo dos Serafins",
+  "type": "power",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+  "system": {
+    "description": "O personagem conjura um escudo mágico.",
+    "powerSet": "Magic",
+    "isElemental": false,
+    "prerequisites": "Feiticeiro, Ranque 3",
+    "action": "Padrão ou Reação",
+    "trigger": "",
+    "duration": "Concentração",
+    "range": "",
+    "cost": "10 de Foco",
+    "effect": "O personagem conjura um escudo mágico que o protege contra dano físico. Quaisquer ataques contra ele que causem 20 pontos de dano ou menos são absorvidos instantaneamente, e a proteção continua. Se um ataque causar mais de 20 pontos de dano, ele destrói a proteção. De qualquer forma, o personagem permanece ileso.",
+    "numbered": 0,
+    "ability": "",
+    "attack": false,
+    "attackKind": "",
+    "attackTarget": "",
+    "damageType": "health",
+    "formula": "{1d6,1dm,1d6}",
+    "quantity": 1,
+    "modifiers": [],
+    "attackRange": 0,
+    "attackMultiplier": 0
+  },
+  "effects": [],
+  "_id": "E5yVzEFtCftBu1LS",
+  "folder": "wCDOY8zwDU4tKXQg",
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265873,
+    "modifiedTime": 1797649940298,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!E5yVzEFtCftBu1LS"
+}

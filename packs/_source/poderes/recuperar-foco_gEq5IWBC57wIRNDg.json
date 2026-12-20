@@ -1,0 +1,49 @@
+{
+  "name": "Recuperar Foco",
+  "type": "power",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+  "system": {
+    "description": "O personagem tira um momento para encontrar seu centro.",
+    "powerSet": "Martial Arts",
+    "isElemental": false,
+    "prerequisites": "Postura Imperturbável, Posição Intocável, Ranque 4",
+    "action": "Padrão",
+    "trigger": "",
+    "duration": "Instantânea",
+    "range": "",
+    "cost": "Nenhum",
+    "effect": "O personagem recupera Foco igual à sua Vigilância.",
+    "numbered": 0,
+    "ability": "",
+    "attack": false,
+    "attackKind": "",
+    "attackTarget": "",
+    "damageType": "health",
+    "formula": "{1d6,1dm,1d6}",
+    "quantity": 1,
+    "modifiers": [],
+    "attackRange": 0,
+    "attackMultiplier": 0
+  },
+  "effects": [],
+  "_id": "gEq5IWBC57wIRNDg",
+  "folder": "0QQrmxZFo5HCfG8I",
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265865,
+    "modifiedTime": 1797649940303,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!gEq5IWBC57wIRNDg"
+}

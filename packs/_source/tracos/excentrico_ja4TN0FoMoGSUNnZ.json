@@ -1,0 +1,35 @@
+{
+  "name": "Excêntrico",
+  "type": "trait",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/trait.svg",
+  "system": {
+    "description": "O personagem tem algo estranho (ou até maravilhoso) a seu respeito. Isso faz com que as pessoas tenham reações fortes em relação a ele, tanto boas quanto ruins. Ele tem Vantagem em todos os testes de Ego para persuadir pessoas inclinadas a gostar dele e Problema em todos os testes de Ego contra pessoas inclinadas a não gostar dele.",
+    "restriction": "",
+    "multiple": false,
+    "quantity": 1,
+    "ability": "",
+    "attack": false,
+    "formula": "{1d6,1dm,1d6}"
+  },
+  "effects": [],
+  "_id": "ja4TN0FoMoGSUNnZ",
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265284,
+    "modifiedTime": 1797648265293,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!ja4TN0FoMoGSUNnZ"
+}

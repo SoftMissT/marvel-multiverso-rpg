@@ -1,0 +1,49 @@
+{
+  "name": "Ataques Rápidos",
+  "type": "power",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+  "system": {
+    "description": "As armas do personagem atacam em rajada!",
+    "powerSet": "Melee Weapons",
+    "isElemental": false,
+    "prerequisites": "",
+    "action": "Padrão",
+    "trigger": "",
+    "duration": "Instantânea",
+    "range": "",
+    "cost": "",
+    "effect": "O personagem divide seu ataque para fazer dois ataques corpo a corpo contra alvos distintos dentro do alcance (ou pode concentrar um único ataque em um único alvo). Faça um único teste de Corpo a Corpo e compare-o com as defesas de Corpo a Corpo dos alvos. Em um sucesso, cada alvo afetado sofre metade do dano normal. Em um sucesso Fantástico, o alvo afetado sofre dano total, e o personagem pode fazer um ataque bônus com este poder contra qualquer alvo dentro do alcance, com o mesmo efeito.",
+    "numbered": 0,
+    "ability": "mle",
+    "attack": true,
+    "attackKind": "close",
+    "attackTarget": "mle",
+    "damageType": "health",
+    "formula": "{1d6,1dm,1d6}",
+    "quantity": 1,
+    "modifiers": [],
+    "attackRange": 0,
+    "attackMultiplier": 0
+  },
+  "effects": [],
+  "_id": "JFIbYi8bBR3nPNj1",
+  "folder": "oxhKXk76l7cf4qnF",
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265816,
+    "modifiedTime": 1797649940299,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!JFIbYi8bBR3nPNj1"
+}

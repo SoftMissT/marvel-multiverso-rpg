@@ -1,0 +1,64 @@
+{
+  "name": "Magia: Magia do Caos",
+  "type": "origin",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/origin.svg",
+  "system": {
+    "description": "O personagem é capaz de usar magia do caos, o que lhe permite dobrar a realidade à sua vontade. Ela tem origem no deus ancestral Chthon.",
+    "examples": "Morgana Le Fay, Feiticeira Escarlate, Wiccano.",
+    "suggestedOccupation": "",
+    "limitation": "",
+    "tags": [
+      {
+        "name": "Caótico",
+        "type": "tag",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/tags.svg",
+        "system": {
+          "description": "O personagem foi afetado pelo senhor do caos Chthon.",
+          "restriction": "",
+          "rarity": "",
+          "multiple": false
+        }
+      },
+      {
+        "name": "Sobrenatural",
+        "type": "tag",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/tags.svg",
+        "system": {
+          "description": "O personagem tem poderes que são mágicos ou baseados em algo mágico.",
+          "restriction": "",
+          "rarity": "",
+          "multiple": false
+        }
+      }
+    ],
+    "traits": [],
+    "powers": [],
+    "quantity": 1,
+    "ability": "",
+    "attack": false,
+    "formula": "{1d6,1dm,1d6}",
+    "suggestedTags": [],
+    "minimumRank": 0
+  },
+  "_id": "LXJEp1GVN539svuc",
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265088,
+    "modifiedTime": 1797648265103,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!LXJEp1GVN539svuc"
+}

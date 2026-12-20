@@ -1,0 +1,49 @@
+{
+  "name": "Intangibilidade Alheia",
+  "type": "power",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+  "system": {
+    "description": "O personagem pode tornar intangível alguém que esteja tocando.",
+    "powerSet": "Phasing",
+    "isElemental": false,
+    "prerequisites": "Intangibilidade Pessoal, Ranque 3",
+    "action": "Padrão ou Reação",
+    "trigger": "O alvo está agarrado.",
+    "duration": "Concentração",
+    "range": "",
+    "cost": "10 de Foco",
+    "effect": "O personagem pode tornar qualquer pessoa (e suas roupas) que esteja tocando intangível. O personagem também pode tornar intangíveis quaisquer pessoas que a pessoa inicial esteja tocando ou agarrando. Pessoas que o personagem tornou intangíveis permanecem tangíveis entre si.\n\nSe o alvo não desejar se tornar intangível, o personagem deve agarrá-lo primeiro. Quando o contato é quebrado, a intangibilidade daqueles que não estão mais em contato com o personagem (mesmo indiretamente) termina.\n\nSe uma pessoa estiver dentro de algo quando parar de ficar intangível, ela é automaticamente empurrada para fora, mas sofre dano pela ruptura igual a um teste de ação Padrão. O multiplicador de dano é 1 para cada espaço que ela precisar se mover para alcançar uma área livre. Se isso a matar, seu corpo fica preso dentro do material no qual estava atravessando.",
+    "numbered": 0,
+    "ability": "",
+    "attack": false,
+    "attackKind": "",
+    "attackTarget": "",
+    "damageType": "health",
+    "formula": "{1d6,1dm,1d6}",
+    "quantity": 1,
+    "modifiers": [],
+    "attackRange": 0,
+    "attackMultiplier": 0
+  },
+  "effects": [],
+  "_id": "smLN2VrzmPOE0b15",
+  "folder": "P4ZDr3JrUzD9KrAe",
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265861,
+    "modifiedTime": 1797649940305,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!smLN2VrzmPOE0b15"
+}

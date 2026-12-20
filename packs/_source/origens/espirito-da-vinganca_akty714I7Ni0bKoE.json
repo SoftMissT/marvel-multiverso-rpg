@@ -1,0 +1,295 @@
+{
+  "name": "Espírito da Vingança",
+  "type": "origin",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/origin.svg",
+  "system": {
+    "description": "O personagem foi possuído por um Espírito da Vingança. Seu propósito é encontrar pecadores e impor penitência.\n\nQuando um personagem é possuído por um Espírito da Vingança, ele recebe a tag Forma Alternativa, que pode usar voluntariamente a qualquer momento. Quando assume sua forma de Motoqueiro Fantasma, recebe acesso às tags, traços e poderes listados. Quando retorna à forma humana, perde os benefícios da forma de Motoqueiro Fantasma.",
+    "examples": "Motoqueiro Fantasma (Johnny Blaze), Motoqueiro Fantasma (Danny Ketch), Motoqueiro Fantasma (Robbie Reyes).",
+    "suggestedOccupation": "",
+    "limitation": "O personagem deve ser pelo menos Ranque 4. A menos que tenha outra origem, não pode escolher outros poderes.",
+    "tags": [
+      {
+        "name": "Forma Alternativa: Ghost Rider",
+        "type": "tag",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/tags.svg",
+        "system": {
+          "description": "O personagem pode mudar de sua forma humana normal para outra forma e voltar. Enquanto estiver em qualquer uma das formas, o personagem só pode acessar poderes atribuídos àquela forma. Na maioria dos casos, isso significa que o personagem só pode usar poderes quando está em sua forma alternativa. Esta tag se aplica a personagens que alternam de uma forma humanoide para outra, como Colossus, Emma Frost e muitos dos Hulks. Também se aplica a personagens que possuem formas inumanas, como lobisomens e vampiros.",
+          "restriction": "",
+          "rarity": "",
+          "multiple": false
+        }
+      },
+      {
+        "name": "Amaldiçoado",
+        "type": "tag",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/tags.svg",
+        "system": {
+          "description": "De bom grado ou não, o personagem tem ligação com o Inferno. Isso pode expô-lo a todo tipo de tramas e planos nefastos.",
+          "restriction": "",
+          "rarity": "",
+          "multiple": false
+        }
+      },
+      {
+        "name": "Sobrenatural",
+        "type": "tag",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/tags.svg",
+        "system": {
+          "description": "O personagem tem poderes que são mágicos ou baseados em algo mágico.",
+          "restriction": "",
+          "rarity": "",
+          "multiple": false
+        }
+      }
+    ],
+    "traits": [],
+    "powers": [
+      {
+        "name": "Proteção Elemental 2",
+        "type": "power",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+        "system": {
+          "description": "A proteção elemental do personagem é como uma armadura.",
+          "powerSet": "Elemental Control",
+          "isElemental": true,
+          "prerequisites": "Proteção Elemental 1, Ranque 3",
+          "action": "Padrão ou Reação",
+          "trigger": "O personagem é atacado ou está em perigo.",
+          "duration": "Concentração",
+          "range": "",
+          "cost": "10 de Foco",
+          "effect": "O personagem se protege com seu elemento. Quaisquer ataques contra ele que causem 20 pontos de dano ou menos são instantaneamente absorvidos, e a proteção continua. Se um ataque causar mais de 20 pontos de dano, ele destrói a proteção. De qualquer forma, o personagem permanece ileso.",
+          "numbered": 2,
+          "ability": "",
+          "attack": false,
+          "attackKind": "",
+          "attackTarget": "",
+          "damageType": "health",
+          "formula": "{1d6,1dm,1d6}"
+        },
+        "effects": []
+      },
+      {
+        "name": "Proteção Ambiental",
+        "type": "power",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+        "system": {
+          "description": "Efeitos ambientais não incomodam o personagem.",
+          "powerSet": "Basic",
+          "isElemental": false,
+          "prerequisites": "",
+          "action": "",
+          "trigger": "",
+          "duration": "Permanente",
+          "range": "",
+          "cost": "",
+          "effect": "O personagem não é ferido por frio ou calor intenso, pela pressão das profundezas oceânicas ou pela radiação intensa e vácuo do espaço.\n\nO jogador pode escolher qualquer uma ou todas essas proteções, conforme melhor se ajuste ao conceito do personagem.",
+          "numbered": 0,
+          "ability": "",
+          "attack": false,
+          "attackKind": "",
+          "attackTarget": "",
+          "damageType": "health",
+          "formula": "{1d6,1dm,1d6}"
+        },
+        "effects": []
+      },
+      {
+        "name": "Fator de Cura",
+        "type": "power",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+        "system": {
+          "description": "O personagem se cura incrivelmente rápido.",
+          "powerSet": "Basic",
+          "isElemental": false,
+          "prerequisites": "",
+          "action": "",
+          "trigger": "",
+          "duration": "Permanente",
+          "range": "",
+          "cost": "",
+          "effect": "Ao final do turno do personagem, ele recupera Saúde igual à sua Resiliência. (Isso também funciona fora de combate, levando-o rapidamente de volta à Saúde total.)",
+          "numbered": 0,
+          "ability": "",
+          "attack": false,
+          "attackKind": "",
+          "attackTarget": "",
+          "damageType": "health",
+          "formula": "{1d6,1dm,1d6}"
+        },
+        "effects": []
+      },
+      {
+        "name": "Correntes de Fogo Infernal",
+        "type": "power",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+        "system": {
+          "description": "O personagem dispara correntes envoltas em fogo infernal.",
+          "powerSet": "Magic",
+          "isElemental": false,
+          "prerequisites": "Amaldiçoado, Ranque 2",
+          "action": "Padrão",
+          "trigger": "",
+          "duration": "Concentração",
+          "range": "",
+          "cost": "5 de Foco",
+          "effect": "O personagem conjura correntes envoltas em fogo infernal e pode usá-las para prender ou golpear alvos. Ele pode atacar qualquer um em até 10 espaços por Ranque e na linha de visão. Faça um ataque de Ego. Em um sucesso, o alvo sofre dano normal de Saúde. Em um sucesso Fantástico, o alvo também fica agarrado e paralisado.\n\nSe um alvo estiver agarrado pelas correntes de fogo infernal, em cada rodada subsequente o personagem pode fazer um teste de Ego contra a defesa de Resiliência do alvo para causar dano normal de Saúde e dano normal de Foco. Libertar-se das correntes de fogo infernal exige um teste de Corpo a Corpo com número-alvo 20.",
+          "numbered": 0,
+          "ability": "ego",
+          "attack": true,
+          "attackKind": "ranged",
+          "attackTarget": "ego",
+          "damageType": "focus",
+          "formula": "{1d6,1dm,1d6}"
+        },
+        "effects": []
+      },
+      {
+        "name": "Força Poderosa 2",
+        "type": "power",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+        "system": {
+          "description": "O personagem conseguiria erguer um ônibus.",
+          "powerSet": "Basic",
+          "isElemental": false,
+          "prerequisites": "Força Poderosa 1, Ranque 2",
+          "action": "",
+          "trigger": "",
+          "duration": "Permanente",
+          "range": "",
+          "cost": "",
+          "effect": "Considere o personagem dois tamanhos maior para erguer, carregar, balançar e arremessar coisas. Ele também adiciona +2 ao seu Multiplicador de Dano de Corpo a Corpo e recebe um bônus de +2 em testes de Corpo a Corpo que não sejam ataques.",
+          "numbered": 2,
+          "ability": "",
+          "attack": false,
+          "attackKind": "",
+          "attackTarget": "",
+          "damageType": "health",
+          "formula": "{1d6,1dm,1d6}"
+        },
+        "effects": [
+          {
+            "name": "Força Poderosa 2",
+            "icon": "icons/svg/aura.svg",
+            "disabled": false,
+            "transfer": true,
+            "changes": [
+              {
+                "key": "system.abilities.mle.damageMultiplier",
+                "mode": 4,
+                "value": "2"
+              },
+              {
+                "key": "system.abilities.mle.noncom",
+                "mode": 4,
+                "value": "2"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Olhar da Penitência",
+        "type": "power",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+        "system": {
+          "description": "O personagem pode punir os ímpios com seu olhar.",
+          "powerSet": "Magic",
+          "isElemental": false,
+          "prerequisites": "Amaldiçoado",
+          "action": "Padrão",
+          "trigger": "",
+          "duration": "Instantânea",
+          "range": "",
+          "cost": "",
+          "effect": "O personagem faz um ataque de Ego contra um personagem-alvo em até 3 espaços por Ranque. Se for um sucesso, o alvo sofre dano de Foco. Em um sucesso Fantástico, o alvo sofre o dobro de dano e fica paralisado por uma rodada.\n\nPersonagens com a tag Heroico sofrem metade do dano listado deste poder em ambos os casos.\n\nSe um alvo for despedaçado por este poder, ele pode se recuperar, mas retorna de uma de duas maneiras: ou é purificado de seus pecados e fica pronto para recomeçar com a ficha limpa, ou suas emoções são drenadas dele permanentemente. Como isso funciona em cada caso fica a critério do Narrador.",
+          "numbered": 0,
+          "ability": "",
+          "attack": false,
+          "attackKind": "",
+          "attackTarget": "",
+          "damageType": "focus",
+          "formula": "{1d6,1dm,1d6}"
+        },
+        "effects": []
+      },
+      {
+        "name": "Possuir Veículo",
+        "type": "power",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+        "system": {
+          "description": "O personagem assume o controle de um veículo.",
+          "powerSet": "Magic",
+          "isElemental": false,
+          "prerequisites": "Amaldiçoado, Ranque 3",
+          "action": "Padrão",
+          "trigger": "",
+          "duration": "Concentração",
+          "range": "",
+          "cost": "10 de Foco",
+          "effect": "O personagem assume o controle mágico de um veículo no qual esteja dentro ou tocando. Fogo infernal envolve o exterior do veículo, mas não lhe causa dano. Qualquer um que entre em contato com ele, porém, sofre dano normal com um Multiplicador de Dano igual ao Ranque do personagem. Em um sucesso Fantástico, causa dano normal de Saúde e dano normal de Foco em vez disso.\n\nO personagem controla o veículo pela força de vontade, desde que esteja a até 20 espaços vezes o Ranque do personagem. Ele usa seu Ego para todos os testes para operá-lo e recebe Vantagem em todos esses testes.\n\nO deslocamento do veículo dobra. Ele pode escalar paredes nessa velocidade e até fazer saltos nessa mesma velocidade.",
+          "numbered": 0,
+          "ability": "",
+          "attack": false,
+          "attackKind": "",
+          "attackTarget": "",
+          "damageType": "focus",
+          "formula": "{1d6,1dm,1d6}"
+        },
+        "effects": []
+      },
+      {
+        "name": "Sentir Pecados",
+        "type": "power",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+        "system": {
+          "description": "O personagem consegue olhar dentro da alma de uma pessoa.",
+          "powerSet": "Magic",
+          "isElemental": false,
+          "prerequisites": "Amaldiçoado",
+          "action": "Padrão",
+          "trigger": "",
+          "duration": "Instantânea",
+          "range": "",
+          "cost": "",
+          "effect": "O personagem olha nos olhos de um alvo e faz um teste de Ego contra a defesa de Ego do alvo. Em um sucesso, o personagem consegue sentir que tipo de coisas terríveis o alvo já fez. Em um sucesso Fantástico, ele consegue sentir que tipo de coisas terríveis o alvo pretende fazer no futuro imediato.",
+          "numbered": 0,
+          "ability": "ego",
+          "attack": true,
+          "attackKind": "ranged",
+          "attackTarget": "ego",
+          "damageType": "health",
+          "formula": "{1d6,1dm,1d6}"
+        },
+        "effects": []
+      }
+    ],
+    "quantity": 1,
+    "ability": "",
+    "attack": false,
+    "formula": "{1d6,1dm,1d6}",
+    "suggestedTags": [],
+    "minimumRank": 0
+  },
+  "_id": "akty714I7Ni0bKoE",
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265095,
+    "modifiedTime": 1797648265105,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!akty714I7Ni0bKoE"
+}

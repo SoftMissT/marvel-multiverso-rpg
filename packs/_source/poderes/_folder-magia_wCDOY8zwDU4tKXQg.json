@@ -1,0 +1,23 @@
+{
+  "name": "Magia",
+  "type": "Item",
+  "sorting": "a",
+  "sort": 120000,
+  "color": "#6d28d9",
+  "_id": "wCDOY8zwDU4tKXQg",
+  "description": "",
+  "folder": null,
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.4",
+    "createdTime": 1797649940253,
+    "modifiedTime": 1797649940253,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!folders!wCDOY8zwDU4tKXQg"
+}

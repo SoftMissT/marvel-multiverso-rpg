@@ -1,0 +1,49 @@
+{
+  "name": "Infusão Elemental",
+  "type": "power",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+  "system": {
+    "description": "O personagem infunde uma arma com seu elemento.",
+    "powerSet": "Elemental Control",
+    "isElemental": true,
+    "prerequisites": "Disparo Elemental, Ranque 2",
+    "action": "Padrão",
+    "trigger": "",
+    "duration": "Concentração",
+    "range": "",
+    "cost": "5 de Foco",
+    "effect": "O personagem infunde sua energia em uma arma empunhada à mão. Quando o personagem obtém um sucesso Fantástico atacando com a arma, adicione o efeito especial da energia.",
+    "numbered": 0,
+    "ability": "",
+    "attack": false,
+    "attackKind": "",
+    "attackTarget": "",
+    "damageType": "health",
+    "formula": "{1d6,1dm,1d6}",
+    "quantity": 1,
+    "modifiers": [],
+    "attackRange": 0,
+    "attackMultiplier": 0
+  },
+  "effects": [],
+  "_id": "ria1ungiDp8XKuAy",
+  "folder": "maBHkuRexv0vzhjq",
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265811,
+    "modifiedTime": 1797649940305,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!ria1ungiDp8XKuAy"
+}

@@ -1,0 +1,35 @@
+{
+  "name": "Abrasivo",
+  "type": "trait",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/trait.svg",
+  "system": {
+    "description": "O personagem costuma causar má impressão nas pessoas. Isso lhe dá Problema ao tentar fazer testes de Ego para persuadir alguém a ajudá-lo. Por outro lado, concede Vantagem ao tentar fazer testes de Ego para intimidar alguém.",
+    "restriction": "",
+    "multiple": false,
+    "quantity": 1,
+    "ability": "",
+    "attack": false,
+    "formula": "{1d6,1dm,1d6}"
+  },
+  "effects": [],
+  "_id": "j9kfR1j4ZTRhJ8Ws",
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265265,
+    "modifiedTime": 1797648265284,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!j9kfR1j4ZTRhJ8Ws"
+}

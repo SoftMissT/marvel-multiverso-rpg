@@ -1,0 +1,49 @@
+{
+  "name": "Elo Telepático",
+  "type": "power",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+  "system": {
+    "description": "O personagem pode conversar telepaticamente com outra pessoa.",
+    "powerSet": "Telepathy",
+    "isElemental": false,
+    "prerequisites": "",
+    "action": "Padrão",
+    "trigger": "",
+    "duration": "Concentração",
+    "range": "",
+    "cost": "",
+    "effect": "O personagem pode se comunicar telepaticamente com uma pessoa por vez, e precisa já ter conhecido ou visto a outra pessoa antes. A comunicação pode ser verbal, visual ou até mais complexa, como transmitir informações de localização. Não há limite para a distância da comunicação, contanto que o personagem e o alvo estejam na mesma dimensão.\n\nSe a outra pessoa não quiser conversar com o personagem, o alvo pode bloqueá-lo automaticamente. Para forçar um elo telepático, o personagem pode fazer um teste de Lógica contra a defesa de Vigilância do alvo. Em uma falha, o personagem não pode tentar se comunicar com o alvo dessa maneira pelo resto do dia. Em um sucesso, o personagem pode se comunicar com o alvo por uma rodada. Em um sucesso Fantástico, o alvo não consegue bloquear o personagem pelo resto do dia.",
+    "numbered": 0,
+    "ability": "log",
+    "attack": true,
+    "attackKind": "ranged",
+    "attackTarget": "vig",
+    "damageType": "health",
+    "formula": "{1d6,1dm,1d6}",
+    "quantity": 1,
+    "modifiers": [],
+    "attackRange": 0,
+    "attackMultiplier": 0
+  },
+  "effects": [],
+  "_id": "0HDy6lDQeMZEzMsk",
+  "folder": "kSPEyQzSHMfxzgvk",
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265897,
+    "modifiedTime": 1797649940295,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!0HDy6lDQeMZEzMsk"
+}

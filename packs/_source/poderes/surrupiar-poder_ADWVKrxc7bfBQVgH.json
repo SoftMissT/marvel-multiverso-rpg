@@ -1,0 +1,49 @@
+{
+  "name": "Surrupiar Poder",
+  "type": "power",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+  "system": {
+    "description": "O personagem remove um poder do alvo e o toma para si!",
+    "powerSet": "Power Control",
+    "isElemental": false,
+    "prerequisites": "Copiar Poderes, Amortecer Poder, Ranque 3",
+    "action": "Padrão ou Reação",
+    "trigger": "O alvo está agarrado.",
+    "duration": "Concentração",
+    "range": "",
+    "cost": "10 ou mais de Foco",
+    "effect": "O personagem faz um ataque de Ego contra o alvo agarrado. Em um sucesso, ele remove um dos poderes do alvo e o toma para si. Ele agora pode usar esse poder como se sempre tivesse sido seu. Se o poder tiver um custo, o personagem deve pagá-lo ou um mínimo de 10 de Foco.\n\nQuando o personagem usa o poder, ele também deve pagar qualquer custo normalmente.",
+    "numbered": 0,
+    "ability": "",
+    "attack": false,
+    "attackKind": "",
+    "attackTarget": "",
+    "damageType": "health",
+    "formula": "{1d6,1dm,1d6}",
+    "quantity": 1,
+    "modifiers": [],
+    "attackRange": 0,
+    "attackMultiplier": 0
+  },
+  "effects": [],
+  "_id": "ADWVKrxc7bfBQVgH",
+  "folder": "uTDKFulg2l2FGglV",
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265898,
+    "modifiedTime": 1797649940298,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!ADWVKrxc7bfBQVgH"
+}

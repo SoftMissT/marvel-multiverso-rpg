@@ -1,0 +1,49 @@
+{
+  "name": "Rede Telepática",
+  "type": "power",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+  "system": {
+    "description": "O personagem pode conversar telepaticamente com um grupo de pessoas.",
+    "powerSet": "Telepathy",
+    "isElemental": false,
+    "prerequisites": "Elo Telepático, Ranque 2",
+    "action": "Padrão",
+    "trigger": "",
+    "duration": "Concentração",
+    "range": "",
+    "cost": "5 de Foco",
+    "effect": "O personagem pode se comunicar telepaticamente com um grupo de pessoas voluntárias e conectadas, tendo já conhecido ou visto cada uma delas antes. A comunicação pode ser verbal, visual ou até mais complexa, como transmitir informações de localização. O grupo pode conter até cinco pessoas por Ranque. Não há limite para a distância da comunicação, contanto que todos os envolvidos estejam na mesma dimensão.",
+    "numbered": 0,
+    "ability": "",
+    "attack": false,
+    "attackKind": "",
+    "attackTarget": "",
+    "damageType": "health",
+    "formula": "{1d6,1dm,1d6}",
+    "quantity": 1,
+    "modifiers": [],
+    "attackRange": 0,
+    "attackMultiplier": 0
+  },
+  "effects": [],
+  "_id": "415wiPOLi5L5dTW5",
+  "folder": "kSPEyQzSHMfxzgvk",
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265897,
+    "modifiedTime": 1797649940296,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!415wiPOLi5L5dTW5"
+}

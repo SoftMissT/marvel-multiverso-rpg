@@ -1,0 +1,49 @@
+{
+  "name": "Bloqueio com Escudo Arremessado",
+  "type": "power",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+  "system": {
+    "description": "O personagem arremessa seu poderoso escudo para proteger um aliado de um ataque.",
+    "powerSet": "Shield Bearer",
+    "isElemental": false,
+    "prerequisites": "Escudo 1, Ranque 2",
+    "action": "Reação",
+    "trigger": "Um inimigo faz um ataque contra a Agilidade de um aliado.",
+    "duration": "Instantânea",
+    "range": "5 espaços vezes o Ranque do personagem",
+    "cost": "5 de Foco",
+    "effect": "O aliado recebe Redução de Dano de Saúde igual ao poder Escudo do personagem contra aquele ataque. O escudo então ricocheteia de volta para o personagem.",
+    "numbered": 0,
+    "ability": "",
+    "attack": false,
+    "attackKind": "",
+    "attackTarget": "",
+    "damageType": "health",
+    "formula": "{1d6,1dm,1d6}",
+    "quantity": 1,
+    "modifiers": [],
+    "attackRange": 0,
+    "attackMultiplier": 0
+  },
+  "effects": [],
+  "_id": "EJ2HS6dXqJ9iO87i",
+  "folder": "lIXHjrw5PFrHvjJ9",
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265831,
+    "modifiedTime": 1797649940298,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!EJ2HS6dXqJ9iO87i"
+}

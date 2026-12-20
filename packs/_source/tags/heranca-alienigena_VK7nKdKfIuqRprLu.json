@@ -1,0 +1,36 @@
+{
+  "name": "Herança Alienígena",
+  "type": "tag",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/tags.svg",
+  "system": {
+    "description": "O personagem — ou pelo menos um de seus ancestrais — não é da Terra. Escolha uma raça alienígena à qual ele pertença. Se ele não foi criado na Terra, deve considerar escolher a ocupação Forasteiro.",
+    "restriction": "",
+    "rarity": "",
+    "multiple": false,
+    "quantity": 1,
+    "ability": "",
+    "attack": false,
+    "formula": "{1d6,1dm,1d6}"
+  },
+  "_id": "VK7nKdKfIuqRprLu",
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265370,
+    "modifiedTime": 1797648265384,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!VK7nKdKfIuqRprLu"
+}

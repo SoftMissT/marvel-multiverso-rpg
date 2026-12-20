@@ -1,0 +1,49 @@
+{
+  "name": "Esquiva Encolhendo",
+  "type": "power",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+  "system": {
+    "description": "O personagem encolhe para evitar um ataque.",
+    "powerSet": "Resize",
+    "isElemental": false,
+    "prerequisites": "Encolher 1, Ranque 2",
+    "action": "Reação",
+    "trigger": "O personagem é atacado.",
+    "duration": "Instantânea",
+    "range": "",
+    "cost": "5 de Foco",
+    "effect": "O atacante sofre Problema no ataque.",
+    "numbered": 0,
+    "ability": "",
+    "attack": false,
+    "attackKind": "",
+    "attackTarget": "",
+    "damageType": "health",
+    "formula": "{1d6,1dm,1d6}",
+    "quantity": 1,
+    "modifiers": [],
+    "attackRange": 0,
+    "attackMultiplier": 0
+  },
+  "effects": [],
+  "_id": "aHqChmfA5Le6TOPI",
+  "folder": "bkSy0G6GtxuFRG5L",
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265875,
+    "modifiedTime": 1797649940302,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!aHqChmfA5Le6TOPI"
+}

@@ -1,0 +1,486 @@
+{
+  "name": "Mago Sombrio",
+  "type": "npc",
+  "folder": "8wM5hj2lW6wjbbMC",
+  "system": {
+    "sheetColor": "#7c3aed",
+    "attributes": {
+      "rank": {
+        "value": 3
+      },
+      "init": {
+        "value": 0,
+        "edge": false,
+        "trouble": false
+      }
+    },
+    "abilities": {
+      "mle": {
+        "value": 0,
+        "defense": 0,
+        "noncom": 0,
+        "edge": false,
+        "damageMultiplier": 0,
+        "label": ""
+      },
+      "agl": {
+        "value": 2,
+        "defense": 0,
+        "noncom": 0,
+        "edge": false,
+        "damageMultiplier": 0,
+        "label": ""
+      },
+      "res": {
+        "value": 2,
+        "defense": 0,
+        "noncom": 0,
+        "edge": false,
+        "damageMultiplier": 0,
+        "label": ""
+      },
+      "vig": {
+        "value": 4,
+        "defense": 0,
+        "noncom": 0,
+        "edge": false,
+        "damageMultiplier": 0,
+        "label": ""
+      },
+      "ego": {
+        "value": 5,
+        "defense": 0,
+        "noncom": 0,
+        "edge": false,
+        "damageMultiplier": 0,
+        "label": ""
+      },
+      "log": {
+        "value": 2,
+        "defense": 0,
+        "noncom": 0,
+        "edge": false,
+        "damageMultiplier": 0,
+        "label": ""
+      }
+    },
+    "health": {
+      "value": 60,
+      "max": 60
+    },
+    "focus": {
+      "value": 120,
+      "max": 120
+    },
+    "karma": {
+      "value": 3,
+      "max": 3
+    },
+    "history": "<p><strong>Tática:</strong> Mantém distância, ergue proteções arcanas e ataca a Defesa de Ego dos heróis com rajadas místicas.</p>",
+    "healthDamageReduction": 0,
+    "focusDamageReduction": 0,
+    "codename": "",
+    "realname": "",
+    "height": "",
+    "weight": "",
+    "gender": "",
+    "eyes": "",
+    "hair": "",
+    "size": "average",
+    "distinguishingFeatures": "",
+    "teams": "",
+    "personality": "",
+    "actorSizes": {
+      "microscopic": {
+        "label": "MARVEL_MULTIVERSE.Size.Microscopic"
+      },
+      "miniature": {
+        "label": "MARVEL_MULTIVERSE.Size.Miniature"
+      },
+      "tiny": {
+        "label": "MARVEL_MULTIVERSE.Size.Tiny"
+      },
+      "little": {
+        "label": "MARVEL_MULTIVERSE.Size.Little"
+      },
+      "small": {
+        "label": "MARVEL_MULTIVERSE.Size.Small"
+      },
+      "average": {
+        "label": "MARVEL_MULTIVERSE.Size.Average"
+      },
+      "big": {
+        "label": "MARVEL_MULTIVERSE.Size.Big"
+      },
+      "huge": {
+        "label": "MARVEL_MULTIVERSE.Size.Huge"
+      },
+      "gigantic": {
+        "label": "MARVEL_MULTIVERSE.Size.Gigantic"
+      },
+      "titanic": {
+        "label": "MARVEL_MULTIVERSE.Size.Titanic"
+      },
+      "gargantuan": {
+        "label": "MARVEL_MULTIVERSE.Size.Gargantuan"
+      }
+    },
+    "movement": {
+      "run": {
+        "label": "MARVEL_MULTIVERSE.Movement.Run",
+        "value": 5,
+        "noncom": 5,
+        "active": true,
+        "rankMode": ""
+      },
+      "climb": {
+        "label": "MARVEL_MULTIVERSE.Movement.Climb",
+        "value": 5,
+        "noncom": 5,
+        "active": true,
+        "rankMode": ""
+      },
+      "swim": {
+        "label": "MARVEL_MULTIVERSE.Movement.Swim",
+        "value": 5,
+        "noncom": 5,
+        "active": true,
+        "rankMode": ""
+      },
+      "jump": {
+        "label": "MARVEL_MULTIVERSE.Movement.Jump",
+        "value": 5,
+        "noncom": 5,
+        "active": true,
+        "rankMode": ""
+      },
+      "flight": {
+        "label": "MARVEL_MULTIVERSE.Movement.Flight",
+        "value": 5,
+        "noncom": 5,
+        "active": false,
+        "rankMode": ""
+      },
+      "glide": {
+        "label": "MARVEL_MULTIVERSE.Movement.Glide",
+        "value": 5,
+        "noncom": 5,
+        "active": false,
+        "rankMode": ""
+      },
+      "swingline": {
+        "label": "MARVEL_MULTIVERSE.Movement.Swingline",
+        "value": 5,
+        "noncom": 5,
+        "active": false,
+        "rankMode": ""
+      },
+      "levitation": {
+        "label": "MARVEL_MULTIVERSE.Movement.Levitation",
+        "value": 5,
+        "noncom": 5,
+        "active": false,
+        "rankMode": ""
+      }
+    },
+    "base": "",
+    "occupations": [],
+    "weapons": [],
+    "origins": [],
+    "gear": [],
+    "tags": [],
+    "traits": [],
+    "powers": {
+      "basic": [],
+      "elementalControl": [],
+      "healing": [],
+      "illusion": [],
+      "luck": [],
+      "magic": [],
+      "martialArts": [],
+      "meleeWeapons": [],
+      "narrative": [],
+      "omniversalTravel": [],
+      "phasing": [],
+      "plasticity": [],
+      "powerControl": [],
+      "rangedWeapons": [],
+      "resize": [],
+      "shieldBearer": [],
+      "sixthSense": [],
+      "spiderPowers": [],
+      "superSpeed": [],
+      "superStrength": [],
+      "tactics": [],
+      "telekinesis": [],
+      "telepathy": [],
+      "teleportation": [],
+      "translation": [],
+      "weatherControl": []
+    },
+    "reach": 1,
+    "defaultElement": ""
+  },
+  "items": [
+    {
+      "name": "Raios de Balthakk",
+      "type": "power",
+      "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+      "system": {
+        "description": "O personagem dispara raios encantados de eletricidade pelos dedos.",
+        "powerSet": "Magic",
+        "isElemental": false,
+        "prerequisites": "Feiticeiro, Ranque 2",
+        "action": "Padrão",
+        "trigger": "",
+        "duration": "Instantânea",
+        "range": "20 espaços",
+        "cost": "5 ou mais de Foco",
+        "effect": "O personagem faz um teste de Ego com Vantagem contra a defesa de Agilidade de um alvo em sua linha de visão. Para este ataque, adicione +1 ao bônus de dano de Agilidade do personagem para cada 2 pontos de Foco gastos. Em um sucesso, o alvo afetado sofre esse dano total. Em um sucesso Fantástico, o alvo afetado sofre o dobro desse dano total e fica atordoado por 1 rodada.",
+        "numbered": 0,
+        "ability": "ego",
+        "attack": true,
+        "attackKind": "ranged",
+        "attackTarget": "agl",
+        "damageType": "health",
+        "formula": "{1d6,1dm,1d6}",
+        "quantity": 1,
+        "modifiers": [],
+        "attackRange": 0,
+        "attackMultiplier": 0
+      },
+      "effects": [],
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "z8UthNVuyfkKa7y6": 3
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "marvel-multiverso-rpg",
+        "systemVersion": "0.0.4",
+        "createdTime": 1797650115919,
+        "modifiedTime": 1797650115919,
+        "lastModifiedBy": "z8UthNVuyfkKa7y6",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_id": "gxNdGrMouhgVx2qj",
+      "folder": null,
+      "_key": "!actors.items!K2A6O6a2g7q7xW3H.gxNdGrMouhgVx2qj"
+    },
+    {
+      "name": "Escudo dos Serafins",
+      "type": "power",
+      "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+      "system": {
+        "description": "O personagem conjura um escudo mágico.",
+        "powerSet": "Magic",
+        "isElemental": false,
+        "prerequisites": "Feiticeiro, Ranque 3",
+        "action": "Padrão ou Reação",
+        "trigger": "",
+        "duration": "Concentração",
+        "range": "",
+        "cost": "10 de Foco",
+        "effect": "O personagem conjura um escudo mágico que o protege contra dano físico. Quaisquer ataques contra ele que causem 20 pontos de dano ou menos são absorvidos instantaneamente, e a proteção continua. Se um ataque causar mais de 20 pontos de dano, ele destrói a proteção. De qualquer forma, o personagem permanece ileso.",
+        "numbered": 0,
+        "ability": "",
+        "attack": false,
+        "attackKind": "",
+        "attackTarget": "",
+        "damageType": "health",
+        "formula": "{1d6,1dm,1d6}",
+        "quantity": 1,
+        "modifiers": [],
+        "attackRange": 0,
+        "attackMultiplier": 0
+      },
+      "effects": [],
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "z8UthNVuyfkKa7y6": 3
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "marvel-multiverso-rpg",
+        "systemVersion": "0.0.4",
+        "createdTime": 1797650115919,
+        "modifiedTime": 1797650115919,
+        "lastModifiedBy": "z8UthNVuyfkKa7y6",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_id": "TdKIFH5BW3z3Bco3",
+      "folder": null,
+      "_key": "!actors.items!K2A6O6a2g7q7xW3H.TdKIFH5BW3z3Bco3"
+    },
+    {
+      "name": "Levitação em Grupo",
+      "type": "power",
+      "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+      "system": {
+        "description": "O personagem também pode erguer outras pessoas no ar.",
+        "powerSet": "Telekinesis",
+        "isElemental": false,
+        "prerequisites": "Levitação, Ranque 2",
+        "action": "Padrão",
+        "trigger": "",
+        "duration": "Concentração",
+        "range": "",
+        "cost": "5 de Foco",
+        "effect": "O personagem pode mover até uma pessoa por Ranque pelo ar em qualquer direção no Deslocamento de Corrida do personagem. Os alvos levitados devem permanecer dentro de 5 espaços vezes o Ranque do personagem. Se algum alvo não desejar ser movido dessa forma, deve ser agarrado telecineticamente primeiro.",
+        "numbered": 0,
+        "ability": "",
+        "attack": false,
+        "attackKind": "",
+        "attackTarget": "",
+        "damageType": "health",
+        "formula": "{1d6,1dm,1d6}",
+        "quantity": 1,
+        "modifiers": [],
+        "attackRange": 0,
+        "attackMultiplier": 0
+      },
+      "effects": [],
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "z8UthNVuyfkKa7y6": 3
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "marvel-multiverso-rpg",
+        "systemVersion": "0.0.4",
+        "createdTime": 1797650115919,
+        "modifiedTime": 1797650115919,
+        "lastModifiedBy": "z8UthNVuyfkKa7y6",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_id": "o3wcyJJZbDFbxzod",
+      "folder": null,
+      "_key": "!actors.items!K2A6O6a2g7q7xW3H.o3wcyJJZbDFbxzod"
+    }
+  ],
+  "_id": "K2A6O6a2g7q7xW3H",
+  "img": "icons/svg/mystery-man.svg",
+  "prototypeToken": {
+    "name": "Mago Sombrio",
+    "displayName": 0,
+    "actorLink": false,
+    "width": 1,
+    "height": 1,
+    "depth": 1,
+    "texture": {
+      "src": "icons/svg/mystery-man.svg",
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "fit": "contain",
+      "scaleX": 1,
+      "scaleY": 1,
+      "tint": "#ffffff",
+      "alphaThreshold": 0.75
+    },
+    "lockRotation": false,
+    "rotation": 0,
+    "alpha": 1,
+    "disposition": -1,
+    "displayBars": 0,
+    "bar1": {
+      "attribute": "health"
+    },
+    "bar2": {
+      "attribute": "focus"
+    },
+    "light": {
+      "negative": false,
+      "priority": 0,
+      "alpha": 0.5,
+      "angle": 360,
+      "bright": 0,
+      "color": null,
+      "coloration": 1,
+      "dim": 0,
+      "attenuation": 0.5,
+      "luminosity": 0.5,
+      "saturation": 0,
+      "contrast": 0,
+      "shadows": 0,
+      "animation": {
+        "type": null,
+        "speed": 5,
+        "intensity": 5,
+        "reverse": false
+      },
+      "darkness": {
+        "min": 0,
+        "max": 1
+      }
+    },
+    "sight": {
+      "enabled": false,
+      "range": 0,
+      "angle": 360,
+      "visionMode": "basic",
+      "color": null,
+      "attenuation": 0.1,
+      "brightness": 0,
+      "saturation": 0,
+      "contrast": 0
+    },
+    "detectionModes": {},
+    "occludable": {
+      "radius": 0
+    },
+    "ring": {
+      "enabled": false,
+      "colors": {
+        "ring": null,
+        "background": null
+      },
+      "effects": 1,
+      "subject": {
+        "scale": 1,
+        "texture": null
+      }
+    },
+    "turnMarker": {
+      "mode": 1,
+      "animation": null,
+      "src": null,
+      "disposition": false
+    },
+    "movementAction": null,
+    "flags": {},
+    "randomImg": false,
+    "appendNumber": false,
+    "prependAdjective": false
+  },
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.4",
+    "createdTime": 1797650115919,
+    "modifiedTime": 1797650115927,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!actors!K2A6O6a2g7q7xW3H"
+}

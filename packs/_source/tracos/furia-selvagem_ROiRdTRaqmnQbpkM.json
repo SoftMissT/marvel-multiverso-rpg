@@ -1,0 +1,35 @@
+{
+  "name": "Fúria Selvagem",
+  "type": "trait",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/trait.svg",
+  "system": {
+    "description": "O personagem frequentemente perde o controle do seu temperamento. Sempre que sofrer dano físico, ele deve fazer um teste de Ego com um NA igual à quantidade de dano sofrido. Se falhar, entra em fúria e precisa avançar em velocidade máxima para o combate contra o inimigo que o feriu.\n\nEstar em fúria concede ao personagem Vantagem em todos os ataques corpo a corpo e adiciona +2 às suas defesas de Corpo a Corpo, Resiliência e Ego. No entanto, reduz em -2 sua defesa de Agilidade e ele não pode usar armas à distância.\n\nSe o personagem derrotar o inimigo que o feriu, deve então avançar para atacar o adversário mais próximo.\n\nAo final do turno do personagem, ele perde 5 de Foco. Quando seu Foco for reduzido a um ponto em que o personagem não consiga mais gastar Foco voluntariamente — ou se não houver inimigos à vista —, o estado de fúria termina automaticamente.",
+    "restriction": "",
+    "multiple": false,
+    "quantity": 1,
+    "ability": "",
+    "attack": false,
+    "formula": "{1d6,1dm,1d6}"
+  },
+  "effects": [],
+  "_id": "ROiRdTRaqmnQbpkM",
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265267,
+    "modifiedTime": 1797648265285,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!ROiRdTRaqmnQbpkM"
+}

@@ -1,0 +1,49 @@
+{
+  "name": "Continue em Movimento",
+  "type": "power",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+  "system": {
+    "description": "O personagem consegue manter os aliados em movimento sob fogo pesado.",
+    "powerSet": "Tactics",
+    "isElemental": false,
+    "prerequisites": "",
+    "action": "Reação",
+    "trigger": "Um aliado em linha de visão e ao alcance da voz fica desmoralizado ou atordoado.",
+    "duration": "Instantânea",
+    "range": "",
+    "cost": "",
+    "effect": "A condição desmoralizado ou atordoado termina.",
+    "numbered": 0,
+    "ability": "",
+    "attack": false,
+    "attackKind": "",
+    "attackTarget": "",
+    "damageType": "health",
+    "formula": "{1d6,1dm,1d6}",
+    "quantity": 1,
+    "modifiers": [],
+    "attackRange": 0,
+    "attackMultiplier": 0
+  },
+  "effects": [],
+  "_id": "TMR5qmE2Bd7x5pQ0",
+  "folder": "hzPRcRt8mY3TVm9H",
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265841,
+    "modifiedTime": 1797649940301,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!TMR5qmE2Bd7x5pQ0"
+}

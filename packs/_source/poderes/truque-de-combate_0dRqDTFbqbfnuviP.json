@@ -1,0 +1,49 @@
+{
+  "name": "Truque de Combate",
+  "type": "power",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+  "system": {
+    "description": "O personagem é cheio de truques!",
+    "powerSet": "Basic",
+    "isElemental": false,
+    "prerequisites": "Ranque 2",
+    "action": "Reação",
+    "trigger": "O personagem realiza um ataque.",
+    "duration": "Instantânea",
+    "range": "",
+    "cost": "5 de Foco",
+    "effect": "Uma vez por batalha, quando o personagem estiver atacando alvos de Ranque igual ou superior, ele rola automaticamente um 1 em seu dado Marvel, e esse dado não pode ser afetado por Problema. Se o personagem estiver atacando múltiplos alvos, todos os alvos devem ser de Ranque igual ou superior.",
+    "numbered": 0,
+    "ability": "",
+    "attack": false,
+    "attackKind": "",
+    "attackTarget": "",
+    "damageType": "health",
+    "formula": "{1d6,1dm,1d6}",
+    "quantity": 1,
+    "modifiers": [],
+    "attackRange": 0,
+    "attackMultiplier": 0
+  },
+  "effects": [],
+  "_id": "0dRqDTFbqbfnuviP",
+  "folder": "XFYYoC7MQLQCwzJn",
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265794,
+    "modifiedTime": 1797649940295,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!0dRqDTFbqbfnuviP"
+}

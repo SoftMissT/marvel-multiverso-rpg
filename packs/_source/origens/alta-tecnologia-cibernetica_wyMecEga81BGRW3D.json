@@ -1,0 +1,59 @@
+{
+  "name": "Alta Tecnologia: Cibernética",
+  "type": "origin",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/origin.svg",
+  "system": {
+    "description": "O personagem possui implantes de alta tecnologia inseridos cirurgicamente que lhe concedem poderes. Eles não podem ser removidos sem grande cuidado ou dor.\n\nSe os implantes forem óbvios, o personagem recebe a tag Aparência Extrema. Caso contrário, os implantes ficam ocultos dentro do corpo (como o revestimento do esqueleto de Wolverine com adamantium) e podem ficar visíveis apenas quando em uso (como quando Wolverine estende suas garras), se é que ficam.",
+    "examples": "Deathlok (todos eles), Dentes-de-Sabre, Soldado Invernal, Wolverine (Logan).",
+    "suggestedOccupation": "",
+    "limitation": "",
+    "tags": [
+      {
+        "name": "Extreme Appearance (common)",
+        "type": "tag",
+        "system": {}
+      }
+    ],
+    "traits": [
+      {
+        "name": "Dependência Tecnológica",
+        "type": "trait",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/trait.svg",
+        "system": {
+          "description": "O personagem depende de tecnologia para seus poderes. Quando sofrer dano que o deixaria inconsciente, ele pode, em vez disso, escolher perder todos os seus poderes relacionados a tecnologia e permanecer consciente com 1 ponto de Saúde restante.\n\nSupondo que o personagem tenha acesso a peças e ferramentas, os poderes perdidos podem ser consertados após a batalha.",
+          "restriction": "",
+          "multiple": false
+        },
+        "effects": []
+      }
+    ],
+    "powers": [],
+    "quantity": 1,
+    "ability": "",
+    "attack": false,
+    "formula": "{1d6,1dm,1d6}",
+    "suggestedTags": [],
+    "minimumRank": 0
+  },
+  "_id": "wyMecEga81BGRW3D",
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265086,
+    "modifiedTime": 1797648265102,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!wyMecEga81BGRW3D"
+}

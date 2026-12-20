@@ -1,0 +1,49 @@
+{
+  "name": "Frenesi Giratório",
+  "type": "power",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+  "system": {
+    "description": "O personagem ataca o inimigo com um tornado de golpes giratórios.",
+    "powerSet": "Melee Weapons",
+    "isElemental": false,
+    "prerequisites": "Ataques Rápidos, Ranque 2",
+    "action": "Padrão",
+    "trigger": "",
+    "duration": "Instantânea",
+    "range": "",
+    "cost": "5 de Foco",
+    "effect": "O personagem faz um teste de Agilidade e o compara contra a defesa de Agilidade de cada inimigo dentro do seu Alcance. Se um ataque for um sucesso, o inimigo sofre metade do dano normal. Em um sucesso Fantástico, o inimigo sofre dano total e é afetado pelo efeito especial da arma.",
+    "numbered": 0,
+    "ability": "agl",
+    "attack": true,
+    "attackKind": "close",
+    "attackTarget": "agl",
+    "damageType": "health",
+    "formula": "{1d6,1dm,1d6}",
+    "quantity": 1,
+    "modifiers": [],
+    "attackRange": 0,
+    "attackMultiplier": 0
+  },
+  "effects": [],
+  "_id": "o5SODHdAHGiRGbYN",
+  "folder": "oxhKXk76l7cf4qnF",
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265909,
+    "modifiedTime": 1797649940304,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!o5SODHdAHGiRGbYN"
+}

@@ -1,0 +1,317 @@
+{
+  "name": "Monstruoso: Vampiro",
+  "type": "origin",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/origin.svg",
+  "system": {
+    "description": "O personagem já foi vivo, mas foi transformado por um vampiro e ergueu-se da morte também como vampiro. Ele pode transmitir essa doença mágica às vítimas que escolher.\n\nQuando um personagem se torna vampiro, ele sobe um Ranque e recebe as tags, traços e poderes listados. Ele não ganha poderes ou traços adicionais com esse aumento de Ranque, mas ganha 5 pontos de atributo e adiciona +1 ao seu multiplicador de dano. Se tiver a tag Heroico, também adiciona 1 ao seu Karma.",
+    "examples": "Barão Sangue, Drácula, Blade (meio-vampiro).",
+    "suggestedOccupation": "",
+    "limitation": "A menos que o personagem tenha outra origem, ele não pode escolher outros poderes.",
+    "tags": [
+      {
+        "name": "Alternate Forms: Bat/Mist/Wolf",
+        "type": "tag",
+        "system": {}
+      },
+      {
+        "name": "Falecido",
+        "type": "tag",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/tags.svg",
+        "system": {
+          "description": "O personagem está tecnicamente morto — embora presumivelmente ainda consiga interagir com o resto do mundo de alguma forma. Ele pode ser um vampiro, um fantasma, um zumbi ou até mesmo um cérebro flutuando em um frasco.",
+          "restriction": "",
+          "rarity": "",
+          "multiple": false
+        }
+      },
+      {
+        "name": "Sem Reflexo",
+        "type": "tag",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/tags.svg",
+        "system": {
+          "description": "O personagem não projeta reflexo e sua imagem não pode ser capturada por câmeras.",
+          "restriction": "",
+          "rarity": "",
+          "multiple": false
+        }
+      }
+    ],
+    "traits": [
+      {
+        "name": "Anátema: Garlic/Holy Symbols (including Holy Water)/Sunshine",
+        "type": "trait",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/trait.svg",
+        "system": {
+          "description": "O personagem sofre dano direto quando exposto a uma substância específica. Ele não pode entrar voluntariamente no mesmo espaço que ela. Se for tocado por ela, sofre instantaneamente o dano de uma rolagem de ataque de Ranque 3 que obtém sucesso automático. Isso continua a cada turno até que seja separado da substância, morto ou destruído.\n\nO dano causado por Anátema ignora toda Redução de Dano que o personagem possua e não pode ser curado pelo seu Fator de Cura.",
+          "restriction": "",
+          "multiple": false
+        },
+        "effects": []
+      },
+      {
+        "name": "Sanguinário",
+        "type": "trait",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/trait.svg",
+        "system": {
+          "description": "O personagem gosta de ferir pessoas — até mesmo matá-las. Depois de deixar alguém inconsciente, ele deve fazer um teste Desafiador de Ego para evitar continuar atacando até que a vítima esteja morta.\n\nUm personagem com este traço não pode escolher a tag Heroico.",
+          "restriction": "",
+          "multiple": false
+        },
+        "effects": []
+      },
+      {
+        "name": "Monstro",
+        "type": "trait",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/trait.svg",
+        "system": {
+          "description": "O personagem é algum tipo de monstro, frequentemente de um tipo falado em lendas. Ele tem Vantagem sempre que tentar intimidar alguém.",
+          "restriction": "",
+          "multiple": false
+        },
+        "effects": []
+      },
+      {
+        "name": "Weaknesses: Silver/Wood",
+        "type": "trait",
+        "system": {}
+      }
+    ],
+    "powers": [
+      {
+        "name": "Comunicação Animal: Bats/Rodents",
+        "type": "power",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+        "system": {
+          "description": "O personagem consegue se comunicar com um tipo de animal.",
+          "powerSet": "Telepathy",
+          "isElemental": false,
+          "prerequisites": "",
+          "action": "Padrão",
+          "trigger": "",
+          "duration": "Concentração",
+          "range": "",
+          "cost": "",
+          "effect": "O personagem consegue se comunicar telepaticamente com uma ordem taxonômica de animais, como aves, mamíferos, peixes, anfíbios e assim por diante. Ele pode chamá-los em grupo a até 500 espaços por Ranque de distância e pode se comunicar especificamente com aqueles que já encontrou ou ao menos viu.\n\nNão é possível trocar para outra ordem taxonômica, mas o personagem pode escolher este poder várias vezes se desejar.\n\nA comunicação com os animais pode ser verbal, visual ou até mais complexa, como transmitir informações de localização. Não há limite de distância para a comunicação, desde que o personagem e os animais estejam na mesma dimensão.\n\nAnimais amigáveis costumam fazer tudo o que o personagem pedir, desde que não os coloque em perigo — e podem até arriscar isso por quem consideram um amigo. Animais hostis simplesmente ignoram tais pedidos, o que os torna uma péssima escolha para comunicação.",
+          "numbered": 0,
+          "ability": "",
+          "attack": false,
+          "attackKind": "",
+          "attackTarget": "",
+          "damageType": "health",
+          "formula": "{1d6,1dm,1d6}"
+        },
+        "effects": []
+      },
+      {
+        "name": "Comando",
+        "type": "power",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+        "system": {
+          "description": "O personagem força alguém a cumprir uma ordem.",
+          "powerSet": "Telepathy",
+          "isElemental": false,
+          "prerequisites": "Elo Telepático, Ranque 2",
+          "action": "Padrão",
+          "trigger": "",
+          "duration": "1 rodada",
+          "range": "",
+          "cost": "5 de Foco",
+          "effect": "O personagem dá uma ordem a um alvo com quem tenha estabelecido um Elo Telepático. O personagem faz um teste de Lógica contra a defesa de Lógica do alvo. Em um sucesso, o alvo obedece à ordem. Em um sucesso Fantástico, o personagem recebe uma Vantagem na próxima vez que usar este poder contra esse mesmo alvo.\n\nO comando deve ser algo que possa ser concluído em uma única ação. Se envolver ferir alguém, o personagem tem Problema no teste. Se fizer com que o alvo fira a si mesmo, o personagem tem Problema duplo no teste.",
+          "numbered": 0,
+          "ability": "log",
+          "attack": true,
+          "attackKind": "ranged",
+          "attackTarget": "log",
+          "damageType": "health",
+          "formula": "{1d6,1dm,1d6}"
+        },
+        "effects": []
+      },
+      {
+        "name": "Fator de Cura",
+        "type": "power",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+        "system": {
+          "description": "O personagem se cura incrivelmente rápido.",
+          "powerSet": "Basic",
+          "isElemental": false,
+          "prerequisites": "",
+          "action": "",
+          "trigger": "",
+          "duration": "Permanente",
+          "range": "",
+          "cost": "",
+          "effect": "Ao final do turno do personagem, ele recupera Saúde igual à sua Resiliência. (Isso também funciona fora de combate, levando-o rapidamente de volta à Saúde total.)",
+          "numbered": 0,
+          "ability": "",
+          "attack": false,
+          "attackKind": "",
+          "attackTarget": "",
+          "damageType": "health",
+          "formula": "{1d6,1dm,1d6}"
+        },
+        "effects": []
+      },
+      {
+        "name": "Drenar Vida",
+        "type": "power",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+        "system": {
+          "description": "O personagem consome a força vital de outra pessoa.",
+          "powerSet": "Magic",
+          "isElemental": false,
+          "prerequisites": "Ranque 2",
+          "action": "Reação",
+          "trigger": "O alvo está agarrado.",
+          "duration": "Instantânea",
+          "range": "",
+          "cost": "5 de Foco",
+          "effect": "O personagem faz um ataque de Ego contra a defesa de Resiliência do alvo. Se tiver sucesso, o alvo sofre dano normal de Saúde e o personagem cura metade desse valor em Saúde para si mesmo. Em um sucesso Fantástico, o personagem cura o dano total de Saúde em vez da metade.",
+          "numbered": 0,
+          "ability": "",
+          "attack": false,
+          "attackKind": "",
+          "attackTarget": "res",
+          "damageType": "health",
+          "formula": "{1d6,1dm,1d6}"
+        },
+        "effects": []
+      },
+      {
+        "name": "Força Poderosa 1",
+        "type": "power",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+        "system": {
+          "description": "O personagem é sobre-humanamente forte.",
+          "powerSet": "Basic",
+          "isElemental": false,
+          "prerequisites": "",
+          "action": "",
+          "trigger": "",
+          "duration": "Permanente",
+          "range": "",
+          "cost": "",
+          "effect": "Considere o personagem um tamanho maior para erguer, carregar, balançar e arremessar coisas. Ele também adiciona +1 ao seu Multiplicador de Dano de Corpo a Corpo e recebe um bônus de +1 em testes de Corpo a Corpo que não sejam ataques.",
+          "numbered": 1,
+          "ability": "",
+          "attack": false,
+          "attackKind": "",
+          "attackTarget": "",
+          "damageType": "health",
+          "formula": "{1d6,1dm,1d6}"
+        },
+        "effects": [
+          {
+            "name": "Força Poderosa 1",
+            "icon": "icons/svg/aura.svg",
+            "disabled": false,
+            "transfer": true,
+            "changes": [
+              {
+                "key": "system.abilities.mle.damageMultiplier",
+                "mode": 4,
+                "value": "1"
+              },
+              {
+                "key": "system.abilities.mle.noncom",
+                "mode": 4,
+                "value": "1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Robusto 2",
+        "type": "power",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+        "system": {
+          "description": "O personagem é protegido como se fosse feito de aço.",
+          "powerSet": "Basic",
+          "isElemental": false,
+          "prerequisites": "Robusto 1, Ranque 2",
+          "action": "",
+          "trigger": "",
+          "duration": "Permanente",
+          "range": "",
+          "cost": "",
+          "effect": "O personagem recebe Redução de Dano de Saúde 2.",
+          "numbered": 2,
+          "ability": "",
+          "attack": false,
+          "attackKind": "",
+          "attackTarget": "",
+          "damageType": "health",
+          "formula": "{1d6,1dm,1d6}"
+        },
+        "effects": [
+          {
+            "name": "Robusto 2",
+            "icon": "icons/svg/aura.svg",
+            "disabled": false,
+            "transfer": true,
+            "changes": [
+              {
+                "key": "system.healthDamageReduction",
+                "mode": 4,
+                "value": "2"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Elo Telepático",
+        "type": "power",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+        "system": {
+          "description": "O personagem pode conversar telepaticamente com outra pessoa.",
+          "powerSet": "Telepathy",
+          "isElemental": false,
+          "prerequisites": "",
+          "action": "Padrão",
+          "trigger": "",
+          "duration": "Concentração",
+          "range": "",
+          "cost": "",
+          "effect": "O personagem pode se comunicar telepaticamente com uma pessoa por vez, e precisa já ter conhecido ou visto a outra pessoa antes. A comunicação pode ser verbal, visual ou até mais complexa, como transmitir informações de localização. Não há limite para a distância da comunicação, contanto que o personagem e o alvo estejam na mesma dimensão.\n\nSe a outra pessoa não quiser conversar com o personagem, o alvo pode bloqueá-lo automaticamente. Para forçar um elo telepático, o personagem pode fazer um teste de Lógica contra a defesa de Vigilância do alvo. Em uma falha, o personagem não pode tentar se comunicar com o alvo dessa maneira pelo resto do dia. Em um sucesso, o personagem pode se comunicar com o alvo por uma rodada. Em um sucesso Fantástico, o alvo não consegue bloquear o personagem pelo resto do dia.",
+          "numbered": 0,
+          "ability": "log",
+          "attack": true,
+          "attackKind": "ranged",
+          "attackTarget": "vig",
+          "damageType": "health",
+          "formula": "{1d6,1dm,1d6}"
+        },
+        "effects": []
+      }
+    ],
+    "quantity": 1,
+    "ability": "",
+    "attack": false,
+    "formula": "{1d6,1dm,1d6}",
+    "suggestedTags": [],
+    "minimumRank": 0
+  },
+  "_id": "VMnyJVQa6Amk4uXJ",
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265091,
+    "modifiedTime": 1797648265104,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!VMnyJVQa6Amk4uXJ"
+}

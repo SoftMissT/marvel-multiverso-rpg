@@ -1,0 +1,49 @@
+{
+  "name": "Hex Poderoso",
+  "type": "power",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+  "system": {
+    "description": "O personagem simula outro poder com sua magia.",
+    "powerSet": "Magic",
+    "isElemental": false,
+    "prerequisites": "Caótico, Ranque 2",
+    "action": "Padrão",
+    "trigger": "",
+    "duration": "Variável",
+    "range": "",
+    "cost": "5 ou mais de Foco",
+    "effect": "O personagem lança um hex que lhe permite usar qualquer outro poder cujo Ranque possua para utilizar, mesmo que normalmente não cumpra os outros pré-requisitos do poder. Ele deve pagar qual for o custo normal de Foco daquele poder, mais 5 de Foco.\n\nSe a duração do poder usado for Permanente, ela passa a ser Concentração para o personagem. Se o poder for um poder Permanente numerado (como Força Poderosa 3), o custo de Foco passa a ser 5 vezes esse número. (Força Poderosa 3 custaria 15 de Foco.)",
+    "numbered": 0,
+    "ability": "",
+    "attack": false,
+    "attackKind": "",
+    "attackTarget": "",
+    "damageType": "health",
+    "formula": "{1d6,1dm,1d6}",
+    "quantity": 1,
+    "modifiers": [],
+    "attackRange": 0,
+    "attackMultiplier": 0
+  },
+  "effects": [],
+  "_id": "PJgUY8cXhZN0eqe7",
+  "folder": "wCDOY8zwDU4tKXQg",
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265862,
+    "modifiedTime": 1797649940300,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!PJgUY8cXhZN0eqe7"
+}

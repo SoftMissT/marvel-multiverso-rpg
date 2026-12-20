@@ -1,0 +1,36 @@
+{
+  "name": "Forma Alternativa",
+  "type": "tag",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/tags.svg",
+  "system": {
+    "description": "O personagem pode mudar de sua forma humana normal para outra forma e voltar. Enquanto estiver em qualquer uma das formas, o personagem só pode acessar poderes atribuídos àquela forma. Na maioria dos casos, isso significa que o personagem só pode usar poderes quando está em sua forma alternativa. Esta tag se aplica a personagens que alternam de uma forma humanoide para outra, como Colossus, Emma Frost e muitos dos Hulks. Também se aplica a personagens que possuem formas inumanas, como lobisomens e vampiros.",
+    "restriction": "",
+    "rarity": "",
+    "multiple": false,
+    "quantity": 1,
+    "ability": "",
+    "attack": false,
+    "formula": "{1d6,1dm,1d6}"
+  },
+  "_id": "99AM9gWAz0xSjZZG",
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265370,
+    "modifiedTime": 1797648265384,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!99AM9gWAz0xSjZZG"
+}

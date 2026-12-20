@@ -1,0 +1,526 @@
+{
+  "name": "Soldado Tático",
+  "type": "npc",
+  "folder": "8wM5hj2lW6wjbbMC",
+  "system": {
+    "sheetColor": "#475569",
+    "attributes": {
+      "rank": {
+        "value": 2
+      },
+      "init": {
+        "value": 0,
+        "edge": false,
+        "trouble": false
+      }
+    },
+    "abilities": {
+      "mle": {
+        "value": 2,
+        "defense": 0,
+        "noncom": 0,
+        "edge": false,
+        "damageMultiplier": 0,
+        "label": ""
+      },
+      "agl": {
+        "value": 3,
+        "defense": 0,
+        "noncom": 0,
+        "edge": false,
+        "damageMultiplier": 0,
+        "label": ""
+      },
+      "res": {
+        "value": 2,
+        "defense": 0,
+        "noncom": 0,
+        "edge": false,
+        "damageMultiplier": 0,
+        "label": ""
+      },
+      "vig": {
+        "value": 2,
+        "defense": 0,
+        "noncom": 0,
+        "edge": false,
+        "damageMultiplier": 0,
+        "label": ""
+      },
+      "ego": {
+        "value": 1,
+        "defense": 0,
+        "noncom": 0,
+        "edge": false,
+        "damageMultiplier": 0,
+        "label": ""
+      },
+      "log": {
+        "value": 0,
+        "defense": 0,
+        "noncom": 0,
+        "edge": false,
+        "damageMultiplier": 0,
+        "label": ""
+      }
+    },
+    "health": {
+      "value": 60,
+      "max": 60
+    },
+    "focus": {
+      "value": 60,
+      "max": 60
+    },
+    "karma": {
+      "value": 1,
+      "max": 2
+    },
+    "history": "<p><strong>Tática:</strong> Foco em fogo de supressão com Rifle e Granada de Fragmentação em grupos de heróis.</p>",
+    "healthDamageReduction": 0,
+    "focusDamageReduction": 0,
+    "codename": "",
+    "realname": "",
+    "height": "",
+    "weight": "",
+    "gender": "",
+    "eyes": "",
+    "hair": "",
+    "size": "average",
+    "distinguishingFeatures": "",
+    "teams": "",
+    "personality": "",
+    "actorSizes": {
+      "microscopic": {
+        "label": "MARVEL_MULTIVERSE.Size.Microscopic"
+      },
+      "miniature": {
+        "label": "MARVEL_MULTIVERSE.Size.Miniature"
+      },
+      "tiny": {
+        "label": "MARVEL_MULTIVERSE.Size.Tiny"
+      },
+      "little": {
+        "label": "MARVEL_MULTIVERSE.Size.Little"
+      },
+      "small": {
+        "label": "MARVEL_MULTIVERSE.Size.Small"
+      },
+      "average": {
+        "label": "MARVEL_MULTIVERSE.Size.Average"
+      },
+      "big": {
+        "label": "MARVEL_MULTIVERSE.Size.Big"
+      },
+      "huge": {
+        "label": "MARVEL_MULTIVERSE.Size.Huge"
+      },
+      "gigantic": {
+        "label": "MARVEL_MULTIVERSE.Size.Gigantic"
+      },
+      "titanic": {
+        "label": "MARVEL_MULTIVERSE.Size.Titanic"
+      },
+      "gargantuan": {
+        "label": "MARVEL_MULTIVERSE.Size.Gargantuan"
+      }
+    },
+    "movement": {
+      "run": {
+        "label": "MARVEL_MULTIVERSE.Movement.Run",
+        "value": 5,
+        "noncom": 5,
+        "active": true,
+        "rankMode": ""
+      },
+      "climb": {
+        "label": "MARVEL_MULTIVERSE.Movement.Climb",
+        "value": 5,
+        "noncom": 5,
+        "active": true,
+        "rankMode": ""
+      },
+      "swim": {
+        "label": "MARVEL_MULTIVERSE.Movement.Swim",
+        "value": 5,
+        "noncom": 5,
+        "active": true,
+        "rankMode": ""
+      },
+      "jump": {
+        "label": "MARVEL_MULTIVERSE.Movement.Jump",
+        "value": 5,
+        "noncom": 5,
+        "active": true,
+        "rankMode": ""
+      },
+      "flight": {
+        "label": "MARVEL_MULTIVERSE.Movement.Flight",
+        "value": 5,
+        "noncom": 5,
+        "active": false,
+        "rankMode": ""
+      },
+      "glide": {
+        "label": "MARVEL_MULTIVERSE.Movement.Glide",
+        "value": 5,
+        "noncom": 5,
+        "active": false,
+        "rankMode": ""
+      },
+      "swingline": {
+        "label": "MARVEL_MULTIVERSE.Movement.Swingline",
+        "value": 5,
+        "noncom": 5,
+        "active": false,
+        "rankMode": ""
+      },
+      "levitation": {
+        "label": "MARVEL_MULTIVERSE.Movement.Levitation",
+        "value": 5,
+        "noncom": 5,
+        "active": false,
+        "rankMode": ""
+      }
+    },
+    "base": "",
+    "occupations": [],
+    "weapons": [],
+    "origins": [],
+    "gear": [],
+    "tags": [],
+    "traits": [],
+    "powers": {
+      "basic": [],
+      "elementalControl": [],
+      "healing": [],
+      "illusion": [],
+      "luck": [],
+      "magic": [],
+      "martialArts": [],
+      "meleeWeapons": [],
+      "narrative": [],
+      "omniversalTravel": [],
+      "phasing": [],
+      "plasticity": [],
+      "powerControl": [],
+      "rangedWeapons": [],
+      "resize": [],
+      "shieldBearer": [],
+      "sixthSense": [],
+      "spiderPowers": [],
+      "superSpeed": [],
+      "superStrength": [],
+      "tactics": [],
+      "telekinesis": [],
+      "telepathy": [],
+      "teleportation": [],
+      "translation": [],
+      "weatherControl": []
+    },
+    "reach": 1,
+    "defaultElement": ""
+  },
+  "items": [
+    {
+      "name": "Rifle",
+      "type": "weapon",
+      "img": "systems/marvel-multiverso-rpg/assets/icons/weapons.svg",
+      "system": {
+        "description": "<p><strong>Regra adicional (p. 36):</strong> Ataques com esta arma contra alvos a 5 espaços ou menos têm Problema.</p>",
+        "kind": "ranged",
+        "attackKind": "ranged",
+        "range": "20 espaços",
+        "ability": "agl",
+        "attack": true,
+        "attackTarget": "agl",
+        "damageMultiplierBonus": "+1",
+        "damageType": "health",
+        "formula": "{1d6,1dm,1d6}",
+        "quantity": 1,
+        "equipped": false,
+        "attackRange": 0,
+        "attackMultiplier": 0,
+        "rule": "Ataques com esta arma contra alvos a 5 espaços ou menos têm Problema."
+      },
+      "effects": [],
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "z8UthNVuyfkKa7y6": 3
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "marvel-multiverso-rpg",
+        "systemVersion": "0.0.4",
+        "createdTime": 1797650115916,
+        "modifiedTime": 1797650115916,
+        "lastModifiedBy": "z8UthNVuyfkKa7y6",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_id": "AvFMOLL5On75vGsq",
+      "folder": null,
+      "_key": "!actors.items!je11R7F66vKnmHgX.AvFMOLL5On75vGsq"
+    },
+    {
+      "name": "Granada de Fragmentação",
+      "type": "weapon",
+      "img": "systems/marvel-multiverso-rpg/assets/icons/weapons.svg",
+      "system": {
+        "description": "<p><strong>Regra adicional (p. 36):</strong> Afeta todos a até 2 espaços de onde cair (com linha de visão da granada). Escolha um espaço e faça um teste Desafiador de Agilidade; se falhar, role 1d6 para saber a quantos espaços do alvo ela cai (direção a critério do Narrador). Compare o resultado com a defesa de Agilidade de cada personagem atingível. A granada usa o próprio multiplicador de dano (×2) no lugar do multiplicador do atacante. Em sucesso Fantástico, causa o dobro (×4) no personagem do espaço onde caiu e dano regular nos demais.</p>",
+        "kind": "ranged",
+        "attackKind": "ranged",
+        "range": "10 espaços",
+        "ability": "agl",
+        "attack": true,
+        "attackTarget": "agl",
+        "damageMultiplierBonus": "×2",
+        "damageType": "health",
+        "formula": "{1d6,1dm,1d6}",
+        "quantity": 1,
+        "equipped": false,
+        "attackRange": 0,
+        "attackMultiplier": 0,
+        "rule": "Afeta todos a até 2 espaços de onde cair (com linha de visão da granada). Escolha um espaço e faça um teste Desafiador de Agilidade; se falhar, role 1d6 para saber a quantos espaços do alvo ela cai (direção a critério do Narrador). Compare o resultado com a defesa de Agilidade de cada personagem atingível. A granada usa o próprio multiplicador de dano (×2) no lugar do multiplicador do atacante. Em sucesso Fantástico, causa o dobro (×4) no personagem do espaço onde caiu e dano regular nos demais."
+      },
+      "effects": [],
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "z8UthNVuyfkKa7y6": 3
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "marvel-multiverso-rpg",
+        "systemVersion": "0.0.4",
+        "createdTime": 1797650115916,
+        "modifiedTime": 1797650115916,
+        "lastModifiedBy": "z8UthNVuyfkKa7y6",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_id": "zPSAdmUQIlUpz5FG",
+      "folder": null,
+      "_key": "!actors.items!je11R7F66vKnmHgX.zPSAdmUQIlUpz5FG"
+    },
+    {
+      "name": "Precisão 1",
+      "type": "power",
+      "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+      "system": {
+        "description": "O personagem é um ás com ataques à distância.",
+        "powerSet": "Basic",
+        "isElemental": false,
+        "prerequisites": "",
+        "action": "",
+        "trigger": "",
+        "duration": "Permanente",
+        "range": "",
+        "cost": "",
+        "effect": "O personagem adiciona +1 ao seu Multiplicador de Dano de Agilidade e recebe um bônus de +1 em testes de Agilidade que não sejam ataques.",
+        "numbered": 1,
+        "ability": "",
+        "attack": false,
+        "attackKind": "",
+        "attackTarget": "",
+        "damageType": "health",
+        "formula": "{1d6,1dm,1d6}",
+        "quantity": 1,
+        "modifiers": [],
+        "attackRange": 0,
+        "attackMultiplier": 0
+      },
+      "effects": [
+        {
+          "name": "Precisão 1",
+          "disabled": false,
+          "transfer": true,
+          "system": {
+            "changes": [
+              {
+                "key": "system.abilities.agl.damageMultiplier",
+                "value": 1,
+                "type": "upgrade",
+                "phase": "initial"
+              },
+              {
+                "key": "system.abilities.agl.noncom",
+                "value": 1,
+                "type": "upgrade",
+                "phase": "initial"
+              }
+            ]
+          },
+          "_id": "U5i9DT7gpswUGqcb",
+          "img": "icons/svg/aura.svg",
+          "type": "base",
+          "start": null,
+          "duration": {
+            "value": null,
+            "units": "seconds",
+            "expiry": null,
+            "expired": false
+          },
+          "description": "",
+          "origin": null,
+          "tint": "#ffffff",
+          "statuses": [],
+          "showIcon": 1,
+          "folder": null,
+          "sort": 0,
+          "flags": {},
+          "_stats": {
+            "coreVersion": "14.367",
+            "systemId": "marvel-multiverso-rpg",
+            "systemVersion": "0.0.4",
+            "createdTime": 1797650115916,
+            "modifiedTime": 1797650115916,
+            "lastModifiedBy": "z8UthNVuyfkKa7y6",
+            "compendiumSource": null,
+            "duplicateSource": null,
+            "exportSource": null
+          },
+          "_key": "!actors.items.effects!je11R7F66vKnmHgX.mwtVYsdEHcKWuGez.U5i9DT7gpswUGqcb"
+        }
+      ],
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "z8UthNVuyfkKa7y6": 3
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "marvel-multiverso-rpg",
+        "systemVersion": "0.0.4",
+        "createdTime": 1797650115916,
+        "modifiedTime": 1797650115916,
+        "lastModifiedBy": "z8UthNVuyfkKa7y6",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_id": "mwtVYsdEHcKWuGez",
+      "folder": null,
+      "_key": "!actors.items!je11R7F66vKnmHgX.mwtVYsdEHcKWuGez"
+    }
+  ],
+  "_id": "je11R7F66vKnmHgX",
+  "img": "icons/svg/mystery-man.svg",
+  "prototypeToken": {
+    "name": "Soldado Tático",
+    "displayName": 0,
+    "actorLink": false,
+    "width": 1,
+    "height": 1,
+    "depth": 1,
+    "texture": {
+      "src": "icons/svg/mystery-man.svg",
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "fit": "contain",
+      "scaleX": 1,
+      "scaleY": 1,
+      "tint": "#ffffff",
+      "alphaThreshold": 0.75
+    },
+    "lockRotation": false,
+    "rotation": 0,
+    "alpha": 1,
+    "disposition": -1,
+    "displayBars": 0,
+    "bar1": {
+      "attribute": "health"
+    },
+    "bar2": {
+      "attribute": "focus"
+    },
+    "light": {
+      "negative": false,
+      "priority": 0,
+      "alpha": 0.5,
+      "angle": 360,
+      "bright": 0,
+      "color": null,
+      "coloration": 1,
+      "dim": 0,
+      "attenuation": 0.5,
+      "luminosity": 0.5,
+      "saturation": 0,
+      "contrast": 0,
+      "shadows": 0,
+      "animation": {
+        "type": null,
+        "speed": 5,
+        "intensity": 5,
+        "reverse": false
+      },
+      "darkness": {
+        "min": 0,
+        "max": 1
+      }
+    },
+    "sight": {
+      "enabled": false,
+      "range": 0,
+      "angle": 360,
+      "visionMode": "basic",
+      "color": null,
+      "attenuation": 0.1,
+      "brightness": 0,
+      "saturation": 0,
+      "contrast": 0
+    },
+    "detectionModes": {},
+    "occludable": {
+      "radius": 0
+    },
+    "ring": {
+      "enabled": false,
+      "colors": {
+        "ring": null,
+        "background": null
+      },
+      "effects": 1,
+      "subject": {
+        "scale": 1,
+        "texture": null
+      }
+    },
+    "turnMarker": {
+      "mode": 1,
+      "animation": null,
+      "src": null,
+      "disposition": false
+    },
+    "movementAction": null,
+    "flags": {},
+    "randomImg": false,
+    "appendNumber": false,
+    "prependAdjective": false
+  },
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.4",
+    "createdTime": 1797650115916,
+    "modifiedTime": 1797650115926,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!actors!je11R7F66vKnmHgX"
+}

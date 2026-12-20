@@ -1,0 +1,95 @@
+{
+  "name": "Alcance Estendido 1",
+  "type": "power",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+  "system": {
+    "description": "O alcance do personagem aumenta.",
+    "powerSet": "Plasticity",
+    "isElemental": false,
+    "prerequisites": "",
+    "action": "",
+    "trigger": "",
+    "duration": "Permanente",
+    "range": "",
+    "cost": "",
+    "effect": "O alcance do personagem quadruplica.",
+    "numbered": 1,
+    "ability": "",
+    "attack": false,
+    "attackKind": "",
+    "attackTarget": "",
+    "damageType": "health",
+    "formula": "{1d6,1dm,1d6}",
+    "quantity": 1,
+    "modifiers": [],
+    "attackRange": 0,
+    "attackMultiplier": 0
+  },
+  "effects": [
+    {
+      "name": "Alcance Estendido 1",
+      "img": "icons/svg/aura.svg",
+      "disabled": false,
+      "transfer": true,
+      "system": {
+        "changes": [
+          {
+            "key": "system.reach",
+            "value": 4,
+            "type": "upgrade",
+            "phase": "initial"
+          }
+        ]
+      },
+      "_id": "T17CUsuvkbo8IuTu",
+      "type": "base",
+      "start": null,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "statuses": [],
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "marvel-multiverso-rpg",
+        "systemVersion": "0.0.4",
+        "createdTime": 1797652421504,
+        "modifiedTime": 1797652421504,
+        "lastModifiedBy": "z8UthNVuyfkKa7y6",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!items.effects!V1xrtDbc6dpPdPXm.T17CUsuvkbo8IuTu"
+    }
+  ],
+  "_id": "V1xrtDbc6dpPdPXm",
+  "folder": "aAk6HImLslHbXDZE",
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265815,
+    "modifiedTime": 1797649940301,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!V1xrtDbc6dpPdPXm"
+}

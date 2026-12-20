@@ -1,0 +1,35 @@
+{
+  "name": "Investigação",
+  "type": "trait",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/trait.svg",
+  "system": {
+    "description": "O personagem é um investigador especialista. Ele tem Vantagem em testes de Vigilância para localizar pistas e em testes de Lógica relacionados a interpretar pistas. Se tiver acesso a um laboratório forense no momento, ganha uma segunda Vantagem nesses testes.",
+    "restriction": "",
+    "multiple": false,
+    "quantity": 1,
+    "ability": "",
+    "attack": false,
+    "formula": "{1d6,1dm,1d6}"
+  },
+  "effects": [],
+  "_id": "7q3ROFAniyTr2zB5",
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265277,
+    "modifiedTime": 1797648265290,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!7q3ROFAniyTr2zB5"
+}

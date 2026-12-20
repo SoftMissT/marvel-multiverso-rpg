@@ -1,0 +1,49 @@
+{
+  "name": "Reagrupar Comigo",
+  "type": "power",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+  "system": {
+    "description": "O personagem reúne seus amigos ao seu redor.",
+    "powerSet": "Tactics",
+    "isElemental": false,
+    "prerequisites": "De Pé!, Ranque 3",
+    "action": "Padrão",
+    "trigger": "",
+    "duration": "Instantânea",
+    "range": "",
+    "cost": "10 de Foco",
+    "effect": "Quaisquer aliados ao alcance da voz podem ser afetados, até um número igual à Vigilância do personagem. Cada aliado afetado pode se mover em direção ao personagem com metade do deslocamento. Se estiver dentro do alcance do personagem ao final desse movimento, recupera Foco perdido igual a 5 vezes o Ranque do personagem. O personagem pode usar este poder uma vez por batalha.",
+    "numbered": 0,
+    "ability": "",
+    "attack": false,
+    "attackKind": "",
+    "attackTarget": "",
+    "damageType": "health",
+    "formula": "{1d6,1dm,1d6}",
+    "quantity": 1,
+    "modifiers": [],
+    "attackRange": 0,
+    "attackMultiplier": 0
+  },
+  "effects": [],
+  "_id": "gdEtEv3dYLs8zcwH",
+  "folder": "hzPRcRt8mY3TVm9H",
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265864,
+    "modifiedTime": 1797649940303,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!gdEtEv3dYLs8zcwH"
+}

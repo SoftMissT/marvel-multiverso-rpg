@@ -1,0 +1,59 @@
+{
+  "name": "Alta Tecnologia: Traje de Batalha",
+  "type": "origin",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/origin.svg",
+  "system": {
+    "description": "O personagem veste um traje de alta tecnologia que lhe concede poderes. Quando o traje de batalha é removido, o personagem deixa de ter acesso aos poderes que ele confere. Por baixo dele, é totalmente — ou ao menos em grande parte — normal.\n\nA maioria dos personagens com esta origem possui a tag Aparência Extrema enquanto veste seu traje de batalha.",
+    "examples": "Homem de Ferro (Tony Stark), Coração de Ferro, Máquina de Combate.",
+    "suggestedOccupation": "",
+    "limitation": "",
+    "tags": [
+      {
+        "name": "Extreme Appearance (common when in Battle Suit)",
+        "type": "tag",
+        "system": {}
+      }
+    ],
+    "traits": [
+      {
+        "name": "Dependência Tecnológica",
+        "type": "trait",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/trait.svg",
+        "system": {
+          "description": "O personagem depende de tecnologia para seus poderes. Quando sofrer dano que o deixaria inconsciente, ele pode, em vez disso, escolher perder todos os seus poderes relacionados a tecnologia e permanecer consciente com 1 ponto de Saúde restante.\n\nSupondo que o personagem tenha acesso a peças e ferramentas, os poderes perdidos podem ser consertados após a batalha.",
+          "restriction": "",
+          "multiple": false
+        },
+        "effects": []
+      }
+    ],
+    "powers": [],
+    "quantity": 1,
+    "ability": "",
+    "attack": false,
+    "formula": "{1d6,1dm,1d6}",
+    "suggestedTags": [],
+    "minimumRank": 0
+  },
+  "_id": "2NrXxAogRWKfsgp3",
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265085,
+    "modifiedTime": 1797648265102,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!2NrXxAogRWKfsgp3"
+}

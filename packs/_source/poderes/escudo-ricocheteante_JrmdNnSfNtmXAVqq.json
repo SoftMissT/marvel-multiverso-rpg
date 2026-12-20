@@ -1,0 +1,49 @@
+{
+  "name": "Escudo Ricocheteante",
+  "type": "power",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+  "system": {
+    "description": "O personagem faz seu escudo ricochetear de alvo em alvo.",
+    "powerSet": "Shield Bearer",
+    "isElemental": false,
+    "prerequisites": "Golpe de Escudo Arremessado, Ranque 3",
+    "action": "Padrão",
+    "trigger": "",
+    "duration": "Instantânea",
+    "range": "10 espaços vezes o Ranque do personagem",
+    "cost": "10 de Foco",
+    "effect": "O personagem faz um ataque à distância contra um alvo. Se o ataque for um sucesso, o alvo sofre dano normal. Em um sucesso Fantástico, o alvo também é derrubado e o personagem pode fazer um ataque extra contra outro alvo, somando a distância adicional entre os dois alvos à nova rolagem de ataque. Isso pode ser repetido até que um ataque não seja um sucesso Fantástico.\n\nQuando os ataques terminarem, o escudo ricocheteia de volta para o personagem.",
+    "numbered": 0,
+    "ability": "agl",
+    "attack": true,
+    "attackKind": "ranged",
+    "attackTarget": "agl",
+    "damageType": "health",
+    "formula": "{1d6,1dm,1d6}",
+    "quantity": 1,
+    "modifiers": [],
+    "attackRange": 0,
+    "attackMultiplier": 0
+  },
+  "effects": [],
+  "_id": "JrmdNnSfNtmXAVqq",
+  "folder": "lIXHjrw5PFrHvjJ9",
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265868,
+    "modifiedTime": 1797649940299,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!JrmdNnSfNtmXAVqq"
+}

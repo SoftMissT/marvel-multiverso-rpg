@@ -1,0 +1,49 @@
+{
+  "name": "Manto Mental",
+  "type": "power",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+  "system": {
+    "description": "O personagem faz as pessoas acreditarem que ele não está ali.",
+    "powerSet": "Telepathy",
+    "isElemental": false,
+    "prerequisites": "Elo Telepático, Ranque 2",
+    "action": "Padrão",
+    "trigger": "",
+    "duration": "Concentração",
+    "range": "",
+    "cost": "5 de Foco",
+    "effect": "O personagem usa uma miragem para bloquear sua presença das mentes de pessoas a até 20 espaços por Ranque. Câmeras (por exemplo) ainda podem gravá-lo, mas quando as pessoas olham na direção do personagem, não veem nada ali.\n\nO número-alvo para qualquer pessoa que tente detectar o personagem é a defesa de Lógica dele.",
+    "numbered": 0,
+    "ability": "",
+    "attack": false,
+    "attackKind": "",
+    "attackTarget": "",
+    "damageType": "health",
+    "formula": "{1d6,1dm,1d6}",
+    "quantity": 1,
+    "modifiers": [],
+    "attackRange": 0,
+    "attackMultiplier": 0
+  },
+  "effects": [],
+  "_id": "bx55FeboaAVWzKQx",
+  "folder": "kSPEyQzSHMfxzgvk",
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265792,
+    "modifiedTime": 1797649940303,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!bx55FeboaAVWzKQx"
+}

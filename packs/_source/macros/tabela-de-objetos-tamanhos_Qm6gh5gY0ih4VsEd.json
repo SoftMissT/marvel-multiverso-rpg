@@ -1,0 +1,28 @@
+{
+  "name": "Tabela de Objetos & Tamanhos",
+  "type": "script",
+  "img": "icons/svg/book.svg",
+  "command": "game.MarvelMultiverse.openObjectsTable();",
+  "_id": "Qm6gh5gY0ih4VsEd",
+  "author": "z8UthNVuyfkKa7y6",
+  "scope": "global",
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.4",
+    "createdTime": 1797652067503,
+    "modifiedTime": 1797652067504,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!macros!Qm6gh5gY0ih4VsEd"
+}

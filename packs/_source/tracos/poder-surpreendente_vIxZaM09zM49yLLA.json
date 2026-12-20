@@ -1,0 +1,35 @@
+{
+  "name": "Poder Surpreendente",
+  "type": "trait",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/trait.svg",
+  "system": {
+    "description": "O personagem pode escolher um poder que normalmente não conseguiria usar. Ele ainda precisará ter quaisquer poderes pré-requisitos, mas pode ignorar requisitos de Ranque e origem. Este traço pode ser selecionado várias vezes.",
+    "restriction": "",
+    "multiple": true,
+    "quantity": 1,
+    "ability": "",
+    "attack": false,
+    "formula": "{1d6,1dm,1d6}"
+  },
+  "effects": [],
+  "_id": "vIxZaM09zM49yLLA",
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265282,
+    "modifiedTime": 1797648265292,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!vIxZaM09zM49yLLA"
+}

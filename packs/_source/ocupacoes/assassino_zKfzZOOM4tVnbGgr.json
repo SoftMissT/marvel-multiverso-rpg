@@ -1,0 +1,76 @@
+{
+  "name": "Assassino",
+  "type": "occupation",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/work.svg",
+  "system": {
+    "description": "O personagem é um matador de aluguel. Ele pode dizer a si mesmo que faz isso por um bem maior. Pode até ser exigente quanto a quem aceita como cliente ou alvo, mas o cerne de sua ocupação é tirar vidas.",
+    "examples": "Arcade, Mercenário, Elektra, Justiceiro.",
+    "tags": [
+      {
+        "name": "Manha das Ruas",
+        "type": "tag",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/tags.svg",
+        "system": {
+          "description": "O personagem sabe como as coisas funcionam nas ruas, quem comanda vários empreendimentos criminosos e como evitar problemas com eles.",
+          "restriction": "",
+          "rarity": "",
+          "multiple": false
+        }
+      },
+      {
+        "name": "Villainous (common)",
+        "type": "tag",
+        "system": {}
+      }
+    ],
+    "traits": [
+      {
+        "name": "Conexões: Criminosos",
+        "type": "trait",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/trait.svg",
+        "system": {
+          "description": "O personagem conhece alguém com acesso e conhecimento em uma área específica. A conexão pode ser um repórter, policial, político, mafioso e assim por diante. Ao fazer um teste de Ego, o personagem pode recorrer ao seu contato para obter ajuda na forma de pistas, informações ou recursos. O Narrador determina o NA do teste de Ego com base no favor solicitado.\n\nEste traço pode ser selecionado várias vezes, usando muitos tipos diferentes. Isso inclui Celebridades, Comunidade, Crime, Espionagem, Militar, Forasteiros, Polícia, Profissional, Fontes, Super-Heróis e assim por diante.",
+          "restriction": "",
+          "multiple": true
+        },
+        "effects": []
+      },
+      {
+        "name": "Ataque Característico",
+        "type": "trait",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/trait.svg",
+        "system": {
+          "description": "O personagem é conhecido por preferir um tipo específico de arma ou poder de ataque. Ele tem Vantagem ao realizar ataques dessa maneira.\n\nEste traço pode ser escolhido mais de uma vez, mas cada vez deve ser com um tipo diferente de arma ou poder de ataque.",
+          "restriction": "",
+          "multiple": true
+        },
+        "effects": []
+      }
+    ],
+    "quantity": 1,
+    "ability": "",
+    "attack": false,
+    "formula": "{1d6,1dm,1d6}"
+  },
+  "_id": "zKfzZOOM4tVnbGgr",
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265174,
+    "modifiedTime": 1797648265182,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!zKfzZOOM4tVnbGgr"
+}

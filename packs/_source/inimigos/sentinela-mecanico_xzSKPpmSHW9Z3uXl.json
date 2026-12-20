@@ -1,0 +1,489 @@
+{
+  "name": "Sentinela Mecânico",
+  "type": "npc",
+  "folder": "77r539HHCSkXmNik",
+  "system": {
+    "sheetColor": "#1d6fe8",
+    "size": "huge",
+    "defaultElement": "energy",
+    "attributes": {
+      "rank": {
+        "value": 4
+      },
+      "init": {
+        "value": 0,
+        "edge": false,
+        "trouble": false
+      }
+    },
+    "abilities": {
+      "mle": {
+        "value": 5,
+        "defense": 0,
+        "noncom": 0,
+        "edge": false,
+        "damageMultiplier": 0,
+        "label": ""
+      },
+      "agl": {
+        "value": 3,
+        "defense": 0,
+        "noncom": 0,
+        "edge": false,
+        "damageMultiplier": 0,
+        "label": ""
+      },
+      "res": {
+        "value": 6,
+        "defense": 0,
+        "noncom": 0,
+        "edge": false,
+        "damageMultiplier": 0,
+        "label": ""
+      },
+      "vig": {
+        "value": 4,
+        "defense": 0,
+        "noncom": 0,
+        "edge": false,
+        "damageMultiplier": 0,
+        "label": ""
+      },
+      "ego": {
+        "value": 0,
+        "defense": 0,
+        "noncom": 0,
+        "edge": false,
+        "damageMultiplier": 0,
+        "label": ""
+      },
+      "log": {
+        "value": 2,
+        "defense": 0,
+        "noncom": 0,
+        "edge": false,
+        "damageMultiplier": 0,
+        "label": ""
+      }
+    },
+    "health": {
+      "value": 180,
+      "max": 180
+    },
+    "focus": {
+      "value": 120,
+      "max": 120
+    },
+    "karma": {
+      "value": 0,
+      "max": 4
+    },
+    "history": "<p><strong>Tática:</strong> Caça alvos prioritários usando sensores de Vigilância, rajadas de Energia e alta Redução de Dano.</p>",
+    "healthDamageReduction": 0,
+    "focusDamageReduction": 0,
+    "codename": "",
+    "realname": "",
+    "height": "",
+    "weight": "",
+    "gender": "",
+    "eyes": "",
+    "hair": "",
+    "distinguishingFeatures": "",
+    "teams": "",
+    "personality": "",
+    "actorSizes": {
+      "microscopic": {
+        "label": "MARVEL_MULTIVERSE.Size.Microscopic"
+      },
+      "miniature": {
+        "label": "MARVEL_MULTIVERSE.Size.Miniature"
+      },
+      "tiny": {
+        "label": "MARVEL_MULTIVERSE.Size.Tiny"
+      },
+      "little": {
+        "label": "MARVEL_MULTIVERSE.Size.Little"
+      },
+      "small": {
+        "label": "MARVEL_MULTIVERSE.Size.Small"
+      },
+      "average": {
+        "label": "MARVEL_MULTIVERSE.Size.Average"
+      },
+      "big": {
+        "label": "MARVEL_MULTIVERSE.Size.Big"
+      },
+      "huge": {
+        "label": "MARVEL_MULTIVERSE.Size.Huge"
+      },
+      "gigantic": {
+        "label": "MARVEL_MULTIVERSE.Size.Gigantic"
+      },
+      "titanic": {
+        "label": "MARVEL_MULTIVERSE.Size.Titanic"
+      },
+      "gargantuan": {
+        "label": "MARVEL_MULTIVERSE.Size.Gargantuan"
+      }
+    },
+    "movement": {
+      "run": {
+        "label": "MARVEL_MULTIVERSE.Movement.Run",
+        "value": 5,
+        "noncom": 5,
+        "active": true,
+        "rankMode": ""
+      },
+      "climb": {
+        "label": "MARVEL_MULTIVERSE.Movement.Climb",
+        "value": 5,
+        "noncom": 5,
+        "active": true,
+        "rankMode": ""
+      },
+      "swim": {
+        "label": "MARVEL_MULTIVERSE.Movement.Swim",
+        "value": 5,
+        "noncom": 5,
+        "active": true,
+        "rankMode": ""
+      },
+      "jump": {
+        "label": "MARVEL_MULTIVERSE.Movement.Jump",
+        "value": 5,
+        "noncom": 5,
+        "active": true,
+        "rankMode": ""
+      },
+      "flight": {
+        "label": "MARVEL_MULTIVERSE.Movement.Flight",
+        "value": 5,
+        "noncom": 5,
+        "active": false,
+        "rankMode": ""
+      },
+      "glide": {
+        "label": "MARVEL_MULTIVERSE.Movement.Glide",
+        "value": 5,
+        "noncom": 5,
+        "active": false,
+        "rankMode": ""
+      },
+      "swingline": {
+        "label": "MARVEL_MULTIVERSE.Movement.Swingline",
+        "value": 5,
+        "noncom": 5,
+        "active": false,
+        "rankMode": ""
+      },
+      "levitation": {
+        "label": "MARVEL_MULTIVERSE.Movement.Levitation",
+        "value": 5,
+        "noncom": 5,
+        "active": false,
+        "rankMode": ""
+      }
+    },
+    "base": "",
+    "occupations": [],
+    "weapons": [],
+    "origins": [],
+    "gear": [],
+    "tags": [],
+    "traits": [],
+    "powers": {
+      "basic": [],
+      "elementalControl": [],
+      "healing": [],
+      "illusion": [],
+      "luck": [],
+      "magic": [],
+      "martialArts": [],
+      "meleeWeapons": [],
+      "narrative": [],
+      "omniversalTravel": [],
+      "phasing": [],
+      "plasticity": [],
+      "powerControl": [],
+      "rangedWeapons": [],
+      "resize": [],
+      "shieldBearer": [],
+      "sixthSense": [],
+      "spiderPowers": [],
+      "superSpeed": [],
+      "superStrength": [],
+      "tactics": [],
+      "telekinesis": [],
+      "telepathy": [],
+      "teleportation": [],
+      "translation": [],
+      "weatherControl": []
+    },
+    "reach": 1
+  },
+  "items": [
+    {
+      "name": "Voo 2",
+      "type": "power",
+      "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+      "system": {
+        "description": "O personagem pode cruzar os céus em disparada.",
+        "powerSet": "Basic",
+        "isElemental": false,
+        "prerequisites": "Voo 1, Ranque 3",
+        "action": "",
+        "trigger": "",
+        "duration": "Permanente",
+        "range": "",
+        "cost": "",
+        "effect": "Fora de combate, o personagem pode voar até 50 vezes seu Deslocamento de Voo.",
+        "numbered": 2,
+        "ability": "",
+        "attack": false,
+        "attackKind": "",
+        "attackTarget": "",
+        "damageType": "health",
+        "formula": "{1d6,1dm,1d6}",
+        "quantity": 1,
+        "modifiers": [],
+        "attackRange": 0,
+        "attackMultiplier": 0
+      },
+      "effects": [
+        {
+          "name": "Voo 2",
+          "disabled": false,
+          "transfer": true,
+          "system": {
+            "changes": [
+              {
+                "key": "system.movement.flight.active",
+                "value": true,
+                "type": "override",
+                "phase": "initial"
+              },
+              {
+                "key": "system.movement.flight.calc",
+                "value": "rank",
+                "type": "override",
+                "phase": "initial"
+              }
+            ]
+          },
+          "_id": "Wqo9yNS4e1BguSDY",
+          "img": "icons/svg/aura.svg",
+          "type": "base",
+          "start": null,
+          "duration": {
+            "value": null,
+            "units": "seconds",
+            "expiry": null,
+            "expired": false
+          },
+          "description": "",
+          "origin": null,
+          "tint": "#ffffff",
+          "statuses": [],
+          "showIcon": 1,
+          "folder": null,
+          "sort": 0,
+          "flags": {},
+          "_stats": {
+            "coreVersion": "14.367",
+            "systemId": "marvel-multiverso-rpg",
+            "systemVersion": "0.0.4",
+            "createdTime": 1797650115924,
+            "modifiedTime": 1797650115924,
+            "lastModifiedBy": "z8UthNVuyfkKa7y6",
+            "compendiumSource": null,
+            "duplicateSource": null,
+            "exportSource": null
+          },
+          "_key": "!actors.items.effects!xzSKPpmSHW9Z3uXl.r0KA1OkCUqdJiKnC.Wqo9yNS4e1BguSDY"
+        }
+      ],
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "z8UthNVuyfkKa7y6": 3
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "marvel-multiverso-rpg",
+        "systemVersion": "0.0.4",
+        "createdTime": 1797650115924,
+        "modifiedTime": 1797650115924,
+        "lastModifiedBy": "z8UthNVuyfkKa7y6",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_id": "r0KA1OkCUqdJiKnC",
+      "folder": null,
+      "_key": "!actors.items!xzSKPpmSHW9Z3uXl.r0KA1OkCUqdJiKnC"
+    },
+    {
+      "name": "Rajada Elemental",
+      "type": "power",
+      "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+      "system": {
+        "description": "O personagem dispara uma rajada de seu elemento contra um inimigo.",
+        "powerSet": "Elemental Control",
+        "isElemental": true,
+        "prerequisites": "Disparo Elemental, Ranque 2",
+        "action": "Padrão",
+        "trigger": "",
+        "duration": "Instantânea",
+        "range": "10 espaços",
+        "cost": "5 ou mais de Foco",
+        "effect": "O personagem realiza um ataque à distância com Vantagem contra um inimigo em linha de visão. Para este ataque, adicione +1 ao bônus de dano de Agilidade do personagem para cada 2 pontos de Foco gastos. Em um sucesso, o alvo afetado sofre esse dano total. Em um sucesso Fantástico, o alvo afetado sofre o dobro desse dano total e sofre o efeito especial do tipo elemental.",
+        "numbered": 0,
+        "ability": "agl",
+        "attack": true,
+        "attackKind": "ranged",
+        "attackTarget": "agl",
+        "damageType": "health",
+        "formula": "{1d6,1dm,1d6}",
+        "quantity": 1,
+        "modifiers": [],
+        "attackRange": 0,
+        "attackMultiplier": 0
+      },
+      "effects": [],
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "z8UthNVuyfkKa7y6": 3
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "marvel-multiverso-rpg",
+        "systemVersion": "0.0.4",
+        "createdTime": 1797650115924,
+        "modifiedTime": 1797650115924,
+        "lastModifiedBy": "z8UthNVuyfkKa7y6",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_id": "clmgpt8A638E38nR",
+      "folder": null,
+      "_key": "!actors.items!xzSKPpmSHW9Z3uXl.clmgpt8A638E38nR"
+    }
+  ],
+  "_id": "xzSKPpmSHW9Z3uXl",
+  "img": "icons/svg/mystery-man.svg",
+  "prototypeToken": {
+    "name": "Sentinela Mecânico",
+    "displayName": 0,
+    "actorLink": false,
+    "width": 1,
+    "height": 1,
+    "depth": 1,
+    "texture": {
+      "src": "icons/svg/mystery-man.svg",
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "fit": "contain",
+      "scaleX": 1,
+      "scaleY": 1,
+      "tint": "#ffffff",
+      "alphaThreshold": 0.75
+    },
+    "lockRotation": false,
+    "rotation": 0,
+    "alpha": 1,
+    "disposition": -1,
+    "displayBars": 0,
+    "bar1": {
+      "attribute": "health"
+    },
+    "bar2": {
+      "attribute": "focus"
+    },
+    "light": {
+      "negative": false,
+      "priority": 0,
+      "alpha": 0.5,
+      "angle": 360,
+      "bright": 0,
+      "color": null,
+      "coloration": 1,
+      "dim": 0,
+      "attenuation": 0.5,
+      "luminosity": 0.5,
+      "saturation": 0,
+      "contrast": 0,
+      "shadows": 0,
+      "animation": {
+        "type": null,
+        "speed": 5,
+        "intensity": 5,
+        "reverse": false
+      },
+      "darkness": {
+        "min": 0,
+        "max": 1
+      }
+    },
+    "sight": {
+      "enabled": false,
+      "range": 0,
+      "angle": 360,
+      "visionMode": "basic",
+      "color": null,
+      "attenuation": 0.1,
+      "brightness": 0,
+      "saturation": 0,
+      "contrast": 0
+    },
+    "detectionModes": {},
+    "occludable": {
+      "radius": 0
+    },
+    "ring": {
+      "enabled": false,
+      "colors": {
+        "ring": null,
+        "background": null
+      },
+      "effects": 1,
+      "subject": {
+        "scale": 1,
+        "texture": null
+      }
+    },
+    "turnMarker": {
+      "mode": 1,
+      "animation": null,
+      "src": null,
+      "disposition": false
+    },
+    "movementAction": null,
+    "flags": {},
+    "randomImg": false,
+    "appendNumber": false,
+    "prependAdjective": false
+  },
+  "effects": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.4",
+    "createdTime": 1797650115924,
+    "modifiedTime": 1797650115929,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!actors!xzSKPpmSHW9Z3uXl"
+}

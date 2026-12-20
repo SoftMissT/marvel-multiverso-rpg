@@ -1,0 +1,5 @@
+# Packs LevelDB compilados: nunca converter fim de linha.
+# Com core.autocrlf=true, um CURRENT com CRLF faz o LevelDB procurar "MANIFEST-xxxxxx\r" e o pack nao abre.
+* -text
+# Fontes revisaveis (tools/pack.mjs): JSON sempre com LF.
+_source/**/*.json text eol=lf

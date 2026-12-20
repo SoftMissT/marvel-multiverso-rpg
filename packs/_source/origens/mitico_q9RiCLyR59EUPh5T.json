@@ -1,0 +1,53 @@
+{
+  "name": "Mítico",
+  "type": "origin",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/origin.svg",
+  "system": {
+    "description": "O personagem é uma criatura ou figura de mito e lenda. Embora possa parecer humano, ele é algo diferente.",
+    "examples": "Angela (Aldrif Odinsdottir), Fadas, Malekith.",
+    "suggestedOccupation": "Forasteiro.",
+    "limitation": "",
+    "tags": [
+      {
+        "name": "Sobrenatural",
+        "type": "tag",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/tags.svg",
+        "system": {
+          "description": "O personagem tem poderes que são mágicos ou baseados em algo mágico.",
+          "restriction": "",
+          "rarity": "",
+          "multiple": false
+        }
+      }
+    ],
+    "traits": [],
+    "powers": [],
+    "quantity": 1,
+    "ability": "",
+    "attack": false,
+    "formula": "{1d6,1dm,1d6}",
+    "suggestedTags": [],
+    "minimumRank": 0
+  },
+  "_id": "q9RiCLyR59EUPh5T",
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265093,
+    "modifiedTime": 1797648265104,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!q9RiCLyR59EUPh5T"
+}

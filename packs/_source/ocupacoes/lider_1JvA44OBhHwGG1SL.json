@@ -1,0 +1,71 @@
+{
+  "name": "Líder",
+  "type": "occupation",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/work.svg",
+  "system": {
+    "description": "O personagem é o líder de uma cidade, região, estado ou nação. Isso inclui coisas como ser o prefeito eleito da cidade de Nova York ou o rei hereditário de um país.",
+    "examples": "Raio Negro, Pantera Negra (T’Challa), Doutor Destino, Príncipe Submarino (Namor), Thor (Odinson).",
+    "tags": [
+      {
+        "name": "Autoridade",
+        "type": "tag",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/tags.svg",
+        "system": {
+          "description": "O personagem possui algum tipo de autoridade legal. Ele pode ser um oficial comissionado, corsário, caçador de recompensas, médico, comerciante de armas de fogo, advogado, farmacêutico, policial, investigador particular, prefeito, governador e assim por diante. Esta tag pode ser selecionada várias vezes, se apropriado.",
+          "restriction": "",
+          "rarity": "",
+          "multiple": true
+        }
+      },
+      {
+        "name": "Influente",
+        "type": "tag",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/tags.svg",
+        "system": {
+          "description": "O personagem tem acesso aos recursos de toda a sua comunidade. Na maioria dos casos, precisa ter cuidado com a forma como usa esses recursos para não perder esse acesso.",
+          "restriction": "",
+          "rarity": "",
+          "multiple": false
+        }
+      }
+    ],
+    "traits": [
+      {
+        "name": "Presença",
+        "type": "trait",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/trait.svg",
+        "system": {
+          "description": "O personagem sabe atrair a atenção quando quiser. Ele tem Vantagem em testes de Ego que envolvam fazer as pessoas prestarem atenção nele ou fazerem coisas por ele voluntariamente.",
+          "restriction": "",
+          "multiple": false
+        },
+        "effects": []
+      }
+    ],
+    "quantity": 1,
+    "ability": "",
+    "attack": false,
+    "formula": "{1d6,1dm,1d6}"
+  },
+  "_id": "1JvA44OBhHwGG1SL",
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265179,
+    "modifiedTime": 1797648265185,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!1JvA44OBhHwGG1SL"
+}

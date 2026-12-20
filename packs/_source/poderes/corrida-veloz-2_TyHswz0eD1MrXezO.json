@@ -1,0 +1,95 @@
+{
+  "name": "Corrida Veloz 2",
+  "type": "power",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+  "system": {
+    "description": "O personagem corre tão rápido quanto um jato!",
+    "powerSet": "Super-Speed",
+    "isElemental": false,
+    "prerequisites": "Corrida Veloz 1, Ranque 3",
+    "action": "",
+    "trigger": "",
+    "duration": "Permanente",
+    "range": "",
+    "cost": "",
+    "effect": "Fora de combate, o personagem pode se mover até 50 vezes mais rápido do que seu Deslocamento de Corrida aumentado.",
+    "numbered": 2,
+    "ability": "",
+    "attack": false,
+    "attackKind": "",
+    "attackTarget": "",
+    "damageType": "health",
+    "formula": "{1d6,1dm,1d6}",
+    "quantity": 1,
+    "modifiers": [],
+    "attackRange": 0,
+    "attackMultiplier": 0
+  },
+  "effects": [
+    {
+      "name": "Corrida Veloz 2",
+      "disabled": false,
+      "transfer": true,
+      "system": {
+        "changes": [
+          {
+            "key": "system.movement.run.calc",
+            "value": "rank",
+            "type": "override",
+            "phase": "initial"
+          }
+        ]
+      },
+      "_id": "KpA9yS0KZFRRZeRD",
+      "img": "icons/svg/aura.svg",
+      "type": "base",
+      "start": null,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "statuses": [],
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "marvel-multiverso-rpg",
+        "systemVersion": "0.0.3",
+        "createdTime": 1797648265881,
+        "modifiedTime": 1797648265881,
+        "lastModifiedBy": "z8UthNVuyfkKa7y6",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!items.effects!TyHswz0eD1MrXezO.KpA9yS0KZFRRZeRD"
+    }
+  ],
+  "_id": "TyHswz0eD1MrXezO",
+  "folder": "1RWczpYUgFquXRj0",
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265881,
+    "modifiedTime": 1797649940301,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!TyHswz0eD1MrXezO"
+}

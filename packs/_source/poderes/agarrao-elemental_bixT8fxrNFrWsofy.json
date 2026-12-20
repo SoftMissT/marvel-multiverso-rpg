@@ -1,0 +1,49 @@
+{
+  "name": "Agarrão Elemental",
+  "type": "power",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+  "system": {
+    "description": "O personagem usa seu elemento para prender um alvo.",
+    "powerSet": "Elemental Control",
+    "isElemental": true,
+    "prerequisites": "Disparo Elemental, Ranque 2",
+    "action": "Padrão",
+    "trigger": "",
+    "duration": "Concentração",
+    "range": "Varia",
+    "cost": "5 de Foco",
+    "effect": "O personagem realiza um ataque de Ego contra a defesa de Corpo a Corpo de um alvo a até 5 espaços vezes o Ranque do personagem. Se o ataque for bem-sucedido, o personagem agarra o alvo com seu elemento. Em um sucesso Fantástico, o alvo também pode ser imobilizado e sofre o efeito especial do elemento. Soltar-se exige um teste de Corpo a Corpo bem-sucedido contra número-alvo 20.",
+    "numbered": 0,
+    "ability": "ego",
+    "attack": true,
+    "attackKind": "ranged",
+    "attackTarget": "mle",
+    "damageType": "health",
+    "formula": "{1d6,1dm,1d6}",
+    "quantity": 1,
+    "modifiers": [],
+    "attackRange": 0,
+    "attackMultiplier": 0
+  },
+  "effects": [],
+  "_id": "bixT8fxrNFrWsofy",
+  "folder": "maBHkuRexv0vzhjq",
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265809,
+    "modifiedTime": 1797649940303,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!bixT8fxrNFrWsofy"
+}

@@ -4,6 +4,7 @@
     "Issues": "Problemas / Suporte",
     "Wiki": "Documentação",
     "AdditionalControls": "Controles Adicionais",
+    "RerollNotAllowed": "Só o autor da mensagem ou o Mestre pode rerrolar estes dados.",
     "edgeMode": {
       "trouble": "Problema",
       "edge": "Vantagem",
@@ -151,6 +152,7 @@
       "FocusCostSpent": "Custo de Foco: -{cost} (restante: {remaining})",
       "FocusInsufficient": "{actor} não tem Foco suficiente para {power} (custo: {cost}, atual: {current}; mínimo 1 Foco restante).",
       "FocusExceedsRankCap": "{actor} não pode gastar {cost} de Foco de uma vez em {power} (limite do Ranque {rank}: {max} Foco).",
+      "RollNeedsActor": "{item} precisa estar na ficha de um personagem para rolar; só a descrição foi enviada ao chat.",
       "ApplyDamageSelected": "Aplicar nos Selecionados",
       "UndoDamage": "Desfazer",
       "DamageUndone": "Desfeito",
@@ -275,7 +277,18 @@
       "Activate": "Ativar Manobra",
       "SelectFirst": "Selecione o tipo e o nível da Manobra em Equipe antes de ativar.",
       "Activated": "Manobra em Equipe: {type} (Nível {level})",
-      "FocusInsufficient": "{actor} precisa de {cost} de Foco (mín. 1 restante) para ativar esta Manobra em Equipe."
+      "FocusInsufficient": "{actor} precisa de {cost} de Foco (mín. 1 restante) para ativar esta Manobra em Equipe.",
+      "OffensiveLv1": "Manobra Ofensiva Nv. 1",
+      "OffensiveLv2Available": "Ofensiva Nv. 2: pode rerrolar todos os dados deste ataque e ficar com o melhor resultado.",
+      "OffensiveLv3": "Ofensiva Nv. 3",
+      "OffensiveLv3NoTarget": "Ofensiva Nv. 3 sem alvo marcado: confirme que o alvo tem Ranque igual ou maior.",
+      "OffensiveLv3RankBlocked": "Ofensiva Nv. 3 não se aplica: há alvo de Ranque menor que o do atacante.",
+      "RerollAll": "Rerrolar todos os dados (Ofensiva Nv. 2)",
+      "RerollAllResult": "Ofensiva Nv. 2: dados rerrolados (soma {old} → {new}); ficou o melhor resultado.",
+      "RallyRecoveryTitle": "Reagrupar Nv. 2 — Recuperação",
+      "RallyRecoveryPrompt": "{actor} pode fazer uma rolagem de recuperação de Saúde ou Foco como se tivesse gasto Karma.",
+      "Skip": "Pular",
+      "NeedsCombat": "Manobras em Equipe só podem ser ativadas no início de uma rodada de combate (inicie o combate primeiro)."
     },
     "Karma": {
       "SpendBtn": "Karma",
@@ -285,7 +298,24 @@
       "RecoveryFocus": "Recuperação Rápida (Foco)",
       "GrantEdge": "Conceder Vantagem / Problema",
       "RecoveryResult": "{actor} gastou 1 Karma e recuperou +{amount} de {resource} ({current}/{max}).",
-      "EdgeGranted": "{actor} gastou 1 Karma para ganhar Vantagem (ou impor Problema a um inimigo)!"
+      "EdgeGranted": "{actor} gastou 1 Karma para ganhar Vantagem (ou impor Problema a um inimigo)!",
+      "RecoveryCheck": "Recuperação de {resource}: teste de {ability} contra TN 10",
+      "RecoverySuccess": "Sucesso: +{amount} de {resource} ({current}/{max}) — {detail}.",
+      "RecoveryFailure": "Falhou (total {total} contra TN 10): nada é recuperado.",
+      "RecoveryBlocked": "{actor} está {status} e não pode se recuperar com Karma.",
+      "RecoveryKarmaSpent": "1 Karma gasto ({remaining} restante).",
+      "RecoveryActionReminder": "Em combate, a recuperação gasta uma ação. Não é possível gastar outro Karma para rerrolar.",
+      "DetailRule": "total {total} × Ranque {rank}",
+      "DetailRuleFantastic": "total {total} × Ranque {rank} × 2 (Fantástico)",
+      "DetailExample": "dados {dice} × Ranque {rank}"
+    },
+    "Settings": {
+      "KarmaRecoveryMode": {
+        "Name": "Recuperação por Karma",
+        "Hint": "Como calcular a recuperação ao gastar Karma (Livro Básico, p. 36). Nos dois modos há teste de Resiliência (Saúde) ou Vigilância (Foco) contra TN 10.",
+        "Rule": "Texto da regra: total × Ranque; Fantástico dobra",
+        "Example": "Exemplo do livro: só os dados × Ranque, sem atributo e sem dobrar"
+      }
     },
     "AttackResult": {
       "Hit": "ACERTOU",
@@ -294,8 +324,15 @@
       "Miss": "ERROU"
     },
     "StatusEffectNote": {
-      "Trouble": "Condição ({status}): Problema automático",
-      "Edge": "Alvo ({status}): Vantagem automática",
+      "Trouble": "Problema ({status})",
+      "Edge": "Vantagem ({status})",
+      "AbilityEdge": "Vantagem em {ability}",
+      "EdgeAvailable": "Vantagem líquida ×{count}: escolha o dado e use o botão Edge no chat.",
+      "TroubleApplied": "Problema aplicado ×{count}: o melhor dado foi rerrolado e ficou o pior.",
+      "Cancelled": "Vantagens e Problemas se anularam.",
+      "UltimateIgnoresTrouble": "6 M 6: o Fantástico Supremo ignora Problemas.",
+      "InitiativeEdge": "Vantagem na Iniciativa",
+      "InitiativeTrouble": "Problema na Iniciativa",
       "Reminder": "Atenção ({status}): verifique se exige visão/audição/fonte do medo",
       "Incapacitated": "Aviso: {actor} está {status} (não pode agir)",
       "AblazeTick": "{actor} está Incendiado e perde 5 de Saúde no fim do turno ({prev} → {next}). Para apagar: Ação + Agilidade TN 10.",

@@ -1,0 +1,49 @@
+{
+  "name": "Fúria",
+  "type": "power",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+  "system": {
+    "description": "Você não vai gostar dele quando ele ficar furioso.",
+    "powerSet": "Basic",
+    "isElemental": false,
+    "prerequisites": "Força Poderosa 3, Ranque 4",
+    "action": "Padrão ou Reação",
+    "trigger": "O personagem sofre dano de um ataque.",
+    "duration": "Concentração",
+    "range": "",
+    "cost": "10 ou mais de Foco",
+    "effect": "O personagem fica furioso e usa essa fúria para aumentar sua força. Para cada 10 pontos de Foco gastos, ele adiciona +15 ao seu bônus de dano de Corpo a Corpo e perde -2 em Lógica — e, consequentemente, em sua defesa de Lógica. Enquanto usar este poder, não pode usar nenhum outro poder que exija Concentração.",
+    "numbered": 0,
+    "ability": "",
+    "attack": false,
+    "attackKind": "",
+    "attackTarget": "",
+    "damageType": "health",
+    "formula": "{1d6,1dm,1d6}",
+    "quantity": 1,
+    "modifiers": [],
+    "attackRange": 0,
+    "attackMultiplier": 0
+  },
+  "effects": [],
+  "_id": "Q2QDU0KQI2mYffLQ",
+  "folder": "XFYYoC7MQLQCwzJn",
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265777,
+    "modifiedTime": 1797649940301,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!Q2QDU0KQI2mYffLQ"
+}

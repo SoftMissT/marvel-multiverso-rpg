@@ -1,0 +1,53 @@
+{
+  "name": "Desconhecida",
+  "type": "origin",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/origin.svg",
+  "system": {
+    "description": "O personagem desenvolveu poderes, mas não tem total certeza de como. Pode ser que o jogador ou o Narrador saiba, mas o personagem não — ou talvez ninguém saiba. Coisas espantosas acontecem o tempo todo no Multiverso Marvel, e não há como classificar todas elas.\n\nA fonte desses poderes pode ser explicada com o tempo. Pode acabar se revelando que o personagem tem, na verdade, um tipo padrão de origem, ou pode ser que ele tenha uma origem completamente única.",
+    "examples": "Garota Esquilo, Treinador.",
+    "suggestedOccupation": "",
+    "limitation": "",
+    "tags": [
+      {
+        "name": "Misterioso",
+        "type": "tag",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/tags.svg",
+        "system": {
+          "description": "O personagem não entende completamente como ou por que tem poderes. Isso pode se mostrar perturbador e talvez até perigoso, ou ele pode simplesmente lidar com isso com naturalidade.",
+          "restriction": "",
+          "rarity": "",
+          "multiple": false
+        }
+      }
+    ],
+    "traits": [],
+    "powers": [],
+    "quantity": 1,
+    "ability": "",
+    "attack": false,
+    "formula": "{1d6,1dm,1d6}",
+    "suggestedTags": [],
+    "minimumRank": 0
+  },
+  "_id": "q6zu7dQK3IAXSW50",
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265097,
+    "modifiedTime": 1797648265106,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!q6zu7dQK3IAXSW50"
+}

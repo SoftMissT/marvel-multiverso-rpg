@@ -1,0 +1,49 @@
+{
+  "name": "Proteção Elemental 3",
+  "type": "power",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+  "system": {
+    "description": "A proteção elemental do personagem é como um tanque.",
+    "powerSet": "Elemental Control",
+    "isElemental": true,
+    "prerequisites": "Proteção Elemental 2, Ranque 4",
+    "action": "Padrão ou Reação",
+    "trigger": "O personagem é atacado ou está em perigo.",
+    "duration": "Concentração",
+    "range": "",
+    "cost": "15 de Foco",
+    "effect": "O personagem se protege com seu elemento. Quaisquer ataques contra ele que causem 30 pontos de dano ou menos são instantaneamente absorvidos, e a proteção continua. Se um ataque causar mais de 30 pontos de dano, ele destrói a proteção. De qualquer forma, o personagem permanece ileso.",
+    "numbered": 3,
+    "ability": "",
+    "attack": false,
+    "attackKind": "",
+    "attackTarget": "",
+    "damageType": "health",
+    "formula": "{1d6,1dm,1d6}",
+    "quantity": 1,
+    "modifiers": [],
+    "attackRange": 0,
+    "attackMultiplier": 0
+  },
+  "effects": [],
+  "_id": "S34QRUBr5IFrHTKe",
+  "folder": "maBHkuRexv0vzhjq",
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265811,
+    "modifiedTime": 1797649940301,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!S34QRUBr5IFrHTKe"
+}

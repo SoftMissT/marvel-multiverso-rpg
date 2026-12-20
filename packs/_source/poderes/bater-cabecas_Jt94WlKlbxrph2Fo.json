@@ -1,0 +1,49 @@
+{
+  "name": "Bater Cabeças",
+  "type": "power",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+  "system": {
+    "description": "O personagem agarra dois inimigos próximos e bate a cabeça de um contra a do outro.",
+    "powerSet": "Martial Arts",
+    "isElemental": false,
+    "prerequisites": "",
+    "action": "Padrão",
+    "trigger": "",
+    "duration": "Instantânea",
+    "range": "",
+    "cost": "",
+    "effect": "O personagem faz um único teste de Corpo a Corpo contra os valores de defesa de Corpo a Corpo de dois inimigos ao alcance. Se o ataque falhar contra qualquer um dos oponentes, falha por completo. Se o ataque for bem-sucedido contra ambos, cada inimigo sofre dano total. Em um sucesso Fantástico, cada inimigo também é derrubado (caído).",
+    "numbered": 0,
+    "ability": "mle",
+    "attack": true,
+    "attackKind": "close",
+    "attackTarget": "mle",
+    "damageType": "health",
+    "formula": "{1d6,1dm,1d6}",
+    "quantity": 1,
+    "modifiers": [],
+    "attackRange": 0,
+    "attackMultiplier": 0
+  },
+  "effects": [],
+  "_id": "Jt94WlKlbxrph2Fo",
+  "folder": "0QQrmxZFo5HCfG8I",
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265780,
+    "modifiedTime": 1797649940300,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!Jt94WlKlbxrph2Fo"
+}

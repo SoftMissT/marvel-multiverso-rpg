@@ -1,0 +1,49 @@
+{
+  "name": "Técnica de Contra-Ataque",
+  "type": "power",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+  "system": {
+    "description": "O personagem contra-ataca o golpe de um inimigo com um golpe próprio.",
+    "powerSet": "Martial Arts",
+    "isElemental": false,
+    "prerequisites": "Postura de Ataque, Ranque 2",
+    "action": "Reação",
+    "trigger": "Enquanto Postura de Ataque estiver ativa, um ataque corpo a corpo contra o personagem causa dano.",
+    "duration": "Instantânea",
+    "range": "",
+    "cost": "5 de Foco",
+    "effect": "O personagem causa metade do dano regular do atacante ao próprio atacante.",
+    "numbered": 0,
+    "ability": "",
+    "attack": false,
+    "attackKind": "",
+    "attackTarget": "",
+    "damageType": "health",
+    "formula": "{1d6,1dm,1d6}",
+    "quantity": 1,
+    "modifiers": [],
+    "attackRange": 0,
+    "attackMultiplier": 0
+  },
+  "effects": [],
+  "_id": "6VyAmDvHEBwbDckr",
+  "folder": "0QQrmxZFo5HCfG8I",
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265800,
+    "modifiedTime": 1797649940297,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!6VyAmDvHEBwbDckr"
+}

@@ -1,0 +1,49 @@
+{
+  "name": "Fúria Concentrada",
+  "type": "power",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+  "system": {
+    "description": "O personagem canaliza sua fúria em um golpe devastador.",
+    "powerSet": "Melee Weapons",
+    "isElemental": false,
+    "prerequisites": "Explorar Brecha, Ranque 3",
+    "action": "Padrão",
+    "trigger": "",
+    "duration": "Instantânea",
+    "range": "",
+    "cost": "5 ou mais de Foco",
+    "effect": "O personagem faz um ataque corpo a corpo com Vantagem. Para este ataque, adicione +1 ao bônus de dano de Corpo a Corpo do personagem para cada 2 pontos de Foco gastos. Em um sucesso, o alvo afetado sofre esse dano total. Em um sucesso Fantástico, o alvo afetado sofre o dobro desse dano total e sofre o efeito especial da arma.",
+    "numbered": 0,
+    "ability": "mle",
+    "attack": true,
+    "attackKind": "close",
+    "attackTarget": "mle",
+    "damageType": "health",
+    "formula": "{1d6,1dm,1d6}",
+    "quantity": 1,
+    "modifiers": [],
+    "attackRange": 0,
+    "attackMultiplier": 0
+  },
+  "effects": [],
+  "_id": "gEVmEXu5gvhc6Npc",
+  "folder": "oxhKXk76l7cf4qnF",
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265820,
+    "modifiedTime": 1797649940303,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!gEVmEXu5gvhc6Npc"
+}

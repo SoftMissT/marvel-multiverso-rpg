@@ -1,0 +1,49 @@
+{
+  "name": "Escuridão",
+  "type": "power",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+  "system": {
+    "description": "Os alvos ficam envoltos em uma escuridão sobrenatural.",
+    "powerSet": "Illusion",
+    "isElemental": false,
+    "prerequisites": "Iluminação, Ranque 2",
+    "action": "Padrão",
+    "trigger": "",
+    "duration": "Concentração",
+    "range": "",
+    "cost": "5 de Foco",
+    "effect": "Uma área de até 5 espaços de largura por Ranque do personagem — centrada em qualquer ponto desejado, a até 50 espaços — é preenchida por uma escuridão densa e absoluta. Quem estiver dentro não consegue enxergar nada, e nenhuma luz funciona ali dentro, exceto aquelas geradas por poderes. O personagem deve permanecer a até 50 espaços da área afetada para não quebrar a Concentração.",
+    "numbered": 0,
+    "ability": "",
+    "attack": false,
+    "attackKind": "",
+    "attackTarget": "",
+    "damageType": "health",
+    "formula": "{1d6,1dm,1d6}",
+    "quantity": 1,
+    "modifiers": [],
+    "attackRange": 0,
+    "attackMultiplier": 0
+  },
+  "effects": [],
+  "_id": "67Ql13AbFKj0o99k",
+  "folder": "1X9IkTQUkkWci11z",
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265801,
+    "modifiedTime": 1797649940296,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!67Ql13AbFKj0o99k"
+}

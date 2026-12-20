@@ -1,0 +1,49 @@
+{
+  "name": "Apoio de Combate",
+  "type": "power",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+  "system": {
+    "description": "O personagem dá uma mão a um amigo.",
+    "powerSet": "Tactics",
+    "isElemental": false,
+    "prerequisites": "Mudança de Planos, Ranque 3",
+    "action": "Padrão",
+    "trigger": "",
+    "duration": "1 rodada",
+    "range": "",
+    "cost": "10 de Foco",
+    "effect": "Uma vez por batalha, o personagem escolhe um aliado ao alcance da voz. Se o aliado fizer um teste de ação antes do início do próximo turno do personagem, o aliado rola automaticamente um 1 em seu dado Marvel, e esse dado não pode ser afetado por Problema.",
+    "numbered": 0,
+    "ability": "",
+    "attack": false,
+    "attackKind": "",
+    "attackTarget": "",
+    "damageType": "health",
+    "formula": "{1d6,1dm,1d6}",
+    "quantity": 1,
+    "modifiers": [],
+    "attackRange": 0,
+    "attackMultiplier": 0
+  },
+  "effects": [],
+  "_id": "KAOwiDpNqw3wU9VM",
+  "folder": "hzPRcRt8mY3TVm9H",
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265793,
+    "modifiedTime": 1797649940300,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!KAOwiDpNqw3wU9VM"
+}

@@ -1,0 +1,49 @@
+{
+  "name": "Redimensionar Alheio",
+  "type": "power",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+  "system": {
+    "description": "O personagem pode redimensionar alguém que esteja tocando.",
+    "powerSet": "Resize",
+    "isElemental": false,
+    "prerequisites": "Crescer 2 ou Encolher 2, Ranque 3",
+    "action": "Padrão ou Reação",
+    "trigger": "O alvo está agarrado.",
+    "duration": "Permanente",
+    "range": "",
+    "cost": "10 de Foco",
+    "effect": "O personagem pode redimensionar qualquer pessoa (e suas roupas) que esteja tocando. O personagem pode redimensionar o alvo tanto quanto seu próprio poder Crescer ou Encolher lhe permitiria. Se o alvo não desejar ser redimensionado, o personagem deve agarrá-lo primeiro.",
+    "numbered": 0,
+    "ability": "",
+    "attack": false,
+    "attackKind": "",
+    "attackTarget": "",
+    "damageType": "health",
+    "formula": "{1d6,1dm,1d6}",
+    "quantity": 1,
+    "modifiers": [],
+    "attackRange": 0,
+    "attackMultiplier": 0
+  },
+  "effects": [],
+  "_id": "GVUgv3AdIdu6gpKS",
+  "folder": "bkSy0G6GtxuFRG5L",
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265867,
+    "modifiedTime": 1797649940299,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!GVUgv3AdIdu6gpKS"
+}

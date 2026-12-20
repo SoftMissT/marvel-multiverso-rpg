@@ -1,0 +1,36 @@
+{
+  "name": "Inimigo",
+  "type": "tag",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/tags.svg",
+  "system": {
+    "description": "Existe alguém por aí que jurou derrotar o personagem. O inimigo tem pelo menos o mesmo Ranque do personagem e é obcecado em derrubá-lo. Esta tag pode ser escolhida várias vezes, mas deve ser reservada para adversários verdadeiramente obcecados.",
+    "restriction": "",
+    "rarity": "",
+    "multiple": true,
+    "quantity": 1,
+    "ability": "",
+    "attack": false,
+    "formula": "{1d6,1dm,1d6}"
+  },
+  "_id": "6hWI3dWIG7rmz5tw",
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265374,
+    "modifiedTime": 1797648265386,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!6hWI3dWIG7rmz5tw"
+}

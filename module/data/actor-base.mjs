@@ -59,7 +59,6 @@ export default class MarvelMultiverseActorBase extends foundry.abstract
         required: true,
         nullable: false,
         initial: 0,
-        min: -300,
       }),
       max: new fields.NumberField({
         required: true,
@@ -77,7 +76,6 @@ export default class MarvelMultiverseActorBase extends foundry.abstract
         required: true,
         nullable: false,
         initial: 0,
-        min: -300,
       }),
       max: new fields.NumberField({
         required: true,

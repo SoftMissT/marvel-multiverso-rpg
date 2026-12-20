@@ -1,0 +1,49 @@
+{
+  "name": "Teleporte 2",
+  "type": "power",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+  "system": {
+    "description": "O personagem se teleporta por grandes distâncias.",
+    "powerSet": "Teleportation",
+    "isElemental": false,
+    "prerequisites": "Teleporte 1",
+    "action": "Padrão ou Movimento",
+    "trigger": "",
+    "duration": "Instantânea",
+    "range": "",
+    "cost": "",
+    "effect": "Fora de combate, o personagem pode se teleportar a até 1.000 vezes seu Ranque em espaços de distância.",
+    "numbered": 2,
+    "ability": "",
+    "attack": false,
+    "attackKind": "",
+    "attackTarget": "",
+    "damageType": "health",
+    "formula": "{1d6,1dm,1d6}",
+    "quantity": 1,
+    "modifiers": [],
+    "attackRange": 0,
+    "attackMultiplier": 0
+  },
+  "effects": [],
+  "_id": "5vYDcU4Lo5LWqLEN",
+  "folder": "eUmezzXbIR4fZgxO",
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265899,
+    "modifiedTime": 1797649940296,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!5vYDcU4Lo5LWqLEN"
+}

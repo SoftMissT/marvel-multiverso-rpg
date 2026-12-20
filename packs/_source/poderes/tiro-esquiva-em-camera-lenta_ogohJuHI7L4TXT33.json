@@ -1,0 +1,49 @@
+{
+  "name": "Tiro-Esquiva em Câmera Lenta",
+  "type": "power",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+  "system": {
+    "description": "O personagem mergulha de lado, com armas disparando, ficando suspenso no ar por uma fração de segundo.",
+    "powerSet": "Ranged Weapons",
+    "isElemental": false,
+    "prerequisites": "Esquiva em Câmera Lenta, Armas em Chamas, Ranque 3",
+    "action": "Padrão",
+    "trigger": "",
+    "duration": "Instantânea + 1 rodada",
+    "range": "",
+    "cost": "10 de Foco",
+    "effect": "O personagem divide seu ataque para fazer dois ataques à distância contra alvos separados (ou pode concentrar um único ataque em um único alvo). Faça um único teste de Agilidade e compare-o às defesas de Agilidade dos alvos. Em um sucesso, um alvo afetado sofre metade do dano normal. Em um sucesso Fantástico, um alvo afetado sofre dano total, e o personagem pode fazer um ataque bônus com este poder contra qualquer alvo disponível, com o mesmo efeito.\n\nQuando o personagem se mover, for movido ou iniciar seu próximo turno, ele cai derrubado instantaneamente. Até que isso aconteça, todos os ataques contra sua defesa de Agilidade sofrem Problema.",
+    "numbered": 0,
+    "ability": "agl",
+    "attack": true,
+    "attackKind": "ranged",
+    "attackTarget": "agl",
+    "damageType": "health",
+    "formula": "{1d6,1dm,1d6}",
+    "quantity": 1,
+    "modifiers": [],
+    "attackRange": 0,
+    "attackMultiplier": 0
+  },
+  "effects": [],
+  "_id": "ogohJuHI7L4TXT33",
+  "folder": "cmDdO5uReNARiXSd",
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265875,
+    "modifiedTime": 1797649940304,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!ogohJuHI7L4TXT33"
+}

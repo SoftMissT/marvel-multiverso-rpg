@@ -1,0 +1,49 @@
+{
+  "name": "Invisibilidade",
+  "type": "power",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+  "system": {
+    "description": "O personagem fica tão transparente quanto vidro.",
+    "powerSet": "Illusion",
+    "isElemental": false,
+    "prerequisites": "Ranque 2",
+    "action": "Padrão",
+    "trigger": "",
+    "duration": "Concentração",
+    "range": "",
+    "cost": "5 de Foco",
+    "effect": "O personagem fica invisível. Ele tem Vantagem em testes de Agilidade para passar furtivamente pelas pessoas, e inimigos têm Problema em testes de Vigilância para percebê-lo. É ainda mais difícil notar coisas invisíveis que não estejam se movendo. Personagens precisam estar tentando ativamente fazê-lo para poder realizar um teste de Vigilância.",
+    "numbered": 0,
+    "ability": "",
+    "attack": false,
+    "attackKind": "",
+    "attackTarget": "",
+    "damageType": "health",
+    "formula": "{1d6,1dm,1d6}",
+    "quantity": 1,
+    "modifiers": [],
+    "attackRange": 0,
+    "attackMultiplier": 0
+  },
+  "effects": [],
+  "_id": "h8E4DO51nN59KffZ",
+  "folder": "1X9IkTQUkkWci11z",
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265833,
+    "modifiedTime": 1797649940303,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!h8E4DO51nN59KffZ"
+}

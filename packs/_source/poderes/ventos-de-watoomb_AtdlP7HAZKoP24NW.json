@@ -1,0 +1,49 @@
+{
+  "name": "Ventos de Watoomb",
+  "type": "power",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+  "system": {
+    "description": "O personagem cria ventos rodopiantes para proteção.",
+    "powerSet": "Magic",
+    "isElemental": false,
+    "prerequisites": "Feiticeiro, Ranque 2",
+    "action": "Padrão ou Reação",
+    "trigger": "Dano atravessa o Escudo dos Serafins.",
+    "duration": "Instantânea",
+    "range": "",
+    "cost": "10 de Foco",
+    "effect": "O personagem conjura ventos rodopiantes que ele controla. Todo o movimento de um inimigo dentro de 10 espaços por Ranque do personagem é reduzido pela metade.\n\nO personagem também pode usar essa magia para dissipar fumaça, névoa ou neblina. Se algo assim tiver sido criado por um poder, o personagem faz um teste de Ego com Vantagem contra a defesa de Ego do controlador adversário. Em um sucesso, o poder do controlador termina. Em um sucesso Fantástico, o controlador é derrubado.\n\nAlém disso, os Ventos de Watoomb podem ser usados para reforçar o Escudo dos Serafins. O personagem pode transferir qualquer dano de Saúde que atravesse a proteção do Escudo dos Serafins para o seu Foco, deixando o Escudo dos Serafins intacto.",
+    "numbered": 0,
+    "ability": "ego",
+    "attack": true,
+    "attackKind": "ranged",
+    "attackTarget": "ego",
+    "damageType": "health",
+    "formula": "{1d6,1dm,1d6}",
+    "quantity": 1,
+    "modifiers": [],
+    "attackRange": 0,
+    "attackMultiplier": 0
+  },
+  "effects": [],
+  "_id": "AtdlP7HAZKoP24NW",
+  "folder": "wCDOY8zwDU4tKXQg",
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265910,
+    "modifiedTime": 1797649940298,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!AtdlP7HAZKoP24NW"
+}

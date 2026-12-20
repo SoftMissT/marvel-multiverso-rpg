@@ -1,0 +1,49 @@
+{
+  "name": "Zona da Morte",
+  "type": "power",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+  "system": {
+    "description": "O personagem atira em todo alvo que se move através de sua zona da morte.",
+    "powerSet": "Ranged Weapons",
+    "isElemental": false,
+    "prerequisites": "Fogo de Cobertura, Tiro na Cabeça, Ranque 4",
+    "action": "Reação",
+    "trigger": "Um inimigo na linha de visão do personagem começa a se mover.",
+    "duration": "Instantânea",
+    "range": "",
+    "cost": "15 de Foco",
+    "effect": "O personagem faz um ataque à distância contra o inimigo. Se o ataque for um sucesso, o inimigo sofre dano normal. Em um sucesso Fantástico, o inimigo sofre o dobro de dano. De qualquer forma, o personagem recupera sua reação. Cada alvo só pode ser afetado por este ataque deste personagem uma vez por rodada.",
+    "numbered": 0,
+    "ability": "agl",
+    "attack": true,
+    "attackKind": "ranged",
+    "attackTarget": "agl",
+    "damageType": "health",
+    "formula": "{1d6,1dm,1d6}",
+    "quantity": 1,
+    "modifiers": [],
+    "attackRange": 0,
+    "attackMultiplier": 0
+  },
+  "effects": [],
+  "_id": "FGmnnTt0u8RdJUFu",
+  "folder": "cmDdO5uReNARiXSd",
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265844,
+    "modifiedTime": 1797649940298,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!FGmnnTt0u8RdJUFu"
+}

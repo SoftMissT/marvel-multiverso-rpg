@@ -1,0 +1,49 @@
+{
+  "name": "Ilusão Animada",
+  "type": "power",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+  "system": {
+    "description": "Ao manipular a luz visível, o personagem cria um holograma em movimento.",
+    "powerSet": "Illusion",
+    "isElemental": false,
+    "prerequisites": "Ilusão Estática, Ranque 2",
+    "action": "Padrão",
+    "trigger": "",
+    "duration": "Concentração",
+    "range": "",
+    "cost": "5 de Foco",
+    "effect": "O personagem cria uma ilusão exclusivamente visual em qualquer ponto na linha de visão, a até 50 espaços. A ilusão pode ser qualquer coisa até quatro tamanhos maior que o personagem e pode se mover livremente dentro de seus limites. O personagem perde a Concentração se se afastar mais de 50 espaços da ilusão ou perder a linha de visão com ela.",
+    "numbered": 0,
+    "ability": "",
+    "attack": false,
+    "attackKind": "",
+    "attackTarget": "",
+    "damageType": "health",
+    "formula": "{1d6,1dm,1d6}",
+    "quantity": 1,
+    "modifiers": [],
+    "attackRange": 0,
+    "attackMultiplier": 0
+  },
+  "effects": [],
+  "_id": "pWz4egwetw0e5Dbh",
+  "folder": "1X9IkTQUkkWci11z",
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265779,
+    "modifiedTime": 1797649940304,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!pWz4egwetw0e5Dbh"
+}

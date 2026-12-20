@@ -1,0 +1,49 @@
+{
+  "name": "Viagem Microdimensional",
+  "type": "power",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+  "system": {
+    "description": "O personagem encolhe para fora do universo!",
+    "powerSet": "Resize",
+    "isElemental": false,
+    "prerequisites": "Encolher 4, Ranque 4",
+    "action": "Padrão",
+    "trigger": "",
+    "duration": "Instantânea",
+    "range": "",
+    "cost": "15 de Foco",
+    "effect": "O personagem pode encolher o suficiente para viajar até reinos subatômicos. Ele pode retornar ao seu tamanho normal quando quiser.\n\nObserve que isso é algo que a maioria dos personagens raramente gostaria de fazer, pois os remove completamente de seu universo normal e os coloca em uma dimensão na qual as regras de tempo e espaço funcionam de maneira diferente. O Subespaço, por exemplo, pode ser um ótimo lugar para se esconder, mas há pouco mais de interesse por lá.",
+    "numbered": 0,
+    "ability": "",
+    "attack": false,
+    "attackKind": "",
+    "attackTarget": "",
+    "damageType": "health",
+    "formula": "{1d6,1dm,1d6}",
+    "quantity": 1,
+    "modifiers": [],
+    "attackRange": 0,
+    "attackMultiplier": 0
+  },
+  "effects": [],
+  "_id": "QzJFpQPzILCpmQwz",
+  "folder": "bkSy0G6GtxuFRG5L",
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265853,
+    "modifiedTime": 1797649940301,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!QzJFpQPzILCpmQwz"
+}

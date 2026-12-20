@@ -1,0 +1,49 @@
+{
+  "name": "Clarão",
+  "type": "power",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+  "system": {
+    "description": "O personagem gera um clarão ofuscante de luz.",
+    "powerSet": "Illusion",
+    "isElemental": false,
+    "prerequisites": "Iluminação, Ranque 3",
+    "action": "Padrão",
+    "trigger": "",
+    "duration": "Instantânea",
+    "range": "",
+    "cost": "10 de Foco",
+    "effect": "O personagem faz um teste de Ego e o compara com a defesa de Vigilância de cada inimigo em até 5 espaços. Cada inimigo superado fica cego por um turno. Em um sucesso Fantástico, o clarão também causa dano normal.",
+    "numbered": 0,
+    "ability": "ego",
+    "attack": true,
+    "attackKind": "ranged",
+    "attackTarget": "vig",
+    "damageType": "health",
+    "formula": "{1d6,1dm,1d6}",
+    "quantity": 1,
+    "modifiers": [],
+    "attackRange": 0,
+    "attackMultiplier": 0
+  },
+  "effects": [],
+  "_id": "jsJfXq9vSKfToz7b",
+  "folder": "1X9IkTQUkkWci11z",
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265817,
+    "modifiedTime": 1797649940304,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!jsJfXq9vSKfToz7b"
+}

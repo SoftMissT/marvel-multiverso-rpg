@@ -1,0 +1,36 @@
+{
+  "name": "Obrigação",
+  "type": "tag",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/tags.svg",
+  "system": {
+    "description": "O personagem tem responsabilidades com certas pessoas, lugares ou organizações que dependem dele. Esta tag pode ser selecionada várias vezes, usando muitas categorias diferentes. Isso inclui família, escola, sociedade, esportes, trabalho e assim por diante.",
+    "restriction": "",
+    "rarity": "",
+    "multiple": true,
+    "quantity": 1,
+    "ability": "",
+    "attack": false,
+    "formula": "{1d6,1dm,1d6}"
+  },
+  "_id": "wMWxuWSejSsmLz9S",
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265379,
+    "modifiedTime": 1797648265388,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!wMWxuWSejSsmLz9S"
+}

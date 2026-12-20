@@ -1,0 +1,70 @@
+{
+  "name": "Jornalista",
+  "type": "occupation",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/work.svg",
+  "system": {
+    "description": "O personagem trabalha como repórter ou editor para uma organização de notícias. Isso pode ir do Clarim Diário até a TNM (Ameaças e Perigos). Também pode incluir qualquer tipo de reportagem, seja na TV, no rádio, em jornal impresso ou on-line.",
+    "examples": "Teia de Seda, Homem-Aranha (Peter Parker), Venom (Eddie Brock).",
+    "tags": [],
+    "traits": [
+      {
+        "name": "Público",
+        "type": "trait",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/trait.svg",
+        "system": {
+          "description": "Muitas pessoas acompanham o trabalho do personagem e o tratam com o respeito que ele merece. Ao fazer um teste de Ego, o personagem pode persuadir seu público a fornecer ajuda na forma de informações ou recursos. O Narrador determina o Número-Alvo (NA) do teste de Ego com base no favor solicitado.",
+          "restriction": "",
+          "multiple": false
+        },
+        "effects": []
+      },
+      {
+        "name": "Conexões: Fontes",
+        "type": "trait",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/trait.svg",
+        "system": {
+          "description": "O personagem conhece alguém com acesso e conhecimento em uma área específica. A conexão pode ser um repórter, policial, político, mafioso e assim por diante. Ao fazer um teste de Ego, o personagem pode recorrer ao seu contato para obter ajuda na forma de pistas, informações ou recursos. O Narrador determina o NA do teste de Ego com base no favor solicitado.\n\nEste traço pode ser selecionado várias vezes, usando muitos tipos diferentes. Isso inclui Celebridades, Comunidade, Crime, Espionagem, Militar, Forasteiros, Polícia, Profissional, Fontes, Super-Heróis e assim por diante.",
+          "restriction": "",
+          "multiple": true
+        },
+        "effects": []
+      },
+      {
+        "name": "Comentarista",
+        "type": "trait",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/trait.svg",
+        "system": {
+          "description": "O personagem sabe analisar notícias e contextualizá-las para construir uma história em torno delas. Ele tem Vantagem em rolagens de Ego ou Lógica feitas ao dar sua opinião pela mídia.",
+          "restriction": "",
+          "multiple": false
+        },
+        "effects": []
+      }
+    ],
+    "quantity": 1,
+    "ability": "",
+    "attack": false,
+    "formula": "{1d6,1dm,1d6}"
+  },
+  "_id": "wjImgSkdMZazEEQt",
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265177,
+    "modifiedTime": 1797648265184,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!wjImgSkdMZazEEQt"
+}

@@ -1,0 +1,49 @@
+{
+  "name": "Correr sobre a Água",
+  "type": "power",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+  "system": {
+    "description": "O personagem consegue correr sobre a água.",
+    "powerSet": "Super-Speed",
+    "isElemental": false,
+    "prerequisites": "Corrida Veloz 2, Ranque 3",
+    "action": "",
+    "trigger": "",
+    "duration": "Permanente",
+    "range": "",
+    "cost": "",
+    "effect": "O personagem consegue correr de modo que seus pés deslizem pela superfície da água. Enquanto continuar correndo (mesmo sem sair do lugar), ele não afunda.",
+    "numbered": 0,
+    "ability": "",
+    "attack": false,
+    "attackKind": "",
+    "attackTarget": "",
+    "damageType": "health",
+    "formula": "{1d6,1dm,1d6}",
+    "quantity": 1,
+    "modifiers": [],
+    "attackRange": 0,
+    "attackMultiplier": 0
+  },
+  "effects": [],
+  "_id": "rmUnyPmrZbkJYgCP",
+  "folder": "1RWczpYUgFquXRj0",
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265868,
+    "modifiedTime": 1797649940305,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!rmUnyPmrZbkJYgCP"
+}

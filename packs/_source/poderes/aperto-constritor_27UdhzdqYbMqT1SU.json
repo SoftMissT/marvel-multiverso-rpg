@@ -1,0 +1,49 @@
+{
+  "name": "Aperto Constritor",
+  "type": "power",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+  "system": {
+    "description": "O personagem se enrola em torno de um alvo e o esmaga.",
+    "powerSet": "Plasticity",
+    "isElemental": false,
+    "prerequisites": "Alcance Estendido 1, Soco Reverso, Ranque 3",
+    "action": "Reação",
+    "trigger": "O personagem agarra um inimigo.",
+    "duration": "Concentração",
+    "range": "",
+    "cost": "10 de Foco",
+    "effect": "O personagem realiza um ataque de Corpo a Corpo. Em um sucesso, o inimigo fica paralisado. Em um sucesso Fantástico, o inimigo também sofre dano regular. Durante os turnos subsequentes do personagem, ele pode gastar sua ação de Movimento para fazer um teste de Corpo a Corpo contra a Resiliência do inimigo. Se for bem-sucedido, causa dano regular de Saúde. Em um sucesso Fantástico, causa o dobro de dano.\n\nDurante o turno do inimigo paralisado, este pode fazer um teste de Corpo a Corpo contra a defesa de Corpo a Corpo do personagem para se soltar.",
+    "numbered": 0,
+    "ability": "mle",
+    "attack": true,
+    "attackKind": "close",
+    "attackTarget": "mle",
+    "damageType": "health",
+    "formula": "{1d6,1dm,1d6}",
+    "quantity": 1,
+    "modifiers": [],
+    "attackRange": 0,
+    "attackMultiplier": 0
+  },
+  "effects": [],
+  "_id": "27UdhzdqYbMqT1SU",
+  "folder": "aAk6HImLslHbXDZE",
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265794,
+    "modifiedTime": 1797649940296,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!27UdhzdqYbMqT1SU"
+}

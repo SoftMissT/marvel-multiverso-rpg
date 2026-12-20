@@ -1,0 +1,23 @@
+{
+  "name": "Armas Corpo a Corpo",
+  "type": "Item",
+  "sorting": "a",
+  "sort": 40000,
+  "color": "#7f1d1d",
+  "_id": "oxhKXk76l7cf4qnF",
+  "description": "",
+  "folder": null,
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.4",
+    "createdTime": 1797649940252,
+    "modifiedTime": 1797649940252,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!folders!oxhKXk76l7cf4qnF"
+}

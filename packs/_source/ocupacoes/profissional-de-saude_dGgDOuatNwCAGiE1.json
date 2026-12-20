@@ -1,0 +1,59 @@
+{
+  "name": "Profissional de Saúde",
+  "type": "occupation",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/work.svg",
+  "system": {
+    "description": "O personagem é um médico, enfermeiro, terapeuta ou outra pessoa dedicada a ajudar a curar os outros. Provavelmente tem acesso a um consultório onde exerce seu ofício.",
+    "examples": "Doc Samson, Doutor Estranho, Enfermeira Noturna (Linda Carter), Thor (Jane Foster).",
+    "tags": [],
+    "traits": [
+      {
+        "name": "Clínico",
+        "type": "trait",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/trait.svg",
+        "system": {
+          "description": "O personagem tem Vantagem em testes de Lógica para determinar o que há de errado clinicamente com alguém que ele examina.",
+          "restriction": "",
+          "multiple": false
+        },
+        "effects": []
+      },
+      {
+        "name": "Primeiros Socorros",
+        "type": "trait",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/trait.svg",
+        "system": {
+          "description": "O personagem sabe prestar primeiros socorros. Ele tem Vantagem em testes de Lógica para estancar sangramentos.",
+          "restriction": "",
+          "multiple": false
+        },
+        "effects": []
+      }
+    ],
+    "quantity": 1,
+    "ability": "",
+    "attack": false,
+    "formula": "{1d6,1dm,1d6}"
+  },
+  "_id": "dGgDOuatNwCAGiE1",
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265176,
+    "modifiedTime": 1797648265183,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!dGgDOuatNwCAGiE1"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "Balanceador de Combates (p. 300)",
+  "type": "script",
+  "img": "icons/svg/combat.svg",
+  "command": "game.MarvelMultiverse.openCombatBalancer();",
+  "_id": "3tRNz4gMhXCrdOAq",
+  "author": "z8UthNVuyfkKa7y6",
+  "scope": "global",
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.4",
+    "createdTime": 1797652421270,
+    "modifiedTime": 1797652421270,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!macros!3tRNz4gMhXCrdOAq"
+}

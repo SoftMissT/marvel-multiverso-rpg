@@ -1,0 +1,70 @@
+{
+  "name": "Militar",
+  "type": "occupation",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/work.svg",
+  "system": {
+    "description": "O personagem serve (ou já serviu) em uma organização militar e confia nesse treinamento. Às vezes pode contar com a ajuda de seus companheiros de farda. Pode ter trabalhado para uma nação ou possivelmente como parte de um grupo mercenário.\n\nSe estiver na ativa, seu tempo frequentemente não pertence a si mesmo, e ele deve escolher a tag Obrigação: Dever.",
+    "examples": "Capitão América (Steve Rogers), Capitã Marvel (Carol Danvers), Máquina de Combate, Wolverine (Logan).",
+    "tags": [],
+    "traits": [
+      {
+        "name": "Pronto para Batalha",
+        "type": "trait",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/trait.svg",
+        "system": {
+          "description": "O personagem está sempre mentalmente preparado para o início de qualquer confusão. Adicione +30 de Foco.",
+          "restriction": "",
+          "multiple": false
+        },
+        "effects": []
+      },
+      {
+        "name": "Conexões: Militares",
+        "type": "trait",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/trait.svg",
+        "system": {
+          "description": "O personagem conhece alguém com acesso e conhecimento em uma área específica. A conexão pode ser um repórter, policial, político, mafioso e assim por diante. Ao fazer um teste de Ego, o personagem pode recorrer ao seu contato para obter ajuda na forma de pistas, informações ou recursos. O Narrador determina o NA do teste de Ego com base no favor solicitado.\n\nEste traço pode ser selecionado várias vezes, usando muitos tipos diferentes. Isso inclui Celebridades, Comunidade, Crime, Espionagem, Militar, Forasteiros, Polícia, Profissional, Fontes, Super-Heróis e assim por diante.",
+          "restriction": "",
+          "multiple": true
+        },
+        "effects": []
+      },
+      {
+        "name": "Consciência Situacional",
+        "type": "trait",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/trait.svg",
+        "system": {
+          "description": "O personagem é treinado para estar sempre atento a problemas. Ele tem Vantagem em testes de iniciativa.",
+          "restriction": "",
+          "multiple": false
+        },
+        "effects": []
+      }
+    ],
+    "quantity": 1,
+    "ability": "",
+    "attack": false,
+    "formula": "{1d6,1dm,1d6}"
+  },
+  "_id": "6ou2OUlUKcGhkRML",
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265179,
+    "modifiedTime": 1797648265185,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!6ou2OUlUKcGhkRML"
+}

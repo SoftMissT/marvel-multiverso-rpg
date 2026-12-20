@@ -1,0 +1,49 @@
+{
+  "name": "Soco Reverso",
+  "type": "power",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+  "system": {
+    "description": "O personagem consegue esticar o braço além de um inimigo e socá-lo pelas costas.",
+    "powerSet": "Plasticity",
+    "isElemental": false,
+    "prerequisites": "Ossos Flexíveis 1, Ranque 2",
+    "action": "Padrão",
+    "trigger": "",
+    "duration": "Instantânea",
+    "range": "",
+    "cost": "5 de Foco",
+    "effect": "O personagem faz um ataque corpo a corpo com Vantagem contra um inimigo. Se o ataque for um sucesso, o inimigo sofre dano normal. Em um sucesso Fantástico, o inimigo sofre o dobro de dano e fica atordoado por uma rodada.",
+    "numbered": 0,
+    "ability": "mle",
+    "attack": true,
+    "attackKind": "close",
+    "attackTarget": "mle",
+    "damageType": "health",
+    "formula": "{1d6,1dm,1d6}",
+    "quantity": 1,
+    "modifiers": [],
+    "attackRange": 0,
+    "attackMultiplier": 0
+  },
+  "effects": [],
+  "_id": "xlK2d6o2GCPmHTbI",
+  "folder": "aAk6HImLslHbXDZE",
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265866,
+    "modifiedTime": 1797649940306,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!xlK2d6o2GCPmHTbI"
+}

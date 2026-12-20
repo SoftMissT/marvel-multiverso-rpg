@@ -1,0 +1,35 @@
+{
+  "name": "Ataque Característico",
+  "type": "trait",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/trait.svg",
+  "system": {
+    "description": "O personagem é conhecido por preferir um tipo específico de arma ou poder de ataque. Ele tem Vantagem ao realizar ataques dessa maneira.\n\nEste traço pode ser escolhido mais de uma vez, mas cada vez deve ser com um tipo diferente de arma ou poder de ataque.",
+    "restriction": "",
+    "multiple": true,
+    "quantity": 1,
+    "ability": "",
+    "attack": false,
+    "formula": "{1d6,1dm,1d6}"
+  },
+  "effects": [],
+  "_id": "1LjcAzO4KHaLa42O",
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265281,
+    "modifiedTime": 1797648265291,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!1LjcAzO4KHaLa42O"
+}

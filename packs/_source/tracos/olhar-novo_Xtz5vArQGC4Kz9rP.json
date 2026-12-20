@@ -1,0 +1,35 @@
+{
+  "name": "Olhar Novo",
+  "type": "trait",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/trait.svg",
+  "system": {
+    "description": "O personagem tem seu próprio jeito de fazer as coisas. Isso muitas vezes o faz parecer estranho para quem está ao redor, mas significa que ele consegue trazer novas perspectivas para problemas existentes. Ele tem Vantagem em testes de Lógica quando enfrenta algo pela primeira vez.",
+    "restriction": "",
+    "multiple": false,
+    "quantity": 1,
+    "ability": "",
+    "attack": false,
+    "formula": "{1d6,1dm,1d6}"
+  },
+  "effects": [],
+  "_id": "Xtz5vArQGC4Kz9rP",
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265274,
+    "modifiedTime": 1797648265288,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!Xtz5vArQGC4Kz9rP"
+}

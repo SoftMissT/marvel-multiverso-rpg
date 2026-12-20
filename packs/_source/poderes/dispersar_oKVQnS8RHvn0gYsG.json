@@ -1,0 +1,49 @@
+{
+  "name": "Dispersar",
+  "type": "power",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+  "system": {
+    "description": "O personagem alerta os aliados para tomarem medidas evasivas.",
+    "powerSet": "Tactics",
+    "isElemental": false,
+    "prerequisites": "Jogar-se no Chão, Ranque 3",
+    "action": "Reação",
+    "trigger": "Um inimigo na linha de visão declara um ataque contra um aliado ao alcance da voz.",
+    "duration": "Instantânea",
+    "range": "",
+    "cost": "10 de Foco",
+    "effect": "Quaisquer aliados ao alcance da voz podem ser afetados, até uma quantidade igual ao Ranque do personagem. Cada aliado afetado pode se afastar de você usando metade do seu Deslocamento e então cair derrubado. Se isso tornar o aliado um alvo inválido para o ataque inicial, esse ataque falha automaticamente.",
+    "numbered": 0,
+    "ability": "",
+    "attack": false,
+    "attackKind": "",
+    "attackTarget": "",
+    "damageType": "health",
+    "formula": "{1d6,1dm,1d6}",
+    "quantity": 1,
+    "modifiers": [],
+    "attackRange": 0,
+    "attackMultiplier": 0
+  },
+  "effects": [],
+  "_id": "oKVQnS8RHvn0gYsG",
+  "folder": "hzPRcRt8mY3TVm9H",
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265868,
+    "modifiedTime": 1797649940304,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!oKVQnS8RHvn0gYsG"
+}

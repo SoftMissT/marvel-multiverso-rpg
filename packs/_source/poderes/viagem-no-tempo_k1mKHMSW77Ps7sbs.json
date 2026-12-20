@@ -1,0 +1,49 @@
+{
+  "name": "Viagem no Tempo",
+  "type": "power",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+  "system": {
+    "description": "O personagem se move de uma época para outra.",
+    "powerSet": "Omniversal Travel",
+    "isElemental": false,
+    "prerequisites": "Ranque 3",
+    "action": "Padrão ou Movimento",
+    "trigger": "",
+    "duration": "Instantânea",
+    "range": "",
+    "cost": "10 de Foco",
+    "effect": "O personagem se desloca instantaneamente de sua época atual para outra época — por exemplo, do presente para 1962. Ao se mover para a outra época, ele pode chegar a qualquer lugar em que já tenha estado antes. Caso contrário, chega ao espaço livre correspondente mais próximo na outra época.",
+    "numbered": 0,
+    "ability": "",
+    "attack": false,
+    "attackKind": "",
+    "attackTarget": "",
+    "damageType": "health",
+    "formula": "{1d6,1dm,1d6}",
+    "quantity": 1,
+    "modifiers": [],
+    "attackRange": 0,
+    "attackMultiplier": 0
+  },
+  "effects": [],
+  "_id": "k1mKHMSW77Ps7sbs",
+  "folder": "AW48zktne9o7C0F3",
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265901,
+    "modifiedTime": 1797649940304,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!k1mKHMSW77Ps7sbs"
+}

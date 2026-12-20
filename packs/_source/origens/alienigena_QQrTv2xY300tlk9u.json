@@ -1,0 +1,58 @@
+{
+  "name": "Alienígena",
+  "type": "origin",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/origin.svg",
+  "system": {
+    "description": "O personagem não é humano e provavelmente não é da Terra, ou pelo menos não da Terra-616. O Multiverso Marvel apresenta todo tipo de raças alienígenas diferentes. As mais comuns entre elas — Kree, Skrulls e assim por diante — possuem suas próprias entradas. Se o personagem não se encaixar em nenhuma dessas, esta origem se aplica.",
+    "examples": "Dinossauro Demônio, Gamora, Groot, Rocket Raccoon.",
+    "suggestedOccupation": "Forasteiro.",
+    "limitation": "",
+    "tags": [
+      {
+        "name": "Herança Alienígena",
+        "type": "tag",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/tags.svg",
+        "system": {
+          "description": "O personagem — ou pelo menos um de seus ancestrais — não é da Terra. Escolha uma raça alienígena à qual ele pertença. Se ele não foi criado na Terra, deve considerar escolher a ocupação Forasteiro.",
+          "restriction": "",
+          "rarity": "",
+          "multiple": false
+        }
+      },
+      {
+        "name": "Extreme Appearance (common)",
+        "type": "tag",
+        "system": {}
+      }
+    ],
+    "traits": [],
+    "powers": [],
+    "quantity": 1,
+    "ability": "",
+    "attack": false,
+    "formula": "{1d6,1dm,1d6}",
+    "suggestedTags": [],
+    "minimumRank": 0
+  },
+  "_id": "QQrTv2xY300tlk9u",
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265079,
+    "modifiedTime": 1797648265099,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!QQrTv2xY300tlk9u"
+}

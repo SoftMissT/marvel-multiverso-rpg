@@ -1,0 +1,36 @@
+{
+  "name": "Mahd Wy’ry",
+  "type": "tag",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/tags.svg",
+  "system": {
+    "description": "O personagem vive por tanto tempo que suas memórias acumuladas têm o potencial de levá-lo à loucura. A única cura para essa condição é morrer e então renascer com uma restauração de sua mente a partir de um backup limpo. Isso acontece raramente, mas a doença pode progredir rapidamente depois de começar.",
+    "restriction": "Apenas para Eternos.",
+    "rarity": "",
+    "multiple": false,
+    "quantity": 1,
+    "ability": "",
+    "attack": false,
+    "formula": "{1d6,1dm,1d6}"
+  },
+  "_id": "36kERye9Fex6SVlL",
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265378,
+    "modifiedTime": 1797648265388,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!36kERye9Fex6SVlL"
+}

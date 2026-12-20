@@ -1,0 +1,82 @@
+{
+  "name": "Policial",
+  "type": "occupation",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/work.svg",
+  "system": {
+    "description": "O personagem trabalha como agente da lei. Pode ser qualquer coisa, desde um policial municipal até um agente da S.H.I.E.L.D. Ele possui grande autoridade dentro de sua jurisdição e frequentemente impõe respeito fora dela também.",
+    "examples": "Nick Fury Jr., Tocha Humana (Jim Hammond), Maria Hill, Fóton (Monica Rambeau).",
+    "tags": [
+      {
+        "name": "Autoridade",
+        "type": "tag",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/tags.svg",
+        "system": {
+          "description": "O personagem possui algum tipo de autoridade legal. Ele pode ser um oficial comissionado, corsário, caçador de recompensas, médico, comerciante de armas de fogo, advogado, farmacêutico, policial, investigador particular, prefeito, governador e assim por diante. Esta tag pode ser selecionada várias vezes, se apropriado.",
+          "restriction": "",
+          "rarity": "",
+          "multiple": true
+        }
+      },
+      {
+        "name": "Reforços",
+        "type": "tag",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/tags.svg",
+        "system": {
+          "description": "O personagem faz parte de uma organização — como uma força policial — que pode chamar para obter reforços imediatos a qualquer momento.",
+          "restriction": "",
+          "rarity": "",
+          "multiple": false
+        }
+      }
+    ],
+    "traits": [
+      {
+        "name": "Interrogatório",
+        "type": "trait",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/trait.svg",
+        "system": {
+          "description": "O personagem sabe fazer as perguntas certas do jeito certo. Ele tem Vantagem em testes de Ego ou Lógica feitos ao fazer perguntas.",
+          "restriction": "",
+          "multiple": false
+        },
+        "effects": []
+      },
+      {
+        "name": "Investigação",
+        "type": "trait",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/trait.svg",
+        "system": {
+          "description": "O personagem é um investigador especialista. Ele tem Vantagem em testes de Vigilância para localizar pistas e em testes de Lógica relacionados a interpretar pistas. Se tiver acesso a um laboratório forense no momento, ganha uma segunda Vantagem nesses testes.",
+          "restriction": "",
+          "multiple": false
+        },
+        "effects": []
+      }
+    ],
+    "quantity": 1,
+    "ability": "",
+    "attack": false,
+    "formula": "{1d6,1dm,1d6}"
+  },
+  "_id": "OH4OCxcxFaIGZZpP",
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265178,
+    "modifiedTime": 1797648265184,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!OH4OCxcxFaIGZZpP"
+}

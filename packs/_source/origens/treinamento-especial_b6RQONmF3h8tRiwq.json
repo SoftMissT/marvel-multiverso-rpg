@@ -1,0 +1,53 @@
+{
+  "name": "Treinamento Especial",
+  "type": "origin",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/origin.svg",
+  "system": {
+    "description": "Os poderes do personagem vêm de longas horas de prática. Seu foco intenso lhe concede habilidades que espantariam a maioria das pessoas.",
+    "examples": "Gavião Arqueiro (Clint Barton), Gaviã Arqueira (Kate Bishop), Nick Fury Jr., Shang-Chi.",
+    "suggestedOccupation": "",
+    "limitation": "A menos que o personagem tenha outra origem, ele não pode escolher poderes que lhe concedam capacidades sobre-humanas. Os conjuntos de poderes permitidos incluem Artes Marciais, Armas Corpo a Corpo, Armas à Distância, Portador de Escudo e Táticas. Ele também pode escolher poderes Básicos que um humano comum poderia razoavelmente ter. Consulte a lista de poderes Básicos na página 80.",
+    "tags": [],
+    "traits": [
+      {
+        "name": "Determinação",
+        "type": "trait",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/trait.svg",
+        "system": {
+          "description": "O personagem nunca desiste, mesmo quando se sente no seu pior momento. Enquanto estiver desmoralizado, ele não sofre Problema em todas as ações, embora ainda não possa manter concentração nem gastar mais Foco.",
+          "restriction": "",
+          "multiple": false
+        },
+        "effects": []
+      }
+    ],
+    "powers": [],
+    "quantity": 1,
+    "ability": "",
+    "attack": false,
+    "formula": "{1d6,1dm,1d6}",
+    "suggestedTags": [],
+    "minimumRank": 0
+  },
+  "_id": "b6RQONmF3h8tRiwq",
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265095,
+    "modifiedTime": 1797648265105,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!b6RQONmF3h8tRiwq"
+}

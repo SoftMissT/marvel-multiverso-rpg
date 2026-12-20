@@ -1,0 +1,43 @@
+{
+  "name": "Granada de Fragmentação",
+  "type": "weapon",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/weapons.svg",
+  "system": {
+    "description": "<p><strong>Regra adicional (p. 36):</strong> Afeta todos a até 2 espaços de onde cair (com linha de visão da granada). Escolha um espaço e faça um teste Desafiador de Agilidade; se falhar, role 1d6 para saber a quantos espaços do alvo ela cai (direção a critério do Narrador). Compare o resultado com a defesa de Agilidade de cada personagem atingível. A granada usa o próprio multiplicador de dano (×2) no lugar do multiplicador do atacante. Em sucesso Fantástico, causa o dobro (×4) no personagem do espaço onde caiu e dano regular nos demais.</p>",
+    "kind": "ranged",
+    "attackKind": "ranged",
+    "range": "10 espaços",
+    "ability": "agl",
+    "attack": true,
+    "attackTarget": "agl",
+    "damageMultiplierBonus": "×2",
+    "damageType": "health",
+    "formula": "{1d6,1dm,1d6}",
+    "quantity": 1,
+    "equipped": false,
+    "attackRange": 0,
+    "attackMultiplier": 0,
+    "rule": "Afeta todos a até 2 espaços de onde cair (com linha de visão da granada). Escolha um espaço e faça um teste Desafiador de Agilidade; se falhar, role 1d6 para saber a quantos espaços do alvo ela cai (direção a critério do Narrador). Compare o resultado com a defesa de Agilidade de cada personagem atingível. A granada usa o próprio multiplicador de dano (×2) no lugar do multiplicador do atacante. Em sucesso Fantástico, causa o dobro (×4) no personagem do espaço onde caiu e dano regular nos demais."
+  },
+  "_id": "LpJfbhN72aaYlbN1",
+  "effects": [],
+  "folder": "clqs7qL5Lvoa9eEl",
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648266667,
+    "modifiedTime": 1797650115803,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!LpJfbhN72aaYlbN1"
+}

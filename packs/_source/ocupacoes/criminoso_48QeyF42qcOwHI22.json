@@ -1,0 +1,71 @@
+{
+  "name": "Criminoso",
+  "type": "occupation",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/work.svg",
+  "system": {
+    "description": "O personagem fez algo que o colocou do lado errado da lei. Ele pode ter passado um tempo na prisão por seus crimes, ou pode ter saído impune. O fato de infringir a lei não faz dele necessariamente uma pessoa má, mas os agentes da lei geralmente não se importam com esse tipo de distinção.\n\nSe estiver atualmente procurado pela lei por seus crimes, ele também deve escolher a tag Caçado. Se tiver cumprido pena, deve escolher também a tag Condenado.",
+    "examples": "Homem-Formiga (Scott Lang), Gata Negra, Gambit.",
+    "tags": [
+      {
+        "name": "Acesso ao Mercado Negro",
+        "type": "tag",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/tags.svg",
+        "system": {
+          "description": "O personagem sabe como e onde comprar e vender itens difíceis de encontrar e potencialmente ilegais.",
+          "restriction": "",
+          "rarity": "",
+          "multiple": false
+        }
+      },
+      {
+        "name": "Manha das Ruas",
+        "type": "tag",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/tags.svg",
+        "system": {
+          "description": "O personagem sabe como as coisas funcionam nas ruas, quem comanda vários empreendimentos criminosos e como evitar problemas com eles.",
+          "restriction": "",
+          "rarity": "",
+          "multiple": false
+        }
+      }
+    ],
+    "traits": [
+      {
+        "name": "Conexões: Criminosos",
+        "type": "trait",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/trait.svg",
+        "system": {
+          "description": "O personagem conhece alguém com acesso e conhecimento em uma área específica. A conexão pode ser um repórter, policial, político, mafioso e assim por diante. Ao fazer um teste de Ego, o personagem pode recorrer ao seu contato para obter ajuda na forma de pistas, informações ou recursos. O Narrador determina o NA do teste de Ego com base no favor solicitado.\n\nEste traço pode ser selecionado várias vezes, usando muitos tipos diferentes. Isso inclui Celebridades, Comunidade, Crime, Espionagem, Militar, Forasteiros, Polícia, Profissional, Fontes, Super-Heróis e assim por diante.",
+          "restriction": "",
+          "multiple": true
+        },
+        "effects": []
+      }
+    ],
+    "quantity": 1,
+    "ability": "",
+    "attack": false,
+    "formula": "{1d6,1dm,1d6}"
+  },
+  "_id": "48QeyF42qcOwHI22",
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265175,
+    "modifiedTime": 1797648265183,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!48QeyF42qcOwHI22"
+}

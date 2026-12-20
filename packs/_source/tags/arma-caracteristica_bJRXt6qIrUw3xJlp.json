@@ -1,0 +1,36 @@
+{
+  "name": "Arma Característica",
+  "type": "tag",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/tags.svg",
+  "system": {
+    "description": "O personagem é conhecido por possuir e usar um tipo específico de arma, como o arco do Gavião Arqueiro ou os sais da Elektra.\n\nEsta tag pode ser escolhida mais de uma vez, mas cada vez deve ser com uma arma diferente.",
+    "restriction": "",
+    "rarity": "",
+    "multiple": true,
+    "quantity": 1,
+    "ability": "",
+    "attack": false,
+    "formula": "{1d6,1dm,1d6}"
+  },
+  "_id": "bJRXt6qIrUw3xJlp",
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265381,
+    "modifiedTime": 1797648265389,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!bJRXt6qIrUw3xJlp"
+}

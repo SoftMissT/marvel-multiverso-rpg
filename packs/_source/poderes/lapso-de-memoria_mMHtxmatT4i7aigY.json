@@ -1,0 +1,49 @@
+{
+  "name": "Lapso de Memória",
+  "type": "power",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+  "system": {
+    "description": "O personagem apaga um pedaço da memória de alguém.",
+    "powerSet": "Telepathy",
+    "isElemental": false,
+    "prerequisites": "Elo Telepático, Ranque 2",
+    "action": "Padrão",
+    "trigger": "",
+    "duration": "Permanente",
+    "range": "",
+    "cost": "5 de Foco",
+    "effect": "O personagem faz com que um alvo com o qual tenha estabelecido um Elo Telepático esqueça algo que aconteceu na última hora. Essa lacuna pode durar até uma hora.\n\nO personagem faz um teste de Lógica contra a defesa de Lógica do alvo. Em um sucesso, as memórias são esquecidas. Em um sucesso Fantástico, o alvo tem Problema em testes para recuperar essas memórias no futuro.\n\nSempre que o alvo tiver um bom motivo para questionar o vazio em sua memória, pode fazer um teste de Lógica para recuperá-la. Se tiver sucesso, a memória original retorna de imediato. Em um sucesso Fantástico, ele sabe com certeza quem fez isso com ele.",
+    "numbered": 0,
+    "ability": "log",
+    "attack": true,
+    "attackKind": "ranged",
+    "attackTarget": "log",
+    "damageType": "health",
+    "formula": "{1d6,1dm,1d6}",
+    "quantity": 1,
+    "modifiers": [],
+    "attackRange": 0,
+    "attackMultiplier": 0
+  },
+  "effects": [],
+  "_id": "mMHtxmatT4i7aigY",
+  "folder": "kSPEyQzSHMfxzgvk",
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265845,
+    "modifiedTime": 1797649940304,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!mMHtxmatT4i7aigY"
+}

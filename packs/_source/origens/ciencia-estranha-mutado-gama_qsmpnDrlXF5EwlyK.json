@@ -1,0 +1,92 @@
+{
+  "name": "Ciência Estranha: Mutado Gama",
+  "type": "origin",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/origin.svg",
+  "system": {
+    "description": "O personagem possui uma mutação genética que lhe concedeu poderes ao ser exposto a radiação gama suficiente, transformando-o fisicamente. Isso costuma dar uma aparência monstruosa e alterar drasticamente sua coloração, geralmente para verde, embora alguns fiquem vermelhos ou até azuis. Muitas vezes, também conseguem voltar à sua forma original.",
+    "examples": "Doc Samson, Harpia (Betty Banner), Hulk (Bruce Banner), Hulk Vermelho (Thaddeus “Thunderbolt” Ross).",
+    "suggestedOccupation": "",
+    "limitation": "",
+    "tags": [
+      {
+        "name": "Extreme Appearance (common in gamma mutate form)",
+        "type": "tag",
+        "system": {}
+      },
+      {
+        "name": "Porta Verde",
+        "type": "tag",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/tags.svg",
+        "system": {
+          "description": "Após ser morto, o personagem pode voltar à vida atravessando a Porta Verde, um portal que conecta uma parte do pós-vida à Terra. Isso o torna efetivamente imortal.",
+          "restriction": "Apenas para mutados gama.",
+          "rarity": "",
+          "multiple": false
+        }
+      },
+      {
+        "name": "Imunidade: Gamma Radiation",
+        "type": "tag",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/tags.svg",
+        "system": {
+          "description": "O personagem é imune aos efeitos habituais de algo. Isso pode ser selecionado várias vezes.",
+          "restriction": "",
+          "rarity": "",
+          "multiple": true
+        }
+      },
+      {
+        "name": "Radioativo",
+        "type": "tag",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/tags.svg",
+        "system": {
+          "description": "O personagem emite constantemente baixos níveis de algum tipo de radiação. Isso pode ser detectado por um contador Geiger.",
+          "restriction": "",
+          "rarity": "",
+          "multiple": false
+        }
+      }
+    ],
+    "traits": [
+      {
+        "name": "Excêntrico",
+        "type": "trait",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/trait.svg",
+        "system": {
+          "description": "O personagem tem algo estranho (ou até maravilhoso) a seu respeito. Isso faz com que as pessoas tenham reações fortes em relação a ele, tanto boas quanto ruins. Ele tem Vantagem em todos os testes de Ego para persuadir pessoas inclinadas a gostar dele e Problema em todos os testes de Ego contra pessoas inclinadas a não gostar dele.",
+          "restriction": "",
+          "multiple": false
+        },
+        "effects": []
+      }
+    ],
+    "powers": [],
+    "quantity": 1,
+    "ability": "",
+    "attack": false,
+    "formula": "{1d6,1dm,1d6}",
+    "suggestedTags": [],
+    "minimumRank": 0
+  },
+  "_id": "qsmpnDrlXF5EwlyK",
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265098,
+    "modifiedTime": 1797648265106,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!qsmpnDrlXF5EwlyK"
+}

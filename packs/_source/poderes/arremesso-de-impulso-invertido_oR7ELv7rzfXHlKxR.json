@@ -1,0 +1,49 @@
+{
+  "name": "Arremesso de Impulso Invertido",
+  "type": "power",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+  "system": {
+    "description": "O personagem usa o próprio impulso do atacante para arremessá-lo ao chão.",
+    "powerSet": "Martial Arts",
+    "isElemental": false,
+    "prerequisites": "Postura Defensiva, Ranque 2",
+    "action": "Reação",
+    "trigger": "Enquanto Postura Defensiva estiver ativa, um ataque corpo a corpo contra o personagem erra.",
+    "duration": "Instantânea",
+    "range": "",
+    "cost": "5 de Foco",
+    "effect": "O atacante é derrubado e sofre metade do dano que seu ataque teria causado caso tivesse acertado.",
+    "numbered": 0,
+    "ability": "",
+    "attack": false,
+    "attackKind": "",
+    "attackTarget": "",
+    "damageType": "health",
+    "formula": "{1d6,1dm,1d6}",
+    "quantity": 1,
+    "modifiers": [],
+    "attackRange": 0,
+    "attackMultiplier": 0
+  },
+  "effects": [],
+  "_id": "oR7ELv7rzfXHlKxR",
+  "folder": "0QQrmxZFo5HCfG8I",
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265867,
+    "modifiedTime": 1797649940304,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!oR7ELv7rzfXHlKxR"
+}

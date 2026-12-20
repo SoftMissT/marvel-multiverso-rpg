@@ -1,0 +1,64 @@
+{
+  "name": "Deviante",
+  "type": "origin",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/origin.svg",
+  "system": {
+    "description": "O personagem pertence à espécie Homo descendus, uma raça variante da humanidade criada pelos Celestiais. Eles estão espalhados pela Terra, mas vivem principalmente em cidades subterrâneas sob o Oceano Pacífico, perto da Lemúria.\n\nOriginalmente foram criados apenas cem Deviantes, mas muitos outros nasceram ao longo dos milênios desde então. Eles variam enormemente na aparência física, surgindo em todos os tamanhos, formatos, cores e texturas. Cada um nasce com uma mutação física única, e possuem a capacidade genética latente de desenvolver poderes, de forma muito semelhante aos mutantes.\n\nOs Eternos são compelidos a matar mutantes Deviantes como parte de seu princípio “Corrigir desvios em excesso”.",
+    "examples": "Irmão Tode, Karkas, Kro.",
+    "suggestedOccupation": "Forasteiro.",
+    "limitation": "",
+    "tags": [
+      {
+        "name": "Aparência Extrema",
+        "type": "tag",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/tags.svg",
+        "system": {
+          "description": "O personagem tem uma aparência muito diferente da de uma pessoa comum (onde quer que esteja) e não consegue esconder sua identidade facilmente. Quando esta tag aparece nas origens deste capítulo, ela pode trazer outras informações úteis, como se uma aparência extrema é comum.",
+          "restriction": "",
+          "rarity": "",
+          "multiple": false
+        }
+      },
+      {
+        "name": "Procurado",
+        "type": "tag",
+        "img": "systems/marvel-multiverso-rpg/assets/icons/tags.svg",
+        "system": {
+          "description": "O personagem é procurado pela lei por crimes que supostamente (ou de fato) cometeu. Se for capturado pela polícia, pode ser preso, julgado por seus crimes e potencialmente enviado para a cadeia.",
+          "restriction": "",
+          "rarity": "",
+          "multiple": false
+        }
+      }
+    ],
+    "traits": [],
+    "powers": [],
+    "quantity": 1,
+    "ability": "",
+    "attack": false,
+    "formula": "{1d6,1dm,1d6}",
+    "suggestedTags": [],
+    "minimumRank": 0
+  },
+  "_id": "qBasuMljnsXCJgxR",
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265083,
+    "modifiedTime": 1797648265101,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!qBasuMljnsXCJgxR"
+}

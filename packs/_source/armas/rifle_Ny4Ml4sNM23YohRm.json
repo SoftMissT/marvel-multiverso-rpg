@@ -1,0 +1,43 @@
+{
+  "name": "Rifle",
+  "type": "weapon",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/weapons.svg",
+  "system": {
+    "description": "<p><strong>Regra adicional (p. 36):</strong> Ataques com esta arma contra alvos a 5 espaços ou menos têm Problema.</p>",
+    "kind": "ranged",
+    "attackKind": "ranged",
+    "range": "20 espaços",
+    "ability": "agl",
+    "attack": true,
+    "attackTarget": "agl",
+    "damageMultiplierBonus": "+1",
+    "damageType": "health",
+    "formula": "{1d6,1dm,1d6}",
+    "quantity": 1,
+    "equipped": false,
+    "attackRange": 0,
+    "attackMultiplier": 0,
+    "rule": "Ataques com esta arma contra alvos a 5 espaços ou menos têm Problema."
+  },
+  "_id": "Ny4Ml4sNM23YohRm",
+  "effects": [],
+  "folder": "clqs7qL5Lvoa9eEl",
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648266666,
+    "modifiedTime": 1797650115803,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!Ny4Ml4sNM23YohRm"
+}

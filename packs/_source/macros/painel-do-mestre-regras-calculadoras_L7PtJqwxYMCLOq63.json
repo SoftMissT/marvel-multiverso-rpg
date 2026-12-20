@@ -1,0 +1,28 @@
+{
+  "name": "Painel do Mestre (Regras & Calculadoras)",
+  "type": "script",
+  "img": "icons/svg/dice-target.svg",
+  "command": "game.MarvelMultiverse.openRulesHub();",
+  "_id": "L7PtJqwxYMCLOq63",
+  "author": "z8UthNVuyfkKa7y6",
+  "scope": "global",
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.4",
+    "createdTime": 1797652421265,
+    "modifiedTime": 1797652421266,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!macros!L7PtJqwxYMCLOq63"
+}

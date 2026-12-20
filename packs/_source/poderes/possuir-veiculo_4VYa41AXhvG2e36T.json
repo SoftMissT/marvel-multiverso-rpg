@@ -1,0 +1,49 @@
+{
+  "name": "Possuir Veículo",
+  "type": "power",
+  "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
+  "system": {
+    "description": "O personagem assume o controle de um veículo.",
+    "powerSet": "Magic",
+    "isElemental": false,
+    "prerequisites": "Amaldiçoado, Ranque 3",
+    "action": "Padrão",
+    "trigger": "",
+    "duration": "Concentração",
+    "range": "",
+    "cost": "10 de Foco",
+    "effect": "O personagem assume o controle mágico de um veículo no qual esteja dentro ou tocando. Fogo infernal envolve o exterior do veículo, mas não lhe causa dano. Qualquer um que entre em contato com ele, porém, sofre dano normal com um Multiplicador de Dano igual ao Ranque do personagem. Em um sucesso Fantástico, causa dano normal de Saúde e dano normal de Foco em vez disso.\n\nO personagem controla o veículo pela força de vontade, desde que esteja a até 20 espaços vezes o Ranque do personagem. Ele usa seu Ego para todos os testes para operá-lo e recebe Vantagem em todos esses testes.\n\nO deslocamento do veículo dobra. Ele pode escalar paredes nessa velocidade e até fazer saltos nessa mesma velocidade.",
+    "numbered": 0,
+    "ability": "",
+    "attack": false,
+    "attackKind": "",
+    "attackTarget": "",
+    "damageType": "focus",
+    "formula": "{1d6,1dm,1d6}",
+    "quantity": 1,
+    "modifiers": [],
+    "attackRange": 0,
+    "attackMultiplier": 0
+  },
+  "effects": [],
+  "_id": "4VYa41AXhvG2e36T",
+  "folder": "wCDOY8zwDU4tKXQg",
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "z8UthNVuyfkKa7y6": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.3",
+    "createdTime": 1797648265863,
+    "modifiedTime": 1797649940296,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!4VYa41AXhvG2e36T"
+}

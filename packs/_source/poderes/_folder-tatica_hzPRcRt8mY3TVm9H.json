@@ -1,0 +1,23 @@
+{
+  "name": "Tática",
+  "type": "Item",
+  "sorting": "a",
+  "sort": 170000,
+  "color": "#334155",
+  "_id": "hzPRcRt8mY3TVm9H",
+  "description": "",
+  "folder": null,
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.4",
+    "createdTime": 1797649940253,
+    "modifiedTime": 1797649940253,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!folders!hzPRcRt8mY3TVm9H"
+}
