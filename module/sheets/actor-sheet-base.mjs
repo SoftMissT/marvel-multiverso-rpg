@@ -43,15 +43,34 @@ export function applySheetTheme(element, hex) {
     const r = Number.parseInt(clean.slice(1, 3), 16);
     const g = Number.parseInt(clean.slice(3, 5), 16);
     const b = Number.parseInt(clean.slice(5, 7), 16);
-    const shade = (factor) => {
-        const sr = Math.round(r * factor);
-        const sg = Math.round(g * factor);
-        const sb = Math.round(b * factor);
-        return `#${[sr, sg, sb].map((v) => v.toString(16).padStart(2, '0')).join('')}`;
+    const rgbShade = (factor) => [
+        Math.round(r * factor),
+        Math.round(g * factor),
+        Math.round(b * factor),
+    ];
+    const toHex = ([sr, sg, sb]) =>
+        `#${[sr, sg, sb].map((v) => v.toString(16).padStart(2, '0')).join('')}`;
+    const relLuminance = ([cr, cg, cb]) => {
+        const lin = [cr, cg, cb].map((c) => {
+            const s = c / 255;
+            return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+        });
+        return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2];
     };
+    const darkRgb = rgbShade(0.58);
+    const deepRgb = rgbShade(0.24);
+    const baseLum = relLuminance([r, g, b]);
+    const darkLum = relLuminance(darkRgb);
+    const onAccent = baseLum > 0.5 ? '#111118' : '#ffffff';
+    const onAccentDark = darkLum > 0.5 ? '#111118' : '#ffffff';
+    const accentText = baseLum > 0.45 ? toHex(rgbShade(0.52)) : clean;
+
     element.style.setProperty('--mm-accent', clean);
-    element.style.setProperty('--mm-accent-dark', shade(0.58));
-    element.style.setProperty('--mm-accent-deep', shade(0.24));
+    element.style.setProperty('--mm-accent-dark', toHex(darkRgb));
+    element.style.setProperty('--mm-accent-deep', toHex(deepRgb));
+    element.style.setProperty('--mm-accent-text', accentText);
+    element.style.setProperty('--mm-on-accent', onAccent);
+    element.style.setProperty('--mm-on-accent-dark', onAccentDark);
     element.style.setProperty('--mm-accent-soft', `rgba(${r}, ${g}, ${b}, 0.16)`);
     element.style.setProperty('--mm-accent-glow', `rgba(${r}, ${g}, ${b}, 0.42)`);
 }

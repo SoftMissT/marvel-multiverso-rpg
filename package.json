@@ -1,6 +1,6 @@
 {
   "name": "marvel-multiverso-rpg",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Sistema Marvel Multiverso RPG (PT-BR) para Foundry VTT v14+",
   "scripts": {
     "test": "node --test tests/*.test.mjs",

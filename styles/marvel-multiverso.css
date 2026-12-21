@@ -1,4 +1,73 @@
-@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+@font-face {
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../assets/fonts/roboto/Roboto-Regular.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Roboto';
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../assets/fonts/roboto/Roboto-Italic.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('../assets/fonts/roboto/Roboto-Bold.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Roboto';
+    font-style: italic;
+    font-weight: 700;
+    font-display: swap;
+    src: url('../assets/fonts/roboto/Roboto-BoldItalic.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Roboto Condensed';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../assets/fonts/roboto-condensed/RobotoCondensed-Regular.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Roboto Condensed';
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../assets/fonts/roboto-condensed/RobotoCondensed-Italic.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Roboto Condensed';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('../assets/fonts/roboto-condensed/RobotoCondensed-Bold.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Roboto Condensed';
+    font-style: italic;
+    font-weight: 700;
+    font-display: swap;
+    src: url('../assets/fonts/roboto-condensed/RobotoCondensed-BoldItalic.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Roboto Slab';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../assets/fonts/roboto-slab/RobotoSlab-Regular.ttf') format('truetype');
+}
+@font-face {
+    font-family: 'Roboto Slab';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('../assets/fonts/roboto-slab/RobotoSlab-Bold.ttf') format('truetype');
+}
 .flex-group-center,
 .flex-group-left,
 .flex-group-right {
@@ -559,10 +628,12 @@
     background: var(--mm-accent-dark, #8b0502);
     border-block-end: 1px solid var(--mm-accent-dark, #8b0502);
     clip-path: polygon(0% 0%, calc(100% - 26px) 0%, 100% 100%, 0% 100%);
-    color: white;
-    font-family: 'Roboto', serif;
+    color: var(--mm-on-accent-dark, #ffffff);
+    font-family: 'Roboto Condensed', 'Roboto', sans-serif;
     font-size: 16px;
-    font-weight: 600;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    line-height: 1.2;
     margin: 0;
     max-width: 100%;
     overflow-wrap: anywhere;
@@ -592,10 +663,12 @@
     background: var(--mm-accent-dark, #8b0502);
     border-block-end: 1px solid var(--mm-accent-dark, #8b0502);
     clip-path: polygon(0% 0%, calc(100% - 30px) 0%, 100% 100%, 0% 100%);
-    color: white;
-    font-family: 'Roboto', serif;
-    font-size: 18px;
-    font-weight: 600;
+    color: var(--mm-on-accent-dark, #ffffff);
+    font-family: 'Roboto Condensed', 'Roboto', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    line-height: 1.2;
     margin: 0;
     padding-block-start: 4px;
     padding-inline-end: 4px;
@@ -740,8 +813,11 @@
     bottom: -4px;
     color: #000101;
     display: inline-flex;
+    font-family: 'Roboto Condensed', 'Roboto', sans-serif;
     font-size: 10px;
     font-weight: 700;
+    letter-spacing: 0.03em;
+    line-height: 1.2;
     margin: auto;
     min-height: 15px;
     padding: 1px 6px;
@@ -1133,19 +1209,21 @@
     align-items: center;
     background: var(--mm-accent-dark, #8b0502);
     box-shadow: none;
-    color: white;
+    color: var(--mm-on-accent-dark, #ffffff);
     display: flex;
-    font-family: 'Roboto Condensed', sans-serif;
-    font-size: 16px;
-    font-weight: 600;
+    font-family: 'Roboto Condensed', 'Roboto', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
     height: 36px;
     justify-content: center;
+    letter-spacing: 0.03em;
+    line-height: 1.15;
     text-shadow: none;
     text-transform: uppercase;
 }
 .sheet nav.mm-tabs .item.active {
     background: white;
-    color: var(--mm-accent, #e41d18);
+    color: var(--mm-accent-text, var(--mm-accent, #e41d18));
 }
 
 .marvel-multiverse.sheet .window-content {
@@ -1154,7 +1232,7 @@
     background-size: 2800px;
     background-image: url('../assets/ui/mm-heroes-background.jpg');
     color: #000101;
-    font-family: 'Roboto Slab', sans-serif;
+    font-family: 'Roboto', sans-serif;
 }
 
 .marvel-multiverse.sheet .window-content > form {
@@ -1292,8 +1370,10 @@
 
 .marvel-multiverse.sheet.actor .mm-rank-block .mm-label,
 .marvel-multiverse.sheet.actor .mm-karma-block .mm-label {
-    font-size: 9px;
-    letter-spacing: -0.02em;
+    font-family: 'Roboto Condensed', 'Roboto', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.02em;
+    line-height: 1.1;
 }
 
 .marvel-multiverse.sheet.actor .mm-rank-block::before {
@@ -1507,12 +1587,46 @@
     width: 100%;
 }
 
+.marvel-multiverse.sheet.actor .mm-stat-block.-health {
+    background: #1d9a4b;
+}
+
+.marvel-multiverse.sheet.actor .mm-stat-block.-health::before {
+    background: #f0fdf4;
+}
+
+.marvel-multiverse.sheet.actor .mm-stat-block.-health .mm-label {
+    color: #146c35;
+}
+
+.marvel-multiverse.sheet.actor .mm-stat-block.-health ~ .mm-stat-corner-block,
+.marvel-multiverse.sheet.actor .mm-stat-block.-health ~ .mm-dr-block {
+    background: #146c35;
+}
+
+.marvel-multiverse.sheet.actor .mm-stat-block.-health ~ .mm-stat-corner-block .mm-label {
+    color: #146c35;
+}
+
 .marvel-multiverse.sheet.actor .mm-stat-block.-focus {
     background: #0088cd;
 }
 
+.marvel-multiverse.sheet.actor .mm-stat-block.-focus::before {
+    background: #eff8ff;
+}
+
+.marvel-multiverse.sheet.actor .mm-stat-block.-focus .mm-label {
+    color: #00599e;
+}
+
+.marvel-multiverse.sheet.actor .mm-stat-block.-focus ~ .mm-stat-corner-block,
 .marvel-multiverse.sheet.actor .mm-stat-block.-focus ~ .mm-dr-block {
     background: #00599e;
+}
+
+.marvel-multiverse.sheet.actor .mm-stat-block.-focus ~ .mm-stat-corner-block .mm-label {
+    color: #00599e;
 }
 
 .marvel-multiverse.sheet.actor .mm-stat-block.npc {
@@ -1720,10 +1834,11 @@
         0% calc(100% - 8px),
         0% 8px
     );
-    color: white;
+    color: var(--mm-on-accent-dark, #ffffff);
     display: flex;
+    font-family: 'Roboto Condensed', 'Roboto', sans-serif;
     font-size: 18px;
-    font-weight: 600;
+    font-weight: 700;
     height: 28px;
     justify-content: center;
     line-height: 1;
@@ -1735,18 +1850,22 @@
 
 .marvel-multiverse.sheet.actor .mm-abilities-block .mm-ability-rows li > div > span:hover {
     background: white;
+    color: var(--mm-accent-text, var(--mm-accent-dark, #8b0502));
 }
 
 .marvel-multiverse.sheet.actor .mm-abilities-block .mm-ability-name {
-    color: white;
+    color: var(--mm-on-accent-dark, #ffffff);
+    font-family: 'Roboto Condensed', 'Roboto', sans-serif;
     font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
     padding-inline-start: 8px;
     transition: all cubic-bezier(0.075, 0.82, 0.165, 1) 0.3s;
 }
 
 .marvel-multiverse.sheet.actor .mm-abilities-block .mm-ability-name:hover {
     background: var(--mm-accent, #e41d18);
-    color: white !important;
+    color: var(--mm-on-accent, #ffffff) !important;
 }
 
 .marvel-multiverse.sheet.actor .mm-bio-block {
@@ -2956,6 +3075,40 @@
 .marvel-multiverse.sheet.mm-dark-mode .mm-abilities-block .mm-ability-rows::before {
   background: #16161f;
   background-color: #16161f;
+}
+
+.marvel-multiverse.sheet.actor.mm-dark-mode .mm-stat-block.-health {
+  background: #1d9a4b;
+}
+
+.marvel-multiverse.sheet.actor.mm-dark-mode .mm-stat-block.-health::before {
+  background: #102218;
+}
+
+.marvel-multiverse.sheet.actor.mm-dark-mode .mm-stat-block.-health .mm-label,
+.marvel-multiverse.sheet.actor.mm-dark-mode .mm-stat-block.-health ~ .mm-stat-corner-block .mm-label {
+  color: #4ade80;
+}
+
+.marvel-multiverse.sheet.actor.mm-dark-mode .mm-stat-block.-health ~ .mm-stat-corner-block {
+  background: #146c35;
+}
+
+.marvel-multiverse.sheet.actor.mm-dark-mode .mm-stat-block.-focus {
+  background: #0088cd;
+}
+
+.marvel-multiverse.sheet.actor.mm-dark-mode .mm-stat-block.-focus::before {
+  background: #0f1d2c;
+}
+
+.marvel-multiverse.sheet.actor.mm-dark-mode .mm-stat-block.-focus .mm-label,
+.marvel-multiverse.sheet.actor.mm-dark-mode .mm-stat-block.-focus ~ .mm-stat-corner-block .mm-label {
+  color: #38bdf8;
+}
+
+.marvel-multiverse.sheet.actor.mm-dark-mode .mm-stat-block.-focus ~ .mm-stat-corner-block {
+  background: #00599e;
 }
 
 .marvel-multiverse.sheet.mm-dark-mode .mm-stat-corner-block::before {
