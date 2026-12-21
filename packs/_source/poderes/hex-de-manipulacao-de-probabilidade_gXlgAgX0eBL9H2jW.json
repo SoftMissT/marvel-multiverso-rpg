@@ -4,7 +4,7 @@
   "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
   "system": {
     "description": "O personagem faz coisas improváveis acontecerem.",
-    "powerSet": "Magic",
+    "powerSet": "Magic: Chaos",
     "isElemental": false,
     "prerequisites": "Caótico, Ranque 3",
     "action": "Padrão ou Reação",
@@ -27,7 +27,7 @@
   },
   "effects": [],
   "_id": "gXlgAgX0eBL9H2jW",
-  "folder": "wCDOY8zwDU4tKXQg",
+  "folder": "fldMagChaos00001",
   "sort": 0,
   "ownership": {
     "default": 0,

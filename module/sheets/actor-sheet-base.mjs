@@ -1,5 +1,7 @@
 import { onManageActiveEffect, prepareActiveEffectCategories } from '../helpers/effects.mjs';
+import { performRest } from '../helpers/rest.mjs';
 import { rollRecovery } from '../helpers/recovery.mjs';
+import { isSheetDarkMode, toggleSheetDarkMode } from '../helpers/settings.mjs';
 import {
     actorLockKey,
     appendConditionNotes,
@@ -81,6 +83,7 @@ export class MarvelMultiverseActorSheetBase extends HandlebarsApplicationMixin(A
       rollInitiative: MarvelMultiverseActorSheetBase.#onRollInitiative,
       openWizard: MarvelMultiverseActorSheetBase.#onOpenWizard,
       setSheetColor: MarvelMultiverseActorSheetBase.#onSetSheetColor,
+      toggleDarkMode: MarvelMultiverseActorSheetBase.#onToggleDarkMode,
       restoreResources: MarvelMultiverseActorSheetBase.#onRestoreResources,
       spendKarma: MarvelMultiverseActorSheetBase.#onSpendKarma,
       activateTeamManeuver: MarvelMultiverseActorSheetBase.#onActivateTeamManeuver,
@@ -102,6 +105,7 @@ export class MarvelMultiverseActorSheetBase extends HandlebarsApplicationMixin(A
         context.data = this.actor;
         context.system = this.actor.system;
         context.flags = this.actor.flags;
+        context.sheetDarkMode = isSheetDarkMode();
         context.items = this.actor.items;
         context.editable = this.isEditable;
         context.cssClass = this.isEditable ? 'editable' : 'locked';
@@ -316,6 +320,7 @@ export class MarvelMultiverseActorSheetBase extends HandlebarsApplicationMixin(A
         super._onRender(context, options);
 
         applySheetTheme(this.element, this.actor.system.sheetColor);
+        this.element?.classList?.toggle('mm-dark-mode', isSheetDarkMode());
 
         const wc = this.element?.querySelector('.window-content');
         if (
@@ -418,11 +423,45 @@ export class MarvelMultiverseActorSheetBase extends HandlebarsApplicationMixin(A
         await this.actor.update({ 'system.sheetColor': color });
     }
 
+    static async #onToggleDarkMode() {
+        await toggleSheetDarkMode();
+    }
+
     static async #onRestoreResources() {
-        await this.actor.update({
-            'system.health.value': this.actor.system.health.max,
-            'system.focus.value': this.actor.system.focus.max,
-            'system.karma.value': this.actor.system.karma.max,
+        // NPCs get a fast direct full restore (GM combat reset); Characters choose Short vs Full Rest.
+        if (this.actor.type === 'npc') {
+            await performRest(this.actor, 'full', { postChat: false });
+            return;
+        }
+        const rank = Math.max(1, Math.trunc(Number(this.actor.system?.attributes?.rank?.value) || 1));
+        const res = Math.max(1, Math.trunc(Number(this.actor.system?.abilities?.res?.value) || 0));
+        const vig = Math.max(1, Math.trunc(Number(this.actor.system?.abilities?.vig?.value) || 0));
+        const content = `
+            <p>${game.i18n.format('MARVEL_MULTIVERSE.Rest.DialogIntro', {
+                actor: this.actor.name,
+                shortHealth: res * rank,
+                shortFocus: vig * rank,
+            })}</p>
+        `;
+        await foundry.applications.api.DialogV2.wait({
+            window: { title: game.i18n.localize('MARVEL_MULTIVERSE.Rest.DialogTitle') },
+            content,
+            buttons: [
+                {
+                    action: 'short',
+                    label: game.i18n.localize('MARVEL_MULTIVERSE.Rest.ShortBtn'),
+                    icon: 'fas fa-hourglass-half',
+                    callback: () => performRest(this.actor, 'short'),
+                },
+                {
+                    action: 'full',
+                    label: game.i18n.localize('MARVEL_MULTIVERSE.Rest.FullBtn'),
+                    icon: 'fas fa-bed',
+                    default: true,
+                    callback: () => performRest(this.actor, 'full'),
+                },
+            ],
+            rejectClose: false,
         });
     }
 

@@ -4,7 +4,7 @@
   "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
   "system": {
     "description": "O personagem cria duplicatas ilusórias de uma pessoa.",
-    "powerSet": "Magic",
+    "powerSet": "Magic: Sorcery",
     "isElemental": false,
     "prerequisites": "Feiticeiro, Ranque 2",
     "action": "Padrão",
@@ -27,7 +27,7 @@
   },
   "effects": [],
   "_id": "czCpKLn8T17GsgdV",
-  "folder": "wCDOY8zwDU4tKXQg",
+  "folder": "fldMagSorcery001",
   "sort": 0,
   "ownership": {
     "default": 0,

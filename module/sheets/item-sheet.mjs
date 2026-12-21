@@ -2,6 +2,7 @@ import {
   onManageActiveEffect,
   prepareActiveEffectCategories,
 } from "../helpers/effects.mjs";
+import { isSheetDarkMode } from "../helpers/settings.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ItemSheetV2 } = foundry.applications.sheets;
@@ -133,6 +134,7 @@ export class MarvelMultiverseItemSheet extends HandlebarsApplicationMixin(
   /** @override */
   _onRender(context, options) {
     super._onRender(context, options);
+    this.element?.classList?.toggle("mm-dark-mode", isSheetDarkMode());
 
     new foundry.applications.ux.Tabs({
       navSelector: ".sheet-tabs",

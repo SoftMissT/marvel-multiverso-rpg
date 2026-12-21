@@ -207,7 +207,8 @@
       "Gamma": "Gamma",
       "Mystic": "Mystic",
       "Armor": "Armor",
-      "Stealth": "Stealth"
+      "Stealth": "Stealth",
+      "DarkModeToggle": "Toggle Sheet Dark Mode"
     },
     "Forge": {
       "Title": "Marvel Forge — Automated Creator",
@@ -315,7 +316,40 @@
         "Hint": "How recovery is calculated when Karma is spent (Core Rulebook, p. 36). Both modes make a Resilience (Health) or Vigilance (Focus) check against TN 10.",
         "Rule": "Rule text: total × Rank; Fantastic doubles",
         "Example": "Book example: dice only × Rank, no ability and no doubling"
+      },
+      "UltimateUniverse": {
+        "Name": "Universe Number (Ultimate Fantastic)",
+        "Hint": "3-digit combination (1 to 6) on the d616 dice that triggers an Ultimate Fantastic in this universe. Default: 616 (6 - M - 6). Use 1 or M for the middle Marvel die."
+      },
+      "SheetDarkMode": {
+        "Name": "Sheet Dark Mode",
+        "Hint": "Applies high-contrast dark surfaces across all Character, NPC, and Item sheets for this player."
       }
+    },
+    "RollOutcome": {
+      "UltimateTitle": "⚡ ULTIMATE FANTASTIC — EARTH-{universe}! ⚡",
+      "UltimateSubtitle": "Automatic ultimate success! Ignores any Trouble.",
+      "FantasticTitle": "★ FANTASTIC SUCCESS! ★",
+      "FantasticSubtitle": "The Marvel Die shines! Special effect or double damage.",
+      "BotchTitle": "💀 FANTASTIC FAILURE! 💀",
+      "BotchSubtitle": "1-M-1! Something went terribly wrong on this check."
+    },
+    "QuickReroll": {
+      "Edge": "Reroll Edge",
+      "EdgeHint": "Rerolls the worst die and keeps the better result",
+      "Trouble": "Reroll Trouble",
+      "TroubleHint": "Rerolls the best die and keeps the worse result"
+    },
+    "Rest": {
+      "DialogTitle": "Rest & Recovery",
+      "DialogIntro": "Choose a rest type for {actor}. Short Rest (5 min): +{shortHealth} Health and +{shortFocus} Focus. Full Rest: restores Health, Focus, and Karma to max and clears temporary combat conditions.",
+      "ShortBtn": "Short Rest (5 min)",
+      "FullBtn": "Full Rest",
+      "ShortTitle": "Short Rest",
+      "FullTitle": "Full Rest",
+      "Summary": "{actor}: Health {health} · Focus {focus} · Karma {karma}",
+      "ClearedConditions": "{count} combat condition(s) cleared.",
+      "CannotRestDead": "{actor} is Dead/Destroyed and cannot rest."
     },
     "AttackResult": {
       "Hit": "HIT",
@@ -328,6 +362,7 @@
       "Edge": "Edge ({status})",
       "AbilityEdge": "Edge on {ability}",
       "EdgeAvailable": "Net Edge ×{count}: pick the die and use the Edge button in chat.",
+      "EdgeApplied": "Edge applied ×{count}: the worst die was rerolled and the better kept.",
       "TroubleApplied": "Trouble applied ×{count}: the best die was rerolled and the worse kept.",
       "Cancelled": "Edges and Troubles cancelled out.",
       "UltimateIgnoresTrouble": "6 M 6: the Ultimate Fantastic ignores Trouble.",
@@ -414,11 +449,17 @@
       "healing": "Healing",
       "illusion": "Illusion",
       "luck": "Luck",
-      "magic": "Magic",
+      "magic": "Magic (No Set)",
+      "magicChaos": "Magic (Chaos Set)",
+      "magicDemonic": "Magic (Demonic Set)",
+      "magicSorcery": "Magic (Sorcery Set)",
       "martialArts": "Martial Arts",
       "meleeWeapons": "Melee Weapons",
       "narrative": "Narrative",
       "omniversalTravel": "Omniversal Travel",
+      "omniversalTravelDimensional": "Omniversal Travel (Dimensional)",
+      "omniversalTravelMultiversal": "Omniversal Travel (Multiversal)",
+      "omniversalTravelTime": "Omniversal Travel (Time)",
       "phasing": "Phasing",
       "plasticity": "Plasticity",
       "powerControl": "Power Control",

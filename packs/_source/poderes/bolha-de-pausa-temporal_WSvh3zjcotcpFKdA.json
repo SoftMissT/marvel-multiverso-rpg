@@ -4,7 +4,7 @@
   "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
   "system": {
     "description": "O personagem e seus aliados saem do fluxo do tempo.",
-    "powerSet": "Omniversal Travel",
+    "powerSet": "Omniversal Travel: Time",
     "isElemental": false,
     "prerequisites": "Pausa Temporal, Ranque 4",
     "action": "Padrão ou Reação",
@@ -27,7 +27,7 @@
   },
   "effects": [],
   "_id": "WSvh3zjcotcpFKdA",
-  "folder": "AW48zktne9o7C0F3",
+  "folder": "fldOmniTime00001",
   "sort": 0,
   "ownership": {
     "default": 0,

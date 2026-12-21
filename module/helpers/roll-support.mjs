@@ -39,7 +39,7 @@ export function netEdge(condInfo = {}) {
 export function buildD616RollOptions(condInfo = {}) {
     const { edgeMode, level } = netEdge(condInfo);
     if (edgeMode === EDGE_MODE.TROUBLE) return { edgeMode, autoTrouble: level };
-    if (edgeMode === EDGE_MODE.EDGE) return { edgeMode, edgeAvailable: level };
+    if (edgeMode === EDGE_MODE.EDGE) return { edgeMode, edgeAvailable: level, autoEdge: level };
     return {};
 }
 
@@ -68,7 +68,12 @@ export function appendConditionNotes(label, condInfo = {}, { actorName = '', rol
 
     const { edgeMode, level } = netEdge(condInfo);
     if (edgeMode === EDGE_MODE.EDGE) {
-        out += `<br/><strong>${i18n.format('MARVEL_MULTIVERSE.StatusEffectNote.EdgeAvailable', { count: level })}</strong>`;
+        const applied = roll?.options?.edgeApplied ?? 0;
+        if (applied > 0) {
+            out += `<br/><strong>${i18n.format('MARVEL_MULTIVERSE.StatusEffectNote.EdgeApplied', { count: applied })}</strong>`;
+        } else {
+            out += `<br/><strong>${i18n.format('MARVEL_MULTIVERSE.StatusEffectNote.EdgeAvailable', { count: level })}</strong>`;
+        }
     } else if (edgeMode === EDGE_MODE.TROUBLE) {
         if (roll?.options?.troubleIgnored) {
             out += `<br/><strong>${i18n.localize('MARVEL_MULTIVERSE.StatusEffectNote.UltimateIgnoresTrouble')}</strong>`;

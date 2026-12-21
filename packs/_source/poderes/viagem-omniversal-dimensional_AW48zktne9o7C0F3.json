@@ -1,0 +1,23 @@
+{
+  "name": "Viagem Omniversal — Dimensional",
+  "type": "Item",
+  "sorting": "a",
+  "sort": 210000,
+  "color": "#1e3a8a",
+  "_id": "AW48zktne9o7C0F3",
+  "description": "",
+  "folder": null,
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.4",
+    "createdTime": 1797649940253,
+    "modifiedTime": 1797649940253,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!folders!AW48zktne9o7C0F3"
+}

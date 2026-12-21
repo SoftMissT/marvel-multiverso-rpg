@@ -4,7 +4,7 @@
   "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
   "system": {
     "description": "O personagem faz seu inimigo cair no sono.",
-    "powerSet": "Magic",
+    "powerSet": "Magic: Sorcery",
     "isElemental": false,
     "prerequisites": "Feiticeiro, Ranque 3",
     "action": "Padrão",
@@ -27,7 +27,7 @@
   },
   "effects": [],
   "_id": "PEkSe7uy6BMUD4Gi",
-  "folder": "wCDOY8zwDU4tKXQg",
+  "folder": "fldMagSorcery001",
   "sort": 0,
   "ownership": {
     "default": 0,

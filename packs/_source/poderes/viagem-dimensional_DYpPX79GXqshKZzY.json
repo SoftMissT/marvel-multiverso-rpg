@@ -4,7 +4,7 @@
   "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
   "system": {
     "description": "O personagem se desloca de uma dimensão para outra.",
-    "powerSet": "Omniversal Travel",
+    "powerSet": "Omniversal Travel: Dimensional",
     "isElemental": false,
     "prerequisites": "Ranque 3",
     "action": "Padrão ou Movimento",

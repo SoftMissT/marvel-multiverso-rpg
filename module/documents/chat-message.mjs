@@ -1,11 +1,14 @@
 import {
     getD616Faces,
+    getD616Outcome,
     isRollFantastic,
     isUltimateFantastic,
+    pickEdgeIndex,
     pickTroubleIndex,
     rerollAllD616Dice,
     rerollD616Die,
 } from '../dice/roll.mjs';
+import { getUltimateUniverse } from '../helpers/settings.mjs';
 import { MARVEL_MULTIVERSE } from '../config.mjs';
 
 const SYSTEM_ID = 'marvel-multiverso-rpg';
@@ -258,6 +261,13 @@ export class ChatMessageMarvel extends ChatMessage {
                 }
                 el.addEventListener('click', this._onClickRetroButton.bind(this));
             }
+            this._renderOutcomeBanner(html, roll);
+            this._renderQuickRerollBar(html, roll, {
+                canReroll,
+                isRecovery,
+                isInitiative,
+                troubleIndices,
+            });
             this._addOffensiveRerollButton(html);
             html.querySelector('button.damage')?.addEventListener(
                 'click',
@@ -272,6 +282,97 @@ export class ChatMessageMarvel extends ChatMessage {
 
             this._enrichAttackTargets(html);
         }
+    }
+
+    _renderOutcomeBanner(html, roll) {
+        const outcome = getD616Outcome(roll);
+        if (!outcome) return;
+        const rollResult = html.querySelector?.('.dice-result');
+        if (!rollResult) return;
+
+        const banner = document.createElement('div');
+        banner.classList.add('mm-roll-banner', `-${outcome}`);
+        const titleEl = document.createElement('strong');
+        titleEl.classList.add('mm-roll-banner-title');
+        const subEl = document.createElement('span');
+        subEl.classList.add('mm-roll-banner-sub');
+
+        if (outcome === 'ultimate') {
+            const { code } = getUltimateUniverse();
+            titleEl.textContent =
+                game.i18n.format?.('MARVEL_MULTIVERSE.RollOutcome.UltimateTitle', {
+                    universe: code,
+                }) ?? `SUCESSO ULTIMATE — TERRA-${code}!`;
+            subEl.textContent = game.i18n.localize('MARVEL_MULTIVERSE.RollOutcome.UltimateSubtitle');
+        } else if (outcome === 'botch') {
+            titleEl.textContent = game.i18n.localize('MARVEL_MULTIVERSE.RollOutcome.BotchTitle');
+            subEl.textContent = game.i18n.localize('MARVEL_MULTIVERSE.RollOutcome.BotchSubtitle');
+        } else {
+            titleEl.textContent = game.i18n.localize('MARVEL_MULTIVERSE.RollOutcome.FantasticTitle');
+            subEl.textContent = game.i18n.localize('MARVEL_MULTIVERSE.RollOutcome.FantasticSubtitle');
+        }
+
+        banner.appendChild?.(titleEl);
+        banner.appendChild?.(subEl);
+
+        const diceTotal = html.querySelector?.('.dice-total');
+        if (typeof diceTotal?.insertAdjacentElement === 'function') {
+            diceTotal.insertAdjacentElement('beforebegin', banner);
+        } else {
+            rollResult.appendChild?.(banner);
+        }
+        html.querySelector?.('.marvel-roll')?.classList?.add(`mm-outcome-${outcome}`);
+    }
+
+    _renderQuickRerollBar(html, roll, { canReroll, isRecovery, isInitiative, troubleIndices }) {
+        if (!canReroll || isRecovery) return;
+        const faces = getD616Faces(roll);
+        if (!faces) return;
+        const diceTotal = html.querySelector?.('.dice-total');
+        if (typeof diceTotal?.insertAdjacentElement !== 'function') return;
+
+        const bar = document.createElement('div');
+        bar.classList.add('mm-quick-reroll-bar');
+
+        const mkBtn = (action, labelKey, hintKey, disabled) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.classList.add('mm-quick-reroll-btn', `-${action}`);
+            btn.dataset.quickAction = action;
+            btn.title = game.i18n.localize(hintKey);
+            btn.disabled = Boolean(disabled);
+            btn.textContent = `↻ ${game.i18n.localize(labelKey)}`;
+            btn.addEventListener?.('click', (event) => {
+                event.stopPropagation();
+                const currentRoll = this.rolls?.[0] ?? roll;
+                const currentFaces = getD616Faces(currentRoll);
+                if (!currentFaces) return;
+                const idx =
+                    action === 'edge'
+                        ? pickEdgeIndex(currentFaces)
+                        : pickTroubleIndex(currentFaces);
+                this._handleChatButton(action, this.id, idx, isInitiative);
+            });
+            return btn;
+        };
+
+        const edgeBtn = mkBtn(
+            'edge',
+            'MARVEL_MULTIVERSE.QuickReroll.Edge',
+            'MARVEL_MULTIVERSE.QuickReroll.EdgeHint',
+            false
+        );
+        const troubleDisabled = Array.isArray(troubleIndices) && troubleIndices.length === 0;
+        const troubleBtn = mkBtn(
+            'trouble',
+            'MARVEL_MULTIVERSE.QuickReroll.Trouble',
+            'MARVEL_MULTIVERSE.QuickReroll.TroubleHint',
+            troubleDisabled
+        );
+
+        bar.appendChild?.(edgeBtn);
+        bar.appendChild?.(troubleBtn);
+        diceTotal.insertAdjacentElement('beforebegin', bar);
     }
 
     #getRollEdgeModes(roll) {

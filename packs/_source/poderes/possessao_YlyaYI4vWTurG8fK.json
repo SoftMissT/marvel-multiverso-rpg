@@ -4,7 +4,7 @@
   "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
   "system": {
     "description": "O personagem assume o controle do corpo de outra pessoa.",
-    "powerSet": "Magic",
+    "powerSet": "Magic: Demonic",
     "isElemental": false,
     "prerequisites": "Amaldiçoado, Ranque 5",
     "action": "Padrão",
@@ -27,7 +27,7 @@
   },
   "effects": [],
   "_id": "YlyaYI4vWTurG8fK",
-  "folder": "wCDOY8zwDU4tKXQg",
+  "folder": "fldMagDemonic001",
   "sort": 0,
   "ownership": {
     "default": 0,

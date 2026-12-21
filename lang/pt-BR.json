@@ -207,7 +207,8 @@
       "Gamma": "Gama",
       "Mystic": "Místico",
       "Armor": "Armadura",
-      "Stealth": "Furtivo"
+      "Stealth": "Furtivo",
+      "DarkModeToggle": "Alternar Modo Escuro das Fichas"
     },
     "Forge": {
       "Title": "Forja Marvel — Criador Automatizado",
@@ -315,7 +316,40 @@
         "Hint": "Como calcular a recuperação ao gastar Karma (Livro Básico, p. 36). Nos dois modos há teste de Resiliência (Saúde) ou Vigilância (Foco) contra TN 10.",
         "Rule": "Texto da regra: total × Ranque; Fantástico dobra",
         "Example": "Exemplo do livro: só os dados × Ranque, sem atributo e sem dobrar"
+      },
+      "UltimateUniverse": {
+        "Name": "Número do Universo (Sucesso Ultimate)",
+        "Hint": "Combinação de 3 dígitos (1 a 6) nos dados d616 que dispara Sucesso Ultimate neste universo. Padrão: 616 (6 - M - 6). Use 1 ou M para o Dado Marvel do meio."
+      },
+      "SheetDarkMode": {
+        "Name": "Modo Escuro nas Fichas",
+        "Hint": "Aplica superfícies escuras de alto contraste em todas as fichas de Personagem, NPC e Item para este jogador."
       }
+    },
+    "RollOutcome": {
+      "UltimateTitle": "⚡ SUCESSO ULTIMATE — TERRA-{universe}! ⚡",
+      "UltimateSubtitle": "Sucesso automático absoluto! Ignora qualquer Problema.",
+      "FantasticTitle": "★ SUCESSO FANTÁSTICO! ★",
+      "FantasticSubtitle": "O Dado Marvel brilhou! Efeito especial ou dano dobrado.",
+      "BotchTitle": "💀 FALHA FANTÁSTICA! 💀",
+      "BotchSubtitle": "1-M-1! Algo deu terrivelmente errado neste teste."
+    },
+    "QuickReroll": {
+      "Edge": "Re-rolar Edge",
+      "EdgeHint": "Rerrola o pior dado e mantém o maior resultado",
+      "Trouble": "Re-rolar Trouble",
+      "TroubleHint": "Rerrola o melhor dado e mantém o pior resultado"
+    },
+    "Rest": {
+      "DialogTitle": "Descanso e Recuperação",
+      "DialogIntro": "Escolha o tipo de descanso para {actor}. Descanso Curto (5 min): +{shortHealth} Saúde e +{shortFocus} Foco. Descanso Completo: restaura Saúde, Foco e Karma ao máximo e limpa condições temporárias de combate.",
+      "ShortBtn": "Descanso Curto (5 min)",
+      "FullBtn": "Descanso Completo",
+      "ShortTitle": "Descanso Curto",
+      "FullTitle": "Descanso Completo",
+      "Summary": "{actor}: Saúde {health} · Foco {focus} · Karma {karma}",
+      "ClearedConditions": "{count} condição(ões) de combate encerrada(s).",
+      "CannotRestDead": "{actor} está Morto/Destruído e não pode descansar."
     },
     "AttackResult": {
       "Hit": "ACERTOU",
@@ -328,6 +362,7 @@
       "Edge": "Vantagem ({status})",
       "AbilityEdge": "Vantagem em {ability}",
       "EdgeAvailable": "Vantagem líquida ×{count}: escolha o dado e use o botão Edge no chat.",
+      "EdgeApplied": "Vantagem aplicada ×{count}: o pior dado foi rerrolado e ficou o maior.",
       "TroubleApplied": "Problema aplicado ×{count}: o melhor dado foi rerrolado e ficou o pior.",
       "Cancelled": "Vantagens e Problemas se anularam.",
       "UltimateIgnoresTrouble": "6 M 6: o Fantástico Supremo ignora Problemas.",
@@ -414,11 +449,17 @@
       "healing": "Cura",
       "illusion": "Ilusão",
       "luck": "Sorte",
-      "magic": "Magia",
+      "magic": "Magia (Sem Conjunto)",
+      "magicChaos": "Magia — Caos",
+      "magicDemonic": "Magia — Demoníaca",
+      "magicSorcery": "Magia — Feitiçaria",
       "martialArts": "Artes Marciais",
       "meleeWeapons": "Armas Corpo a Corpo",
       "narrative": "Narrativo",
       "omniversalTravel": "Viagem Omniversal",
+      "omniversalTravelDimensional": "Viagem Omniversal — Dimensional",
+      "omniversalTravelMultiversal": "Viagem Omniversal — Multiversal",
+      "omniversalTravelTime": "Viagem Omniversal — Temporal",
       "phasing": "Intangibilidade",
       "plasticity": "Elasticidade",
       "powerControl": "Controle de Poderes",

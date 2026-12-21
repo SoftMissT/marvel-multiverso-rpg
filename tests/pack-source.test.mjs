@@ -19,7 +19,7 @@ const EXPECTED_COUNTS = {
   ocupacoes: { items: 18 },
   tracos: { items: 57, "items.effects": 3 },
   tags: { items: 48 },
-  poderes: { folders: 21, items: 321, "items.effects": 41 },
+  poderes: { folders: 26, items: 321, "items.effects": 41 },
   armas: { folders: 2, items: 12 },
   objetos: { folders: 3, items: 14 },
   inimigos: { actors: 6, "actors.items": 15, "actors.items.effects": 4, folders: 3 },

@@ -4,7 +4,7 @@
   "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
   "system": {
     "description": "O personagem dispara correntes envoltas em fogo infernal.",
-    "powerSet": "Magic",
+    "powerSet": "Magic: Demonic",
     "isElemental": false,
     "prerequisites": "Amaldiçoado, Ranque 2",
     "action": "Padrão",
@@ -27,7 +27,7 @@
   },
   "effects": [],
   "_id": "JmN97xBlZqtOFmFd",
-  "folder": "wCDOY8zwDU4tKXQg",
+  "folder": "fldMagDemonic001",
   "sort": 0,
   "ownership": {
     "default": 0,

@@ -4,7 +4,7 @@
   "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
   "system": {
     "description": "O personagem pode punir os ímpios com seu olhar.",
-    "powerSet": "Magic",
+    "powerSet": "Magic: Demonic",
     "isElemental": false,
     "prerequisites": "Amaldiçoado",
     "action": "Padrão",
@@ -27,7 +27,7 @@
   },
   "effects": [],
   "_id": "W5ptQXNe2H01KUOZ",
-  "folder": "wCDOY8zwDU4tKXQg",
+  "folder": "fldMagDemonic001",
   "sort": 0,
   "ownership": {
     "default": 0,

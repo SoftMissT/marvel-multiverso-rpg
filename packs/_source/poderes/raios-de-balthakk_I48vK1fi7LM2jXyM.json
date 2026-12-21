@@ -4,7 +4,7 @@
   "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
   "system": {
     "description": "O personagem dispara raios encantados de eletricidade pelos dedos.",
-    "powerSet": "Magic",
+    "powerSet": "Magic: Sorcery",
     "isElemental": false,
     "prerequisites": "Feiticeiro, Ranque 2",
     "action": "Padrão",
@@ -27,7 +27,7 @@
   },
   "effects": [],
   "_id": "I48vK1fi7LM2jXyM",
-  "folder": "wCDOY8zwDU4tKXQg",
+  "folder": "fldMagSorcery001",
   "sort": 0,
   "ownership": {
     "default": 0,

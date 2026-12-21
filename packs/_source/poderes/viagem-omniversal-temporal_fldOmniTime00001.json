@@ -1,10 +1,10 @@
 {
-  "name": "Viagem Omniversal",
+  "name": "Viagem Omniversal — Temporal",
   "type": "Item",
   "sorting": "a",
-  "sort": 210000,
-  "color": "#1e3a8a",
-  "_id": "AW48zktne9o7C0F3",
+  "sort": 210020,
+  "color": "#0f766e",
+  "_id": "fldOmniTime00001",
   "description": "",
   "folder": null,
   "flags": {},
@@ -19,5 +19,5 @@
     "duplicateSource": null,
     "exportSource": null
   },
-  "_key": "!folders!AW48zktne9o7C0F3"
+  "_key": "!folders!fldOmniTime00001"
 }

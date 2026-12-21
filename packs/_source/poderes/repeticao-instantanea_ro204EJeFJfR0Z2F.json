@@ -4,7 +4,7 @@
   "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
   "system": {
     "description": "O personagem retrocede o tempo.",
-    "powerSet": "Omniversal Travel",
+    "powerSet": "Omniversal Travel: Time",
     "isElemental": false,
     "prerequisites": "Ranque 3",
     "action": "Reação",
@@ -27,7 +27,7 @@
   },
   "effects": [],
   "_id": "ro204EJeFJfR0Z2F",
-  "folder": "AW48zktne9o7C0F3",
+  "folder": "fldOmniTime00001",
   "sort": 0,
   "ownership": {
     "default": 0,

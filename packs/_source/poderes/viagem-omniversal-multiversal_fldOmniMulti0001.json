@@ -1,0 +1,23 @@
+{
+  "name": "Viagem Omniversal — Multiversal",
+  "type": "Item",
+  "sorting": "a",
+  "sort": 210010,
+  "color": "#1d4ed8",
+  "_id": "fldOmniMulti0001",
+  "description": "",
+  "folder": null,
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.4",
+    "createdTime": 1797649940253,
+    "modifiedTime": 1797649940253,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!folders!fldOmniMulti0001"
+}

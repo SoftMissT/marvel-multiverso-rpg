@@ -4,7 +4,7 @@
   "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
   "system": {
     "description": "O personagem dispara jatos de fogo encantado pelas mãos.",
-    "powerSet": "Magic",
+    "powerSet": "Magic: Sorcery",
     "isElemental": false,
     "prerequisites": "Feiticeiro, Ranque 2",
     "action": "Padrão",
@@ -27,7 +27,7 @@
   },
   "effects": [],
   "_id": "rUOI3FIjE0SAoaur",
-  "folder": "wCDOY8zwDU4tKXQg",
+  "folder": "fldMagSorcery001",
   "sort": 0,
   "ownership": {
     "default": 0,

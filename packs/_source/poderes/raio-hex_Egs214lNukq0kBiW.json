@@ -4,7 +4,7 @@
   "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
   "system": {
     "description": "O personagem arremessa um raio hex contra o inimigo.",
-    "powerSet": "Magic",
+    "powerSet": "Magic: Chaos",
     "isElemental": false,
     "prerequisites": "Caótico, Ranque 2",
     "action": "Padrão",
@@ -27,7 +27,7 @@
   },
   "effects": [],
   "_id": "Egs214lNukq0kBiW",
-  "folder": "wCDOY8zwDU4tKXQg",
+  "folder": "fldMagChaos00001",
   "sort": 0,
   "ownership": {
     "default": 0,

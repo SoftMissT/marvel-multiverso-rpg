@@ -4,7 +4,7 @@
   "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
   "system": {
     "description": "O personagem leva alguém consigo para outra dimensão.",
-    "powerSet": "Omniversal Travel",
+    "powerSet": "Omniversal Travel: Dimensional",
     "isElemental": false,
     "prerequisites": "Viagem Dimensional, Ranque 3",
     "action": "Padrão, Movimento ou Reação",

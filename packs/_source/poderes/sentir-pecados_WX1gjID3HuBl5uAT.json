@@ -4,7 +4,7 @@
   "img": "systems/marvel-multiverso-rpg/assets/icons/super-powers.svg",
   "system": {
     "description": "O personagem consegue olhar dentro da alma de uma pessoa.",
-    "powerSet": "Magic",
+    "powerSet": "Magic: Demonic",
     "isElemental": false,
     "prerequisites": "Amaldiçoado",
     "action": "Padrão",
@@ -27,7 +27,7 @@
   },
   "effects": [],
   "_id": "WX1gjID3HuBl5uAT",
-  "folder": "wCDOY8zwDU4tKXQg",
+  "folder": "fldMagDemonic001",
   "sort": 0,
   "ownership": {
     "default": 0,

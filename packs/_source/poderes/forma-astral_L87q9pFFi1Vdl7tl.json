@@ -6,7 +6,7 @@
     "description": "O personagem consegue entrar no Plano Astral.",
     "powerSet": "Magic",
     "isElemental": false,
-    "prerequisites": "Feiticeiro, Ranque 2",
+    "prerequisites": "Ranque 2",
     "action": "Padrão",
     "trigger": "",
     "duration": "Concentração",

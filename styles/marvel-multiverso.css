@@ -428,6 +428,88 @@
     background: var(--mm-accent, #e41d18);
 }
 
+/* Roll outcome banners (Fantastic, Ultimate Fantastic, Fantastic Failure) & quick reroll bar */
+.marvel-roll .mm-roll-banner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 2px;
+    margin: 6px 0;
+    padding: 7px 10px;
+    border-radius: 3px;
+    clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
+}
+.marvel-roll .mm-roll-banner-title {
+    font-family: 'Roboto Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    line-height: 1.15;
+    text-transform: uppercase;
+}
+.marvel-roll .mm-roll-banner-sub {
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.2;
+    opacity: 0.95;
+}
+.marvel-roll .mm-roll-banner.-fantastic {
+    background: linear-gradient(135deg, #b91c1c 0%, #e41d18 55%, #d97706 100%);
+    border: 2px solid #fbbf24;
+    color: #fffbeb;
+    box-shadow: 0 0 10px rgba(251, 191, 36, 0.45);
+}
+.marvel-roll .mm-roll-banner.-ultimate {
+    background: linear-gradient(135deg, #4c1d95 0%, #7c3aed 45%, #d97706 100%);
+    border: 2px solid #fde047;
+    color: #ffffff;
+    box-shadow: 0 0 14px rgba(250, 204, 21, 0.65);
+}
+.marvel-roll .mm-roll-banner.-botch {
+    background: linear-gradient(135deg, #18181b 0%, #7f1d1d 60%, #450a0a 100%);
+    border: 2px solid #ef4444;
+    color: #fecaca;
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.5);
+}
+.marvel-roll .mm-quick-reroll-bar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+    margin: 2px 0 6px;
+}
+.marvel-roll .mm-quick-reroll-btn {
+    border-radius: 2px;
+    font-family: 'Roboto Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1.1;
+    padding: 5px 6px;
+    text-transform: uppercase;
+    cursor: pointer;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+}
+.marvel-roll .mm-quick-reroll-btn.-edge {
+    background: #15803d;
+    border-color: #22c55e;
+}
+.marvel-roll .mm-quick-reroll-btn.-edge:hover:not(:disabled) {
+    background: #16a34a;
+}
+.marvel-roll .mm-quick-reroll-btn.-trouble {
+    background: #991b1b;
+    border-color: #ef4444;
+}
+.marvel-roll .mm-quick-reroll-btn.-trouble:hover:not(:disabled) {
+    background: #b91c1c;
+}
+.marvel-roll .mm-quick-reroll-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
 .mm-styled-container {
     background: none;
     clip-path: none;
@@ -594,8 +676,8 @@
 }
 .mm-styled-field.-sm .mm-styled-input input,
 .mm-styled-field.-sm .mm-styled-input select {
-    font-size: 12px;
-    padding: 2px 4px;
+    font-size: 13.5px;
+    padding: 5px 8px;
 }
 .mm-styled-field.-lg .mm-styled-input input,
 .mm-styled-field.-lg .mm-styled-input select {
@@ -679,7 +761,7 @@
     background: var(--mm-accent, #e41d18);
     border-radius: 2px;
     color: #000101;
-    min-height: 24px;
+    min-height: 36px;
     padding: 2px;
     position: relative;
     text-shadow: none;
@@ -869,9 +951,10 @@
     clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0% 100%);
     color: #000101;
     display: flex;
-    font-size: 12px;
+    font-size: 13.5px;
     gap: 8px;
-    line-height: 1;
+    line-height: 1.25;
+    min-height: 34px;
     overflow: hidden;
     position: relative;
     width: 100%;
@@ -915,7 +998,7 @@
 }
 .mm-item-name > a span:nth-of-type(2) {
     color: #3a3a3a;
-    font-size: 10px;
+    font-size: 11.5px;
 }
 .mm-item .item-control,
 .mm-item .item-control i {
@@ -928,14 +1011,19 @@
     z-index: 1;
 }
 .mm-input-item h4 {
+    align-items: center;
     color: #000101;
     display: flex;
-    font-size: 12px;
-    font-weight: 600;
+    font-size: 14px;
+    font-weight: 700;
+    gap: 6px;
     height: auto;
+    line-height: 1.3;
     margin: 0;
-    padding: 2px 4px;
+    min-height: 32px;
+    padding: 6px 8px;
     position: relative;
+    text-shadow: none;
     text-transform: uppercase;
     width: 100%;
     z-index: 1;
@@ -944,7 +1032,14 @@
     flex: 1 1 auto;
 }
 .mm-input-item h4 .item-control {
+    align-items: center;
     border-color: transparent;
+    color: #000101;
+    display: inline-flex;
+    font-size: 14px;
+    height: 24px;
+    justify-content: center;
+    width: 24px;
 }
 .mm-input-item h4 .item-control:hover {
     color: var(--mm-accent, #e41d18);
@@ -1751,17 +1846,34 @@
 }
 
 .marvel-multiverse .window-content prose-mirror {
-    display: block;
-    min-height: 72px;
-    max-height: 160px;
-    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    min-height: 140px;
+    height: auto;
     color: #111111;
     background: #ffffff;
     padding: 6px 8px;
     text-shadow: none;
+    --color-text-primary: #111111;
+    --color-text-secondary: #333333;
+}
+.marvel-multiverse .window-content prose-mirror .editor-container {
+    flex: 1 1 auto;
+    min-height: 100px;
+    overflow-y: auto;
+    max-height: 240px;
 }
 .marvel-multiverse .window-content prose-mirror .editor-content,
-.marvel-multiverse .window-content prose-mirror .editor-content :is(p, span, li, strong, em, a, h1, h2, h3, h4) {
+.marvel-multiverse .window-content prose-mirror .ProseMirror {
+    min-height: 96px;
+    color: #111111;
+    caret-color: #111111;
+    background: #ffffff;
+    cursor: text;
+    padding: 4px 6px;
+    text-shadow: none;
+}
+.marvel-multiverse .window-content prose-mirror :is(.editor-content, .ProseMirror) :is(p, span, li, strong, em, a, h1, h2, h3, h4, div, blockquote) {
     color: #111111;
     text-shadow: none;
 }
@@ -2762,4 +2874,141 @@
   color: #ffffff;
   border-color: #ffcc00;
   box-shadow: 0 0 6px var(--mm-accent-glow, rgba(228, 29, 24, 0.5));
+}
+
+
+/* -------------------------------------------- */
+/*  Sheet Dark Mode (.mm-dark-mode)             */
+/* -------------------------------------------- */
+
+.marvel-multiverse.sheet .mm-dark-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  min-height: 22px;
+  padding: 0;
+  margin-left: 2px;
+  border-radius: 50%;
+  background: #1b1b24;
+  color: #facc15;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+  font-size: 11px;
+}
+
+.marvel-multiverse.sheet .mm-dark-toggle-btn:hover {
+  background: #2b2b38;
+  border-color: #facc15;
+}
+
+.marvel-multiverse.sheet.mm-dark-mode .mm-dark-toggle-btn {
+  background: #facc15;
+  color: #111118;
+  border-color: #fde047;
+}
+
+.marvel-multiverse.sheet.mm-dark-mode .mm-stat-block::before,
+.marvel-multiverse.sheet.mm-dark-mode .mm-rank-block::before,
+.marvel-multiverse.sheet.mm-dark-mode .mm-karma-block::before,
+.marvel-multiverse.sheet.mm-dark-mode .mm-styled-input::before,
+.marvel-multiverse.sheet.mm-dark-mode .mm-item::before,
+.marvel-multiverse.sheet.mm-dark-mode .mm-abilities-block .mm-ability-rows::before {
+  background: #16161f;
+  background-color: #16161f;
+}
+
+.marvel-multiverse.sheet.mm-dark-mode .mm-stat-corner-block::before {
+  background: #1e1e2a;
+}
+
+.marvel-multiverse.sheet.mm-dark-mode .mm-styled-label,
+.marvel-multiverse.sheet.mm-dark-mode .mm-styled-label::before,
+.marvel-multiverse.sheet.mm-dark-mode .mm-styled-label::after {
+  background: #16161f;
+  color: #e4e4f0;
+}
+
+.marvel-multiverse.sheet.mm-dark-mode .mm-label {
+  color: #c7c7d8;
+}
+
+.marvel-multiverse.sheet.mm-dark-mode .mm-stat-block,
+.marvel-multiverse.sheet.mm-dark-mode .mm-stat-corner-block,
+.marvel-multiverse.sheet.mm-dark-mode .mm-stat-corner-block .mm-input,
+.marvel-multiverse.sheet.mm-dark-mode .mm-rank-block,
+.marvel-multiverse.sheet.mm-dark-mode .mm-rank-block input,
+.marvel-multiverse.sheet.mm-dark-mode .mm-karma-block,
+.marvel-multiverse.sheet.mm-dark-mode .mm-karma-block input,
+.marvel-multiverse.sheet.mm-dark-mode .mm-input,
+.marvel-multiverse.sheet.mm-dark-mode .mm-input input,
+.marvel-multiverse.sheet.mm-dark-mode .mm-stat-max,
+.marvel-multiverse.sheet.mm-dark-mode .mm-speed-fields,
+.marvel-multiverse.sheet.mm-dark-mode .mm-speed-fields span,
+.marvel-multiverse.sheet.mm-dark-mode .mm-npc-speed-field > :is(dt, dd),
+.marvel-multiverse.sheet.mm-dark-mode .mm-styled-input,
+.marvel-multiverse.sheet.mm-dark-mode .mm-styled-input > input,
+.marvel-multiverse.sheet.mm-dark-mode .mm-styled-input > select,
+.marvel-multiverse.sheet.mm-dark-mode .mm-styled-input .plain-text,
+.marvel-multiverse.sheet.mm-dark-mode .mm-input-item h4,
+.marvel-multiverse.sheet.mm-dark-mode .mm-input-item h4 .item-control,
+.marvel-multiverse.sheet.mm-dark-mode .mm-item,
+.marvel-multiverse.sheet.mm-dark-mode .mm-item-name,
+.marvel-multiverse.sheet.mm-dark-mode .mm-item-name > a,
+.marvel-multiverse.sheet.mm-dark-mode .mm-item .item-control,
+.marvel-multiverse.sheet.mm-dark-mode .mm-item .item-control i,
+.marvel-multiverse.sheet.mm-dark-mode .mm-abilities-block .mm-ability-rows li:first-of-type div:nth-of-type(4) {
+  color: #f4f4f8;
+  text-shadow: none;
+}
+
+.marvel-multiverse.sheet.mm-dark-mode .mm-item-name > a span:nth-of-type(2) {
+  color: #b4b4c6;
+}
+
+.marvel-multiverse.sheet.mm-dark-mode .mm-stat-block hr {
+  border-block-end-color: rgba(244, 244, 248, 0.45);
+}
+
+.marvel-multiverse.sheet.mm-dark-mode .mm-styled-input > select option {
+  background: #14141d;
+  color: #f4f4f8;
+}
+
+.marvel-multiverse.sheet.mm-dark-mode .mm-damage-block .mm-damage-multiply,
+.marvel-multiverse.sheet.mm-dark-mode .mm-damage-block .mm-damage-addition,
+.marvel-multiverse.sheet.mm-dark-mode .mm-abilities-block .mm-ability-rows li > div > div,
+.marvel-multiverse.sheet.mm-dark-mode .mm-abilities-block .mm-ability-rows li > div > input {
+  background: #181822;
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #f4f4f8;
+}
+
+.marvel-multiverse.sheet.mm-dark-mode .mm-damage-block .mm-damage-multiply::before,
+.marvel-multiverse.sheet.mm-dark-mode .mm-damage-block .mm-damage-multiply::after {
+  color: #e4e4f0;
+}
+
+.marvel-multiverse.sheet.mm-dark-mode nav.mm-tabs .item.active {
+  background: #181822;
+  color: #ffffff;
+}
+
+.marvel-multiverse.sheet.mm-dark-mode .mm-npc-tactics-body {
+  background: #16161f;
+}
+
+.marvel-multiverse.sheet.mm-dark-mode .window-content prose-mirror,
+.marvel-multiverse.sheet.mm-dark-mode .window-content prose-mirror .editor-content,
+.marvel-multiverse.sheet.mm-dark-mode .window-content prose-mirror .ProseMirror {
+  background: #16161f;
+  color: #f4f4f8;
+  caret-color: #f4f4f8;
+  --color-text-primary: #f4f4f8;
+  --color-text-secondary: #c7c7d8;
+}
+
+.marvel-multiverse.sheet.mm-dark-mode .window-content prose-mirror :is(.editor-content, .ProseMirror) :is(p, span, li, strong, em, a, h1, h2, h3, h4, div, blockquote) {
+  color: #f4f4f8;
 }

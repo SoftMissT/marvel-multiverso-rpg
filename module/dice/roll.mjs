@@ -1,4 +1,5 @@
 import { appendConditionNotes } from '../helpers/roll-support.mjs';
+import { getUltimateUniverse, parseUltimateUniverse } from '../helpers/settings.mjs';
 
 /* -------------------------------------------- */
 /*  d616 helpers (Core Rulebook p. 12–15)        */
@@ -52,12 +53,76 @@ export function pickTroubleIndex(faces, preferred) {
 }
 
 /**
- * Ultimate Fantastic roll: 6 M 6 (p. 14). It succeeds automatically and ignores any trouble.
- * @param {{rank: number}[]|null} faces
+ * Index of the die an automatic Edge rerolls: the worst die (lowest rank, with M as best).
+ * When several dice tie for worst, the preferred index is kept if it is one of them.
+ * @param {{rank: number}[]} faces
+ * @param {number} [preferred]
+ * @returns {number}
+ */
+export function pickEdgeIndex(faces, preferred) {
+    const worst = Math.min(...faces.map((f) => f.rank));
+    const candidates = faces.flatMap((f, i) => (f.rank === worst ? [i] : []));
+    return candidates.includes(preferred) ? preferred : candidates[0];
+}
+
+/**
+ * Ultimate Fantastic roll: matches the GM's configured universe number (default 6-M-6 / "616", p. 14).
+ * Succeeds automatically and ignores any Trouble.
+ * @param {{result?: number, rank: number}[]|null} faces
+ * @param {string|{code: string, digits: [number, number, number]}} [universe]
  * @returns {boolean}
  */
-export function isUltimateFantastic(faces) {
-    return Boolean(faces && faces[0]?.rank === 6 && faces[1]?.rank === 7 && faces[2]?.rank === 6);
+export function isUltimateFantastic(faces, universe) {
+    if (!faces || faces.length !== 3) return false;
+    const { digits } =
+        universe && typeof universe === 'object' && Array.isArray(universe.digits)
+            ? universe
+            : universe !== undefined
+              ? parseUltimateUniverse(universe)
+              : getUltimateUniverse();
+    const faceValue = (f, idx) => {
+        if (typeof f?.result === 'number') return f.result;
+        return idx === 1 && f?.rank === 7 ? 1 : f?.rank;
+    };
+    return (
+        faceValue(faces[0], 0) === digits[0] &&
+        faceValue(faces[1], 1) === digits[1] &&
+        faceValue(faces[2], 2) === digits[2]
+    );
+}
+
+/**
+ * Fantastic Failure (Botch): all three kept dice show 1 (1 - M - 1).
+ * Never collides if the GM intentionally configured "111" as the Ultimate Universe.
+ * @param {{result?: number, rank: number}[]|null} faces
+ * @param {string|{code: string, digits: [number, number, number]}} [universe]
+ * @returns {boolean}
+ */
+export function isFantasticFailure(faces, universe) {
+    if (!faces || faces.length !== 3) return false;
+    if (isUltimateFantastic(faces, universe)) return false;
+    const faceValue = (f, idx) => {
+        if (typeof f?.result === 'number') return f.result;
+        return idx === 1 && f?.rank === 7 ? 1 : f?.rank;
+    };
+    return faceValue(faces[0], 0) === 1 && faceValue(faces[1], 1) === 1 && faceValue(faces[2], 2) === 1;
+}
+
+/**
+ * Classify a d616 roll outcome for chat banners: 'ultimate' | 'botch' | 'fantastic' | null.
+ * @param {Roll} roll
+ * @param {string|{code: string, digits: [number, number, number]}} [universe]
+ * @returns {'ultimate'|'botch'|'fantastic'|null}
+ */
+export function getD616Outcome(roll, universe) {
+    if (!roll) return null;
+    const faces = getD616Faces(roll);
+    if (faces) {
+        if (isUltimateFantastic(faces, universe)) return 'ultimate';
+        if (isFantasticFailure(faces, universe)) return 'botch';
+    }
+    if (isRollFantastic(roll)) return 'fantastic';
+    return null;
 }
 
 /**
@@ -197,8 +262,26 @@ export async function rerollD616Die(roll, index, mode) {
 }
 
 /**
+ * Apply `count` Edge rerolls to an evaluated d616 roll: each one rerolls the worst die and keeps
+ * the better number (p. 15). Stops early if the roll is already an Ultimate Fantastic.
+ * @param {Roll} roll
+ * @param {number} count
+ * @returns {Promise<{applied: number}>}
+ */
+export async function applyD616Edge(roll, count) {
+    let applied = 0;
+    for (let i = 0; i < count; i++) {
+        const faces = getD616Faces(roll);
+        if (!faces || isUltimateFantastic(faces)) break;
+        await rerollD616Die(roll, pickEdgeIndex(faces), 'edge');
+        applied++;
+    }
+    return { applied };
+}
+
+/**
  * Apply `count` Trouble rerolls to an evaluated d616 roll: each one rerolls the best die and keeps
- * the worse number (p. 15, "Stacking Trouble"). A 6 M 6 ignores any trouble (p. 14).
+ * the worse number (p. 15, "Stacking Trouble"). An Ultimate Fantastic ignores any trouble (p. 14).
  * @param {Roll} roll
  * @param {number} count
  * @returns {Promise<{applied: number, ignored: boolean}>}
@@ -476,17 +559,22 @@ export class MarvelMultiverseRoll extends Roll {
     }
 
     /**
-     * Evaluate the roll, then apply any automatic Trouble requested through `options.autoTrouble`
-     * (net Trouble count from conditions, p. 15). Edge is a player choice and stays in the chat card.
+     * Evaluate the roll, then apply any automatic Trouble (`options.autoTrouble`) or automatic
+     * Edge (`options.autoEdge`) from active conditions/bonuses (p. 15).
      * @inheritdoc
      */
     async evaluate(options = {}) {
         await super.evaluate(options);
-        const pending = Math.max(0, Math.trunc(Number(this.options.autoTrouble) || 0));
-        if (pending > 0) {
-            const { applied, ignored } = await applyD616Trouble(this, pending);
+        const pendingTrouble = Math.max(0, Math.trunc(Number(this.options.autoTrouble) || 0));
+        if (pendingTrouble > 0) {
+            const { applied, ignored } = await applyD616Trouble(this, pendingTrouble);
             this.options.troubleApplied = applied;
             this.options.troubleIgnored = ignored;
+        }
+        const pendingEdge = Math.max(0, Math.trunc(Number(this.options.autoEdge) || 0));
+        if (pendingEdge > 0) {
+            const { applied } = await applyD616Edge(this, pendingEdge);
+            this.options.edgeApplied = applied;
         }
         return this;
     }

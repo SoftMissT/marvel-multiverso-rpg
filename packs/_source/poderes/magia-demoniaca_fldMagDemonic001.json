@@ -1,0 +1,23 @@
+{
+  "name": "Magia — Demoníaca",
+  "type": "Item",
+  "sorting": "a",
+  "sort": 120020,
+  "color": "#7f1d1d",
+  "_id": "fldMagDemonic001",
+  "description": "",
+  "folder": null,
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "marvel-multiverso-rpg",
+    "systemVersion": "0.0.4",
+    "createdTime": 1797649940253,
+    "modifiedTime": 1797649940253,
+    "lastModifiedBy": "z8UthNVuyfkKa7y6",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!folders!fldMagDemonic001"
+}

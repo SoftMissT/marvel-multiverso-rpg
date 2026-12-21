@@ -1,10 +1,10 @@
 {
-  "name": "Magia",
+  "name": "Magia — Feitiçaria",
   "type": "Item",
   "sorting": "a",
-  "sort": 120000,
+  "sort": 120030,
   "color": "#6d28d9",
-  "_id": "wCDOY8zwDU4tKXQg",
+  "_id": "fldMagSorcery001",
   "description": "",
   "folder": null,
   "flags": {},
@@ -19,5 +19,5 @@
     "duplicateSource": null,
     "exportSource": null
   },
-  "_key": "!folders!wCDOY8zwDU4tKXQg"
+  "_key": "!folders!fldMagSorcery001"
 }
