@@ -1,5 +1,5 @@
 import { onManageActiveEffect, prepareActiveEffectCategories } from '../helpers/effects.mjs';
-import { performRest } from '../helpers/rest.mjs';
+import { computeRestRecovery, performFullRestore, performRest } from '../helpers/rest.mjs';
 import { rollRecovery } from '../helpers/recovery.mjs';
 import { isSheetDarkMode, toggleSheetDarkMode } from '../helpers/settings.mjs';
 import {
@@ -428,37 +428,79 @@ export class MarvelMultiverseActorSheetBase extends HandlebarsApplicationMixin(A
     }
 
     static async #onRestoreResources() {
-        // NPCs get a fast direct full restore (GM combat reset); Characters choose Short vs Full Rest.
+        // NPCs get an immediate GM combat reset; Characters use Core Rulebook p. 36 (Repouso / Sono).
         if (this.actor.type === 'npc') {
-            await performRest(this.actor, 'full', { postChat: false });
+            await performFullRestore(this.actor);
             return;
         }
-        const rank = Math.max(1, Math.trunc(Number(this.actor.system?.attributes?.rank?.value) || 1));
-        const res = Math.max(1, Math.trunc(Number(this.actor.system?.abilities?.res?.value) || 0));
-        const vig = Math.max(1, Math.trunc(Number(this.actor.system?.abilities?.vig?.value) || 0));
+        const actor = this.actor;
+        const rank = Math.max(1, Math.trunc(Number(actor.system?.attributes?.rank?.value) || 1));
+        const preview = computeRestRecovery(actor, { mode: 'sleep', hours: 8 });
         const content = `
-            <p>${game.i18n.format('MARVEL_MULTIVERSE.Rest.DialogIntro', {
-                actor: this.actor.name,
-                shortHealth: res * rank,
-                shortFocus: vig * rank,
-            })}</p>
+            <div class="mm-rest-dialog">
+                <p class="mm-rest-rule">${game.i18n.format('MARVEL_MULTIVERSE.Rest.RuleSummary', {
+                    rank,
+                    sleepRate: rank * 2,
+                })}</p>
+                <div class="form-group">
+                    <label for="mm-rest-mode">${game.i18n.localize('MARVEL_MULTIVERSE.Rest.TypeLabel')}</label>
+                    <select id="mm-rest-mode" name="mode">
+                        <option value="rest">${game.i18n.format('MARVEL_MULTIVERSE.Rest.TypeRest', { rate: rank })}</option>
+                        <option value="sleep" selected>${game.i18n.format('MARVEL_MULTIVERSE.Rest.TypeSleep', { rate: rank * 2 })}</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="mm-rest-hours">${game.i18n.localize('MARVEL_MULTIVERSE.Rest.HoursLabel')}</label>
+                    <input id="mm-rest-hours" type="number" name="hours" value="8" min="1" max="24" step="1"/>
+                </div>
+                <div class="mm-rest-preview" data-mm-rest-preview>
+                    <strong>+${preview.amount} ${game.i18n.localize('MARVEL_MULTIVERSE.Sheet.Health')}</strong> ·
+                    <strong>+${preview.amount} ${game.i18n.localize('MARVEL_MULTIVERSE.Sheet.Focus')}</strong>
+                    <div class="mm-rest-preview-sub">${game.i18n.format('MARVEL_MULTIVERSE.Rest.PreviewKarmaYes', { max: preview.karma.max })}</div>
+                </div>
+            </div>
         `;
         await foundry.applications.api.DialogV2.wait({
             window: { title: game.i18n.localize('MARVEL_MULTIVERSE.Rest.DialogTitle') },
             content,
+            render: (_event, dialog) => {
+                const root = dialog?.element;
+                const modeEl = root?.querySelector('#mm-rest-mode');
+                const hoursEl = root?.querySelector('#mm-rest-hours');
+                const previewEl = root?.querySelector('[data-mm-rest-preview]');
+                if (!modeEl || !hoursEl || !previewEl) return;
+                const updatePreview = () => {
+                    const p = computeRestRecovery(actor, {
+                        mode: modeEl.value,
+                        hours: Number(hoursEl.value) || 1,
+                    });
+                    const karmaLine = p.karmaReset
+                        ? game.i18n.format('MARVEL_MULTIVERSE.Rest.PreviewKarmaYes', { max: p.karma.max })
+                        : game.i18n.localize('MARVEL_MULTIVERSE.Rest.PreviewKarmaNo');
+                    previewEl.innerHTML = `
+                        <strong>+${p.amount} ${game.i18n.localize('MARVEL_MULTIVERSE.Sheet.Health')}</strong> (${p.health.next}/${p.health.max}) ·
+                        <strong>+${p.amount} ${game.i18n.localize('MARVEL_MULTIVERSE.Sheet.Focus')}</strong> (${p.focus.next}/${p.focus.max})
+                        <div class="mm-rest-preview-sub">${karmaLine}</div>
+                    `;
+                };
+                modeEl.addEventListener('change', () => {
+                    hoursEl.value = modeEl.value === 'sleep' ? '8' : '1';
+                    updatePreview();
+                });
+                hoursEl.addEventListener('input', updatePreview);
+                updatePreview();
+            },
             buttons: [
                 {
-                    action: 'short',
-                    label: game.i18n.localize('MARVEL_MULTIVERSE.Rest.ShortBtn'),
-                    icon: 'fas fa-hourglass-half',
-                    callback: () => performRest(this.actor, 'short'),
-                },
-                {
-                    action: 'full',
-                    label: game.i18n.localize('MARVEL_MULTIVERSE.Rest.FullBtn'),
+                    action: 'apply',
+                    label: game.i18n.localize('MARVEL_MULTIVERSE.Rest.ApplyBtn'),
                     icon: 'fas fa-bed',
                     default: true,
-                    callback: () => performRest(this.actor, 'full'),
+                    callback: (_event, button) => {
+                        const mode = button.form?.elements?.mode?.value || 'sleep';
+                        const hours = Number(button.form?.elements?.hours?.value) || 1;
+                        return performRest(actor, { mode, hours });
+                    },
                 },
             ],
             rejectClose: false,

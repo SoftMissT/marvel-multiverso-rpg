@@ -148,7 +148,10 @@ async function performRecovery(actor, resourceKey, { spendKarma = true, title = 
     await roll.evaluate();
 
     const faces = getD616Faces(roll);
-    const success = isRecoverySuccess({ checkTotal: roll.total, ultimate: isUltimateFantastic(faces) });
+    const success = isRecoverySuccess({
+        checkTotal: roll.total,
+        ultimate: !roll.options?.ultimateSuppressed && isUltimateFantastic(faces),
+    });
     const { amount, detailKey, detailData } = computeRecovery({
         success,
         checkTotal: roll.total,

@@ -1,6 +1,8 @@
 import {
+    MAX_REROLLS_PER_MODE,
     getD616Faces,
     getD616Outcome,
+    getD616RerollCount,
     isRollFantastic,
     isUltimateFantastic,
     pickEdgeIndex,
@@ -8,7 +10,7 @@ import {
     rerollAllD616Dice,
     rerollD616Die,
 } from '../dice/roll.mjs';
-import { getUltimateUniverse } from '../helpers/settings.mjs';
+import { getMarvelFantasticFace, getUltimateUniverse } from '../helpers/settings.mjs';
 import { MARVEL_MULTIVERSE } from '../config.mjs';
 
 const SYSTEM_ID = 'marvel-multiverso-rpg';
@@ -238,6 +240,8 @@ export class ChatMessageMarvel extends ChatMessage {
             // A-22: only the author or a GM can update the message, so the reroll buttons are hidden
             // from everyone else (their update would be refused by the server).
             const canReroll = ChatMessageMarvel.canModifyRolls(this);
+            const edgeUsed = getD616RerollCount(roll, 'edge');
+            const troubleUsed = getD616RerollCount(roll, 'trouble');
             for (const el of html.querySelectorAll('button.retroEdgeMode')) {
                 if (isRecovery) {
                     el.disabled = true;
@@ -251,23 +255,39 @@ export class ChatMessageMarvel extends ChatMessage {
                 if (isInitiative) {
                     el.setAttribute('data-initiative', true);
                 }
-                // p. 15: Trouble must reroll the best die (M is the best); a 6 M 6 ignores Trouble.
-                if (
-                    troubleIndices &&
-                    el.dataset?.retroAction === 'trouble' &&
-                    !troubleIndices.includes(Number(el.dataset.index))
-                ) {
+                const btnAction = el.dataset?.retroAction;
+                if (btnAction === 'edge' && edgeUsed >= MAX_REROLLS_PER_MODE) {
                     el.disabled = true;
+                    el.title =
+                        game.i18n.format?.('MARVEL_MULTIVERSE.RerollLimitReached', {
+                            mode: game.i18n.localize('MARVEL_MULTIVERSE.chatEdgeMode.edge'),
+                            max: MAX_REROLLS_PER_MODE,
+                        }) ?? '';
+                    continue;
+                }
+                if (btnAction === 'trouble' && troubleUsed >= MAX_REROLLS_PER_MODE) {
+                    el.disabled = true;
+                    el.title =
+                        game.i18n.format?.('MARVEL_MULTIVERSE.RerollLimitReached', {
+                            mode: game.i18n.localize('MARVEL_MULTIVERSE.chatEdgeMode.trouble'),
+                            max: MAX_REROLLS_PER_MODE,
+                        }) ?? '';
+                    continue;
+                }
+                // p. 15: Trouble must reroll the best die (M is the best); an Ultimate Fantastic ignores Trouble.
+                if (troubleIndices && btnAction === 'trouble') {
+                    const hasExplicitIndex = el.dataset.index !== undefined && el.dataset.index !== '';
+                    if (
+                        troubleIndices.length === 0 ||
+                        (hasExplicitIndex && !troubleIndices.includes(Number(el.dataset.index)))
+                    ) {
+                        el.disabled = true;
+                    }
                 }
                 el.addEventListener('click', this._onClickRetroButton.bind(this));
             }
+            this._renderRerollHistory(html, roll);
             this._renderOutcomeBanner(html, roll);
-            this._renderQuickRerollBar(html, roll, {
-                canReroll,
-                isRecovery,
-                isInitiative,
-                troubleIndices,
-            });
             this._addOffensiveRerollButton(html);
             html.querySelector('button.damage')?.addEventListener(
                 'click',
@@ -324,55 +344,49 @@ export class ChatMessageMarvel extends ChatMessage {
         html.querySelector?.('.marvel-roll')?.classList?.add(`mm-outcome-${outcome}`);
     }
 
-    _renderQuickRerollBar(html, roll, { canReroll, isRecovery, isInitiative, troubleIndices }) {
-        if (!canReroll || isRecovery) return;
-        const faces = getD616Faces(roll);
-        if (!faces) return;
+    _renderRerollHistory(html, roll) {
+        const log = roll?.options?.rerollLog;
+        if (!Array.isArray(log) || !log.length) return;
         const diceTotal = html.querySelector?.('.dice-total');
-        if (typeof diceTotal?.insertAdjacentElement !== 'function') return;
+        const rollResult = html.querySelector?.('.dice-result');
+        if (!diceTotal && !rollResult) return;
 
-        const bar = document.createElement('div');
-        bar.classList.add('mm-quick-reroll-bar');
+        const list = document.createElement('ul');
+        list.classList.add('mm-reroll-history');
 
-        const mkBtn = (action, labelKey, hintKey, disabled) => {
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.classList.add('mm-quick-reroll-btn', `-${action}`);
-            btn.dataset.quickAction = action;
-            btn.title = game.i18n.localize(hintKey);
-            btn.disabled = Boolean(disabled);
-            btn.textContent = `↻ ${game.i18n.localize(labelKey)}`;
-            btn.addEventListener?.('click', (event) => {
-                event.stopPropagation();
-                const currentRoll = this.rolls?.[0] ?? roll;
-                const currentFaces = getD616Faces(currentRoll);
-                if (!currentFaces) return;
-                const idx =
-                    action === 'edge'
-                        ? pickEdgeIndex(currentFaces)
-                        : pickTroubleIndex(currentFaces);
-                this._handleChatButton(action, this.id, idx, isInitiative);
-            });
-            return btn;
-        };
+        const mFace = getMarvelFantasticFace();
+        const formatFace = (val, index) => (index === 1 && val === mFace ? 'M' : String(val));
+        const dieLabel = (index) =>
+            index === 1
+                ? game.i18n.localize('MARVEL_MULTIVERSE.RerollLog.DieMarvel')
+                : game.i18n.format?.('MARVEL_MULTIVERSE.RerollLog.DieNumber', { n: index + 1 }) ??
+                  `Dado ${index + 1}`;
 
-        const edgeBtn = mkBtn(
-            'edge',
-            'MARVEL_MULTIVERSE.QuickReroll.Edge',
-            'MARVEL_MULTIVERSE.QuickReroll.EdgeHint',
-            false
-        );
-        const troubleDisabled = Array.isArray(troubleIndices) && troubleIndices.length === 0;
-        const troubleBtn = mkBtn(
-            'trouble',
-            'MARVEL_MULTIVERSE.QuickReroll.Trouble',
-            'MARVEL_MULTIVERSE.QuickReroll.TroubleHint',
-            troubleDisabled
-        );
+        for (const entry of log) {
+            const li = document.createElement('li');
+            li.classList.add('mm-reroll-entry', `-${entry.mode === 'trouble' ? 'trouble' : 'edge'}`);
+            const modeLabel = game.i18n.localize(
+                `MARVEL_MULTIVERSE.chatEdgeMode.${entry.mode === 'trouble' ? 'trouble' : 'edge'}`
+            );
+            const oldFace = formatFace(entry.oldResult, entry.index);
+            const newFace = formatFace(entry.newResult, entry.index);
+            const keptFace = entry.keptNew ? newFace : oldFace;
+            li.textContent =
+                game.i18n.format?.('MARVEL_MULTIVERSE.RerollLog.Entry', {
+                    mode: modeLabel,
+                    die: dieLabel(entry.index),
+                    old: oldFace,
+                    new: newFace,
+                    kept: keptFace,
+                }) ?? `${modeLabel} · ${dieLabel(entry.index)}: ${oldFace} → ${newFace} (${keptFace})`;
+            list.appendChild?.(li);
+        }
 
-        bar.appendChild?.(edgeBtn);
-        bar.appendChild?.(troubleBtn);
-        diceTotal.insertAdjacentElement('beforebegin', bar);
+        if (typeof diceTotal?.insertAdjacentElement === 'function') {
+            diceTotal.insertAdjacentElement('beforebegin', list);
+        } else {
+            rollResult?.appendChild?.(list);
+        }
     }
 
     #getRollEdgeModes(roll) {
@@ -743,8 +757,20 @@ export class ChatMessageMarvel extends ChatMessage {
 
         const action = eventTarget.dataset.retroAction;
         const isInit = eventTarget.dataset.initiative;
-        const dieIndex = Math.round(eventTarget.dataset.index);
         const messageId = eventTarget.closest('[data-message-id]').dataset.messageId;
+        const rawIndex = eventTarget.dataset.index;
+        let dieIndex;
+        if (rawIndex !== undefined && rawIndex !== '') {
+            dieIndex = Math.round(Number(rawIndex));
+        } else {
+            const currentRoll = game.messages?.get(messageId)?.rolls?.[0] ?? this.rolls?.[0];
+            const faces = getD616Faces(currentRoll);
+            dieIndex = faces
+                ? action === 'trouble'
+                    ? pickTroubleIndex(faces)
+                    : pickEdgeIndex(faces)
+                : 0;
+        }
 
         const messageHeader = eventTarget.closest('li.chat-message');
         const flavorText = messageHeader.querySelector('span.flavor-text')?.innerHTML;
@@ -771,7 +797,7 @@ export class ChatMessageMarvel extends ChatMessage {
     _getTroubleCandidates(roll) {
         const faces = getD616Faces(roll);
         if (!faces) return null;
-        if (isUltimateFantastic(faces)) return [];
+        if (!roll?.options?.ultimateSuppressed && isUltimateFantastic(faces)) return [];
         const best = Math.max(...faces.map((f) => f.rank));
         return faces.flatMap((f, i) => (f.rank === best ? [i] : []));
     }
@@ -802,9 +828,18 @@ export class ChatMessageMarvel extends ChatMessage {
             if (!faces) return;
 
             const mode = action === 'edge' ? 'edge' : 'trouble';
+            if (getD616RerollCount(chatMessage.rolls?.[0], mode) >= MAX_REROLLS_PER_MODE) {
+                ui.notifications?.warn(
+                    game.i18n.format?.('MARVEL_MULTIVERSE.RerollLimitReached', {
+                        mode: game.i18n.localize(`MARVEL_MULTIVERSE.chatEdgeMode.${mode}`),
+                        max: MAX_REROLLS_PER_MODE,
+                    }) ?? `Limite de ${MAX_REROLLS_PER_MODE} re-rolagens atingido.`
+                );
+                return;
+            }
             let index = [0, 1, 2].includes(dieIndex) ? dieIndex : 0;
             if (mode === 'trouble') {
-                if (isUltimateFantastic(faces)) {
+                if (!chatMessage.rolls?.[0]?.options?.ultimateSuppressed && isUltimateFantastic(faces)) {
                     ui.notifications?.info(
                         game.i18n.localize('MARVEL_MULTIVERSE.StatusEffectNote.UltimateIgnoresTrouble')
                     );

@@ -1,5 +1,24 @@
 import { appendConditionNotes } from '../helpers/roll-support.mjs';
-import { getUltimateUniverse, parseUltimateUniverse } from '../helpers/settings.mjs';
+import {
+    getMarvelFantasticFace,
+    getUltimateUniverse,
+    parseUltimateUniverse,
+} from '../helpers/settings.mjs';
+
+/** Maximum number of Edge rerolls and maximum number of Trouble rerolls allowed per roll. */
+export const MAX_REROLLS_PER_MODE = 3;
+
+/**
+ * Count how many rerolls of `mode` ("edge" or "trouble") have already been applied to `roll`.
+ * @param {Roll} roll
+ * @param {'edge'|'trouble'} mode
+ * @returns {number}
+ */
+export function getD616RerollCount(roll, mode) {
+    const log = roll?.options?.rerollLog;
+    if (!Array.isArray(log)) return 0;
+    return log.filter((entry) => entry?.mode === mode).length;
+}
 
 /* -------------------------------------------- */
 /*  d616 helpers (Core Rulebook p. 12–15)        */
@@ -17,13 +36,14 @@ export function isMarvelDie(die) {
 
 /**
  * Rank of a die face for Edge/Trouble comparisons. p. 15: "An M is always considered to be the best
- * die number", so an M on the Marvel die ranks above a 6.
+ * die number", so the Marvel face (middle digit of `ultimateUniverse`, default 1) ranks above a 6.
  * @param {number} result
  * @param {boolean} marvel
+ * @param {string|{code: string, digits: [number, number, number]}} [universe]
  * @returns {number}
  */
-export function d616FaceRank(result, marvel) {
-    if (marvel && result === 1) return 7;
+export function d616FaceRank(result, marvel, universe) {
+    if (marvel && result === getMarvelFantasticFace(universe)) return 7;
     return Number(result) || 0;
 }
 
@@ -54,15 +74,30 @@ export function pickTroubleIndex(faces, preferred) {
 
 /**
  * Index of the die an automatic Edge rerolls: the worst die (lowest rank, with M as best).
- * When several dice tie for worst, the preferred index is kept if it is one of them.
- * @param {{rank: number}[]} faces
+ * When several dice tie for worst, prefers `preferred`, then a die not yet matching the GM's
+ * configured Ultimate Universe digit, then the Marvel die (which can still upgrade to M).
+ * @param {{result?: number, rank: number}[]} faces
  * @param {number} [preferred]
+ * @param {string|{code: string, digits: [number, number, number]}} [universe]
  * @returns {number}
  */
-export function pickEdgeIndex(faces, preferred) {
+export function pickEdgeIndex(faces, preferred, universe) {
     const worst = Math.min(...faces.map((f) => f.rank));
     const candidates = faces.flatMap((f, i) => (f.rank === worst ? [i] : []));
-    return candidates.includes(preferred) ? preferred : candidates[0];
+    if (candidates.includes(preferred)) return preferred;
+    if (candidates.length > 1) {
+        const { digits } =
+            universe && typeof universe === 'object' && Array.isArray(universe.digits)
+                ? universe
+                : universe !== undefined
+                  ? parseUltimateUniverse(universe)
+                  : getUltimateUniverse();
+        const nonUltimate = candidates.filter((i) => faces[i]?.result !== digits[i]);
+        const pool = nonUltimate.length > 0 ? nonUltimate : candidates;
+        if (pool.includes(1)) return 1;
+        return pool[0];
+    }
+    return candidates[0];
 }
 
 /**
@@ -82,7 +117,7 @@ export function isUltimateFantastic(faces, universe) {
               : getUltimateUniverse();
     const faceValue = (f, idx) => {
         if (typeof f?.result === 'number') return f.result;
-        return idx === 1 && f?.rank === 7 ? 1 : f?.rank;
+        return idx === 1 && f?.rank === 7 ? digits[1] : f?.rank;
     };
     return (
         faceValue(faces[0], 0) === digits[0] &&
@@ -92,8 +127,8 @@ export function isUltimateFantastic(faces, universe) {
 }
 
 /**
- * Fantastic Failure (Botch): all three kept dice show 1 (1 - M - 1).
- * Never collides if the GM intentionally configured "111" as the Ultimate Universe.
+ * Fantastic Failure (Botch): outer dice show 1 and Marvel die shows M (1 - M - 1).
+ * Never collides if the GM intentionally configured that exact combination as the Ultimate Universe.
  * @param {{result?: number, rank: number}[]|null} faces
  * @param {string|{code: string, digits: [number, number, number]}} [universe]
  * @returns {boolean}
@@ -101,11 +136,16 @@ export function isUltimateFantastic(faces, universe) {
 export function isFantasticFailure(faces, universe) {
     if (!faces || faces.length !== 3) return false;
     if (isUltimateFantastic(faces, universe)) return false;
+    const mFace = getMarvelFantasticFace(universe);
     const faceValue = (f, idx) => {
         if (typeof f?.result === 'number') return f.result;
-        return idx === 1 && f?.rank === 7 ? 1 : f?.rank;
+        return idx === 1 && f?.rank === 7 ? mFace : f?.rank;
     };
-    return faceValue(faces[0], 0) === 1 && faceValue(faces[1], 1) === 1 && faceValue(faces[2], 2) === 1;
+    return (
+        faceValue(faces[0], 0) === 1 &&
+        faceValue(faces[1], 1) === mFace &&
+        faceValue(faces[2], 2) === 1
+    );
 }
 
 /**
@@ -116,12 +156,12 @@ export function isFantasticFailure(faces, universe) {
  */
 export function getD616Outcome(roll, universe) {
     if (!roll) return null;
-    const faces = getD616Faces(roll);
+    const faces = getD616Faces(roll, universe);
     if (faces) {
-        if (isUltimateFantastic(faces, universe)) return 'ultimate';
+        if (!roll.options?.ultimateSuppressed && isUltimateFantastic(faces, universe)) return 'ultimate';
         if (isFantasticFailure(faces, universe)) return 'botch';
     }
-    if (isRollFantastic(roll)) return 'fantastic';
+    if (isRollFantastic(roll, universe)) return 'fantastic';
     return null;
 }
 
@@ -142,9 +182,10 @@ export function getD616Pool(roll) {
 /**
  * The kept face of each die of an evaluated d616 roll, in order (left d6, Marvel die, right d6).
  * @param {Roll} roll
+ * @param {string|{code: string, digits: [number, number, number]}} [universe]
  * @returns {{result: number, marvel: boolean, rank: number}[]|null}
  */
-export function getD616Faces(roll) {
+export function getD616Faces(roll, universe) {
     const pool = getD616Pool(roll);
     if (!pool) return null;
     const faces = pool.rolls.map((inner) => {
@@ -152,7 +193,7 @@ export function getD616Faces(roll) {
         const kept = die?.results?.find((r) => r.active);
         if (!kept) return null;
         const marvel = isMarvelDie(die);
-        return { result: kept.result, marvel, rank: d616FaceRank(kept.result, marvel) };
+        return { result: kept.result, marvel, rank: d616FaceRank(kept.result, marvel, universe) };
     });
     return faces.every(Boolean) ? faces : null;
 }
@@ -160,24 +201,28 @@ export function getD616Faces(roll) {
 /**
  * Sum of the three kept d616 dice (M counts as 6), without ability or other modifiers.
  * @param {Roll} roll
+ * @param {string|{code: string, digits: [number, number, number]}} [universe]
  * @returns {number}
  */
-export function getD616DiceTotal(roll) {
-    const faces = getD616Faces(roll);
+export function getD616DiceTotal(roll, universe) {
+    const faces = getD616Faces(roll, universe);
     if (!faces) return 0;
     return faces.reduce((sum, f) => sum + (f.rank === 7 ? 6 : f.result), 0);
 }
 
 /**
- * Whether the kept Marvel die of a roll shows an M (Fantastic), falling back to `isFantastic`.
+ * Whether the kept Marvel die of a roll shows the universe's M face (Fantastic), falling back to `isFantastic`.
  * @param {Roll} roll
+ * @param {string|{code: string, digits: [number, number, number]}} [universe]
  * @returns {boolean}
  */
-export function isRollFantastic(roll) {
+export function isRollFantastic(roll, universe) {
     if (!roll) return false;
-    if (typeof roll.isFantastic === 'boolean') return roll.isFantastic;
+    if (universe === undefined && typeof roll.isFantastic === 'boolean') return roll.isFantastic;
+    if (roll.options?.forceFantastic) return true;
+    const mFace = getMarvelFantasticFace(universe);
     return Boolean(
-        roll.dice?.some((d) => isMarvelDie(d) && d.results?.some((r) => r.active && r.result === 1))
+        roll.dice?.some((d) => isMarvelDie(d) && d.results?.some((r) => r.active && r.result === mFace))
     );
 }
 
@@ -226,26 +271,40 @@ async function rollFreshResult(die) {
 
 /**
  * Reroll one die of an evaluated d616 roll and keep the better (Edge) or worse (Trouble) number,
- * with M as the best number (Core Rulebook p. 15). The rerolled die keeps both results, one discarded,
- * so the chat tooltip shows the reroll and the roll serializes normally.
+ * with M as the best number (Core Rulebook p. 15). On an Edge reroll, completing the GM's
+ * configured Ultimate Fantastic universe sequence always replaces the die even if the digit is
+ * numerically lower; on a Trouble reroll, landing on the configured sequence never grants
+ * Ultimate Fantastic (`roll.options.ultimateSuppressed = true`).
  * @param {Roll} roll
  * @param {number} index           0 = left d6, 1 = Marvel die, 2 = right d6
  * @param {'edge'|'trouble'} mode
+ * @param {{universe?: string|{code: string, digits: [number, number, number]}}} [options]
  * @returns {Promise<{index: number, keptNew: boolean, oldResult: number, newResult: number}|null>}
  */
-export async function rerollD616Die(roll, index, mode) {
+export async function rerollD616Die(roll, index, mode, { universe } = {}) {
+    if (getD616RerollCount(roll, mode) >= MAX_REROLLS_PER_MODE) return null;
     const pool = getD616Pool(roll);
     const die = pool?.rolls?.[index]?.terms?.[0];
     const oldResult = die?.results?.find((r) => r.active);
     if (!oldResult) return null;
 
+    const currentFaces = getD616Faces(roll, universe);
     const marvel = isMarvelDie(die);
+    const mFace = getMarvelFantasticFace(universe);
     const newResult = await rollFreshResult(die);
-    const keptNew = keepNewResult(
-        mode,
-        d616FaceRank(oldResult.result, marvel),
-        d616FaceRank(newResult.result, marvel)
-    );
+    const newRank = d616FaceRank(newResult.result, marvel, universe);
+    const candidateFaces = currentFaces
+        ? currentFaces.map((f, i) =>
+              i === index ? { result: newResult.result, marvel, rank: newRank } : f
+          )
+        : null;
+    const completesUltimate = isUltimateFantastic(candidateFaces, universe);
+
+    let keptNew = keepNewResult(mode, d616FaceRank(oldResult.result, marvel, universe), newRank);
+    if (mode === 'edge' && completesUltimate) {
+        keptNew = true;
+    }
+
     setKept(oldResult, !keptNew);
     setKept(newResult, keptNew);
     die.results.push(newResult);
@@ -253,50 +312,76 @@ export async function rerollD616Die(roll, index, mode) {
     die.modifiers = [mode === 'edge' ? 'kh' : 'kl'];
 
     // A forced Fantastic (Offensive Lv. 3) ends when its M is no longer the kept Marvel die result.
-    if (marvel && keptNew && oldResult.result === 1 && newResult.result !== 1) {
+    if (marvel && keptNew && oldResult.result === mFace && newResult.result !== mFace) {
         roll.options.forceFantastic = false;
     }
+
+    // Ultimate Fantastic via reroll only counts on Edge, never on Trouble.
+    if (keptNew) {
+        if (completesUltimate) {
+            roll.options.ultimateSuppressed = mode !== 'edge';
+        } else {
+            roll.options.ultimateSuppressed = false;
+        }
+    }
+
+    roll.options.rerollLog = Array.isArray(roll.options.rerollLog) ? [...roll.options.rerollLog] : [];
+    roll.options.rerollLog.push({
+        mode,
+        index,
+        oldResult: oldResult.result,
+        newResult: newResult.result,
+        keptNew,
+    });
 
     refreshD616Totals(roll, pool, [index]);
     return { index, keptNew, oldResult: oldResult.result, newResult: newResult.result };
 }
 
 /**
- * Apply `count` Edge rerolls to an evaluated d616 roll: each one rerolls the worst die and keeps
- * the better number (p. 15). Stops early if the roll is already an Ultimate Fantastic.
+ * Apply `count` Edge rerolls to an evaluated d616 roll (capped at MAX_REROLLS_PER_MODE = 3):
+ * each one rerolls the worst die and keeps the better number (p. 15). Stops early on Ultimate Fantastic.
  * @param {Roll} roll
  * @param {number} count
+ * @param {{universe?: string|{code: string, digits: [number, number, number]}}} [options]
  * @returns {Promise<{applied: number}>}
  */
-export async function applyD616Edge(roll, count) {
+export async function applyD616Edge(roll, count, { universe } = {}) {
     let applied = 0;
-    for (let i = 0; i < count; i++) {
-        const faces = getD616Faces(roll);
-        if (!faces || isUltimateFantastic(faces)) break;
-        await rerollD616Die(roll, pickEdgeIndex(faces), 'edge');
+    const remaining = Math.max(0, MAX_REROLLS_PER_MODE - getD616RerollCount(roll, 'edge'));
+    const limit = Math.min(Math.max(0, Number(count) || 0), remaining);
+    for (let i = 0; i < limit; i++) {
+        const faces = getD616Faces(roll, universe);
+        if (!faces || (!roll.options?.ultimateSuppressed && isUltimateFantastic(faces, universe))) break;
+        const out = await rerollD616Die(roll, pickEdgeIndex(faces, undefined, universe), 'edge', { universe });
+        if (!out) break;
         applied++;
     }
     return { applied };
 }
 
 /**
- * Apply `count` Trouble rerolls to an evaluated d616 roll: each one rerolls the best die and keeps
- * the worse number (p. 15, "Stacking Trouble"). An Ultimate Fantastic ignores any trouble (p. 14).
+ * Apply `count` Trouble rerolls to an evaluated d616 roll (capped at MAX_REROLLS_PER_MODE = 3):
+ * each one rerolls the best die and keeps the worse number (p. 15). Ultimate Fantastic ignores Trouble (p. 14).
  * @param {Roll} roll
  * @param {number} count
+ * @param {{universe?: string|{code: string, digits: [number, number, number]}}} [options]
  * @returns {Promise<{applied: number, ignored: boolean}>}
  */
-export async function applyD616Trouble(roll, count) {
+export async function applyD616Trouble(roll, count, { universe } = {}) {
     let applied = 0;
     let ignored = false;
-    for (let i = 0; i < count; i++) {
-        const faces = getD616Faces(roll);
+    const remaining = Math.max(0, MAX_REROLLS_PER_MODE - getD616RerollCount(roll, 'trouble'));
+    const limit = Math.min(Math.max(0, Number(count) || 0), remaining);
+    for (let i = 0; i < limit; i++) {
+        const faces = getD616Faces(roll, universe);
         if (!faces) break;
-        if (isUltimateFantastic(faces)) {
+        if (!roll.options?.ultimateSuppressed && isUltimateFantastic(faces, universe)) {
             ignored = true;
             break;
         }
-        await rerollD616Die(roll, pickTroubleIndex(faces), 'trouble');
+        const out = await rerollD616Die(roll, pickTroubleIndex(faces), 'trouble', { universe });
+        if (!out) break;
         applied++;
     }
     return { applied, ignored };
@@ -306,24 +391,35 @@ export async function applyD616Trouble(roll, count) {
  * Offensive Team Maneuver Lv. 2 (p. 39): reroll all the dice of an attack and use the better result.
  * The better result is the higher dice sum; on a tie, a kept M wins, otherwise the original stays.
  * @param {Roll} roll
+ * @param {{universe?: string|{code: string, digits: [number, number, number]}}} [options]
  * @returns {Promise<{keptNew: boolean, oldSum: number, newSum: number}|null>}
  */
-export async function rerollAllD616Dice(roll) {
+export async function rerollAllD616Dice(roll, { universe } = {}) {
     const pool = getD616Pool(roll);
-    const faces = getD616Faces(roll);
+    const faces = getD616Faces(roll, universe);
     if (!pool || !faces) return null;
 
+    const mFace = getMarvelFantasticFace(universe);
     const dice = pool.rolls.map((inner) => inner.terms[0]);
     const olds = dice.map((die) => die.results.find((r) => r.active));
     const news = [];
     for (const die of dice) news.push(await rollFreshResult(die));
 
-    const value = (result, marvel) => (marvel && result.result === 1 ? 6 : result.result);
+    const value = (result, marvel) => (marvel && result.result === mFace ? 6 : result.result);
     const oldSum = olds.reduce((s, r, i) => s + value(r, i === 1), 0);
     const newSum = news.reduce((s, r, i) => s + value(r, i === 1), 0);
-    const oldM = olds[1].result === 1;
-    const newM = news[1].result === 1;
-    const keptNew = newSum > oldSum || (newSum === oldSum && newM && !oldM);
+    const oldM = olds[1].result === mFace;
+    const newM = news[1].result === mFace;
+    const oldUltimate = !roll.options?.ultimateSuppressed && isUltimateFantastic(faces, universe);
+    const newFaces = news.map((r, i) => ({
+        result: r.result,
+        marvel: i === 1,
+        rank: d616FaceRank(r.result, i === 1, universe),
+    }));
+    const newUltimate = isUltimateFantastic(newFaces, universe);
+    const keptNew =
+        (newUltimate && !oldUltimate) ||
+        (!oldUltimate && (newSum > oldSum || (newSum === oldSum && newM && !oldM)));
 
     dice.forEach((die, i) => {
         setKept(olds[i], !keptNew);
@@ -333,6 +429,7 @@ export async function rerollAllD616Dice(roll) {
         die.modifiers = ['kh'];
     });
     if (keptNew && oldM && !newM) roll.options.forceFantastic = false;
+    if (keptNew && newUltimate) roll.options.ultimateSuppressed = false;
 
     refreshD616Totals(roll, pool, [0, 1, 2]);
     return { keptNew, oldSum, newSum };
@@ -499,7 +596,8 @@ export class MarvelMultiverseRoll extends Roll {
     get isFantastic() {
         if (!this._evaluated) return undefined;
         if (this.options.forceFantastic) return true;
-        return Boolean(this.marvelDie?.results?.some((r) => r.active && r.result === 1));
+        const mFace = getMarvelFantasticFace();
+        return Boolean(this.marvelDie?.results?.some((r) => r.active && r.result === mFace));
     }
 
     /* -------------------------------------------- */
@@ -513,12 +611,13 @@ export class MarvelMultiverseRoll extends Roll {
     configureModifiers() {
         const valid616 = this.validD616Roll;
         if (!valid616) return;
-        this.options.fantastic = 1;
+        const mFace = getMarvelFantasticFace();
+        this.options.fantastic = mFace;
 
         if (this.isFantastic) {
             // `total` is a read-only getter on DiceTerm/MarvelDie (v14): the M already counts as 6.
             this.marvelDie?.results?.forEach((r) => {
-                if (r.result === 1) {
+                if (r.result === mFace) {
                     r.discarded = false;
                     r.active = true;
                 } else {
@@ -545,7 +644,7 @@ export class MarvelMultiverseRoll extends Roll {
         const result = mDie?.results?.find((r) => r.active) ?? mDie?.results?.[0];
         if (index < 0 || !result) return false;
 
-        result.result = 1;
+        result.result = getMarvelFantasticFace();
         result.count = 6;
         result.active = true;
         result.discarded = false;

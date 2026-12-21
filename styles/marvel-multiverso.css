@@ -333,13 +333,19 @@
 }
 .marvel-roll .dice-tooltip {
     display: flex !important;
-    gap: 4px;
+    flex-direction: column;
+    gap: 6px;
     height: initial !important;
     margin: 0 !important;
     padding: 8px !important;
 }
 .marvel-roll .dice-tooltip.expanded {
     display: flex !important;
+}
+.marvel-roll .mm-dice-row {
+    display: flex;
+    gap: 4px;
+    width: 100%;
 }
 .marvel-roll .dice-tooltip .tooltip-part {
     flex: 1 1 auto;
@@ -508,6 +514,31 @@
 .marvel-roll .mm-quick-reroll-btn:disabled {
     opacity: 0.45;
     cursor: not-allowed;
+}
+.marvel-roll .mm-reroll-history {
+    list-style: none;
+    margin: 2px 0 6px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+.marvel-roll .mm-reroll-entry {
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.25;
+    padding: 3px 7px;
+    border-radius: 3px;
+    color: #111111;
+    background: rgba(255, 255, 255, 0.78);
+    border-left: 3px solid #64748b;
+    text-align: left;
+}
+.marvel-roll .mm-reroll-entry.-edge {
+    border-left-color: #16a34a;
+}
+.marvel-roll .mm-reroll-entry.-trouble {
+    border-left-color: #dc2626;
 }
 
 .mm-styled-container {
@@ -761,7 +792,7 @@
     background: var(--mm-accent, #e41d18);
     border-radius: 2px;
     color: #000101;
-    min-height: 36px;
+    min-height: 40px;
     padding: 2px;
     position: relative;
     text-shadow: none;
@@ -951,10 +982,10 @@
     clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0% 100%);
     color: #000101;
     display: flex;
-    font-size: 13.5px;
+    font-size: 15px;
     gap: 8px;
     line-height: 1.25;
-    min-height: 34px;
+    min-height: 38px;
     overflow: hidden;
     position: relative;
     width: 100%;
@@ -1014,14 +1045,15 @@
     align-items: center;
     color: #000101;
     display: flex;
-    font-size: 14px;
+    font-size: 16px;
     font-weight: 700;
-    gap: 6px;
+    gap: 8px;
     height: auto;
+    justify-content: space-between;
     line-height: 1.3;
     margin: 0;
-    min-height: 32px;
-    padding: 6px 8px;
+    min-height: 36px;
+    padding: 6px 10px;
     position: relative;
     text-shadow: none;
     text-transform: uppercase;
@@ -1516,16 +1548,18 @@
 
 .marvel-multiverse.sheet.actor .mm-stat-block .mm-input {
     align-items: center;
-    display: inline-flex;
+    display: flex;
     font-size: 20px;
-    justify-content: end;
+    justify-content: center;
+    width: 100%;
 }
 
 .marvel-multiverse.sheet.actor .mm-stat-block .mm-input input {
     font-size: inherit;
     height: 24px;
-    max-width: 40px;
-    width: auto;
+    max-width: 64px;
+    text-align: center;
+    width: 100%;
 }
 
 .marvel-multiverse.sheet.actor .mm-stat-corner-block {
@@ -1744,6 +1778,11 @@
 
 .marvel-multiverse.sheet.actor .sheet-header .header-fields .flexrow .flexcol:first-child {
     flex: 0 0 210px;
+}
+
+.marvel-multiverse.sheet.actor .sheet-header .header-fields > .flexrow > .flexcol:last-child,
+.marvel-multiverse.sheet.actor .sheet-header .mm-styled-field.-flex-relative {
+    min-width: 0;
 }
 
 .marvel-multiverse.sheet.actor .sheet-header .team-maneuver select:first-child {
@@ -2943,6 +2982,7 @@
 .marvel-multiverse.sheet.mm-dark-mode .mm-karma-block input,
 .marvel-multiverse.sheet.mm-dark-mode .mm-input,
 .marvel-multiverse.sheet.mm-dark-mode .mm-input input,
+.marvel-multiverse.sheet.actor.mm-dark-mode .mm-stat-block .mm-stat-max,
 .marvel-multiverse.sheet.mm-dark-mode .mm-stat-max,
 .marvel-multiverse.sheet.mm-dark-mode .mm-speed-fields,
 .marvel-multiverse.sheet.mm-dark-mode .mm-speed-fields span,

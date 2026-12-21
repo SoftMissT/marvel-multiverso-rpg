@@ -5,6 +5,7 @@
     "Wiki": "Wiki",
     "AdditionalControls": "Additional Controls",
     "RerollNotAllowed": "Only the message author or the GM can reroll these dice.",
+    "RerollLimitReached": "Limit of {max} {mode} rerolls reached on this roll.",
     "edgeMode": {
       "trouble": "Trouble",
       "edge": "Edge",
@@ -319,7 +320,7 @@
       },
       "UltimateUniverse": {
         "Name": "Universe Number (Ultimate Fantastic)",
-        "Hint": "3-digit combination (1 to 6) on the d616 dice that triggers an Ultimate Fantastic in this universe. Default: 616 (6 - M - 6). Use 1 or M for the middle Marvel die."
+        "Hint": "3-digit combination (1 to 6) on the d616 dice that triggers an Ultimate Fantastic in this universe. The middle digit also defines which face of the Marvel die is M (highest face, counts as 6, triggers Fantastic). Default: 616 (6 - M - 6)."
       },
       "SheetDarkMode": {
         "Name": "Sheet Dark Mode",
@@ -340,14 +341,26 @@
       "Trouble": "Reroll Trouble",
       "TroubleHint": "Rerolls the best die and keeps the worse result"
     },
+    "RerollLog": {
+      "DieMarvel": "Marvel Die",
+      "DieNumber": "Die {n}",
+      "Entry": "{mode} · {die}: {old} → {new} (kept {kept})"
+    },
     "Rest": {
-      "DialogTitle": "Rest & Recovery",
-      "DialogIntro": "Choose a rest type for {actor}. Short Rest (5 min): +{shortHealth} Health and +{shortFocus} Focus. Full Rest: restores Health, Focus, and Karma to max and clears temporary combat conditions.",
-      "ShortBtn": "Short Rest (5 min)",
-      "FullBtn": "Full Rest",
-      "ShortTitle": "Short Rest",
-      "FullTitle": "Full Rest",
+      "DialogTitle": "Rest & Recovery (p. 36)",
+      "RuleSummary": "Rest: +{rank}/hour in Health and Focus · Sleep: +{sleepRate}/hour in Health and Focus. A good night's sleep (8h+) resets Karma to standard.",
+      "TypeLabel": "Rest type",
+      "TypeRest": "Rest (+{rate} Health & Focus / hour)",
+      "TypeSleep": "Sleep (+{rate} Health & Focus / hour)",
+      "HoursLabel": "Duration (hours)",
+      "ApplyBtn": "Apply Rest",
+      "RestTitle": "Rest ({hours}h)",
+      "SleepTitle": "Sleep ({hours}h)",
       "Summary": "{actor}: Health {health} · Focus {focus} · Karma {karma}",
+      "DeltaNote": "Recovered: +{healthGained} Health and +{focusGained} Focus (base +{amount}).",
+      "KarmaResetNote": "Good night's sleep: Karma reset to standard ({prev} → {next}).",
+      "PreviewKarmaYes": "8h+ sleep: Karma resets to standard ({max}) and temporary combat conditions clear.",
+      "PreviewKarmaNo": "Karma unchanged (requires 8h+ sleep).",
       "ClearedConditions": "{count} combat condition(s) cleared.",
       "CannotRestDead": "{actor} is Dead/Destroyed and cannot rest."
     },

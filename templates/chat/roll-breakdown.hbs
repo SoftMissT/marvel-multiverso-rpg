@@ -1,29 +1,31 @@
 {{#if parts.length}}
     <div class="dice-tooltip">
-        {{#each parts}}
-            <section class="tooltip-part">
-                <div class="dice">
-                    <ol class="dice-rolls">
-                        {{#each rolls}}
-                            <li class="roll {{ classes }}">
-                                <span data-action="chat-select-die" data-die-index="{{ @index }}">
-                                    {{#if @root.isPrivate}}?{{else}}
-                                        {{ result }}
-                                    {{/if}}
-                                </span>
-                            </li>
-                        {{/each}}
-                    </ol>
-                    <div class="reroll-buttons">
-                        <button class="retroEdgeMode roll-edge" data-retro-action="edge" data-index="{{@index}}" title="{{localize 'MARVEL_MULTIVERSE.chatEdgeMode.edge'}}">
-                            {{localize "MARVEL_MULTIVERSE.chatEdgeMode.edge"}}
-                        </button>
-                        <button class="retroEdgeMode roll-trouble" data-retro-action="trouble" data-index="{{@index}}" title="{{localize 'MARVEL_MULTIVERSE.chatEdgeMode.trouble'}}">
-                            {{localize "MARVEL_MULTIVERSE.chatEdgeMode.trouble"}}
-                        </button>
+        <div class="mm-dice-row">
+            {{#each parts}}
+                <section class="tooltip-part">
+                    <div class="dice">
+                        <ol class="dice-rolls">
+                            {{#each rolls}}
+                                <li class="roll {{ classes }}">
+                                    <span data-action="chat-select-die" data-die-index="{{ @index }}">
+                                        {{#if @root.isPrivate}}?{{else}}
+                                            {{ result }}
+                                        {{/if}}
+                                    </span>
+                                </li>
+                            {{/each}}
+                        </ol>
                     </div>
-                </div>
-            </section>
-        {{/each}}
+                </section>
+            {{/each}}
+        </div>
+        <div class="mm-quick-reroll-bar">
+            <button type="button" class="retroEdgeMode mm-quick-reroll-btn -edge" data-retro-action="edge" title="{{localize 'MARVEL_MULTIVERSE.QuickReroll.EdgeHint'}}">
+                {{localize "MARVEL_MULTIVERSE.chatEdgeMode.edge"}}
+            </button>
+            <button type="button" class="retroEdgeMode mm-quick-reroll-btn -trouble" data-retro-action="trouble" title="{{localize 'MARVEL_MULTIVERSE.QuickReroll.TroubleHint'}}">
+                {{localize "MARVEL_MULTIVERSE.chatEdgeMode.trouble"}}
+            </button>
+        </div>
     </div>
 {{/if}}

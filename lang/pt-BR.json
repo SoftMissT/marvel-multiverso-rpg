@@ -5,6 +5,7 @@
     "Wiki": "Documentação",
     "AdditionalControls": "Controles Adicionais",
     "RerollNotAllowed": "Só o autor da mensagem ou o Mestre pode rerrolar estes dados.",
+    "RerollLimitReached": "Limite de {max} re-rolagens de {mode} atingido nesta rolagem.",
     "edgeMode": {
       "trouble": "Problema",
       "edge": "Vantagem",
@@ -319,7 +320,7 @@
       },
       "UltimateUniverse": {
         "Name": "Número do Universo (Sucesso Ultimate)",
-        "Hint": "Combinação de 3 dígitos (1 a 6) nos dados d616 que dispara Sucesso Ultimate neste universo. Padrão: 616 (6 - M - 6). Use 1 ou M para o Dado Marvel do meio."
+        "Hint": "Combinação de 3 dígitos (1 a 6) nos dados d616 que dispara Sucesso Ultimate neste universo. O dígito do meio também define qual face do Dado Marvel é o M (maior valor, vale 6 e gera Fantástico). Padrão: 616 (6 - M - 6)."
       },
       "SheetDarkMode": {
         "Name": "Modo Escuro nas Fichas",
@@ -340,14 +341,26 @@
       "Trouble": "Re-rolar Trouble",
       "TroubleHint": "Rerrola o melhor dado e mantém o pior resultado"
     },
+    "RerollLog": {
+      "DieMarvel": "Dado M",
+      "DieNumber": "Dado {n}",
+      "Entry": "{mode} · {die}: {old} → {new} (manteve {kept})"
+    },
     "Rest": {
-      "DialogTitle": "Descanso e Recuperação",
-      "DialogIntro": "Escolha o tipo de descanso para {actor}. Descanso Curto (5 min): +{shortHealth} Saúde e +{shortFocus} Foco. Descanso Completo: restaura Saúde, Foco e Karma ao máximo e limpa condições temporárias de combate.",
-      "ShortBtn": "Descanso Curto (5 min)",
-      "FullBtn": "Descanso Completo",
-      "ShortTitle": "Descanso Curto",
-      "FullTitle": "Descanso Completo",
+      "DialogTitle": "Descanso e Recuperação (p. 36)",
+      "RuleSummary": "Repouso: +{rank}/hora em Saúde e Foco · Sono: +{sleepRate}/hora em Saúde e Foco. Uma boa noite de sono (8h+) retorna o Karma ao padrão.",
+      "TypeLabel": "Tipo de descanso",
+      "TypeRest": "Repouso (+{rate} Saúde e Foco / hora)",
+      "TypeSleep": "Sono (+{rate} Saúde e Foco / hora)",
+      "HoursLabel": "Tempo de descanso (horas)",
+      "ApplyBtn": "Aplicar Descanso",
+      "RestTitle": "Repouso ({hours}h)",
+      "SleepTitle": "Sono ({hours}h)",
       "Summary": "{actor}: Saúde {health} · Foco {focus} · Karma {karma}",
+      "DeltaNote": "Recuperado: +{healthGained} Saúde e +{focusGained} Foco (base +{amount}).",
+      "KarmaResetNote": "Boa noite de sono: Karma retornou ao padrão ({prev} → {next}).",
+      "PreviewKarmaYes": "8h+ de sono: Karma retorna ao padrão ({max}) e limpa condições temporárias.",
+      "PreviewKarmaNo": "Karma não é alterado (exige 8h+ de sono).",
       "ClearedConditions": "{count} condição(ões) de combate encerrada(s).",
       "CannotRestDead": "{actor} está Morto/Destruído e não pode descansar."
     },

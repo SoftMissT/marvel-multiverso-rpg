@@ -1,3 +1,4 @@
+import { getMarvelFantasticFace } from './settings.mjs';
 import { MARVEL_MULTIVERSE } from '../config.mjs';
 
 const { DialogV2 } = foundry.applications.api;
@@ -112,7 +113,8 @@ export async function openPhysicsCalculator() {
                         Number(dialog.element.querySelector('[name="fallSpaces"]')?.value) || 0;
                     const mult = Math.min(20, Math.floor(Math.max(0, spaces) / 3));
                     const roll = await new Roll('1dm').evaluate();
-                    const dieVal = roll.dice[0]?.result === 1 ? 6 : roll.total;
+                    const activeResult = roll.dice[0]?.results?.find((r) => r.active)?.result;
+                    const dieVal = activeResult === getMarvelFantasticFace() ? 6 : roll.total;
                     const dmg = dieVal * mult;
                     await ChatMessage.create({
                         content: `<div class="mm-condition-card"><strong>Dano de Queda (${spaces} espaços)</strong><p>Dado Marvel: <b>${dieVal}</b> × <b>${mult}</b> = <b>${dmg} de Saúde</b></p></div>`,

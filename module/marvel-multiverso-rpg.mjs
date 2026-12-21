@@ -21,7 +21,7 @@ import {
 } from "./helpers/rules-tools.mjs";
 import { errorLogger, openErrorLog } from "./helpers/error-logger.mjs";
 import { onCombatTurnChange } from "./helpers/combat-turn.mjs";
-import { registerSystemSettings } from "./helpers/settings.mjs";
+import { buildMarvelDieLabels, registerSystemSettings } from "./helpers/settings.mjs";
 import { MARVEL_MULTIVERSE } from "./config.mjs";
 // Import DataModel classes
 import * as models from './data/_module.mjs';
@@ -374,7 +374,7 @@ Hooks.once('diceSoNiceReady', async (dice3d) => {
 
     dice3d.addSystem({ id: 'marvel-multiverso-rpg', name: 'Marvel Multiverso RPG' }, 'preferred');
 
-    const marvelLabels = [logoFace, '2', '3', '4', '5', '6'];
+    const marvelLabels = buildMarvelDieLabels(logoFace);
     const d6Labels = ['1', '2', '3', '4', '5', '6'];
 
     dice3d.addDicePreset({

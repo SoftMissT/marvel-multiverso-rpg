@@ -44,6 +44,7 @@ export function registerSystemSettings() {
         config: true,
         type: String,
         default: DEFAULT_ULTIMATE_UNIVERSE,
+        onChange: (value) => updateDiceSoNiceMarvelLabels(value),
     });
 
     game.settings.register(SYSTEM_ID, SETTING_KEYS.sheetDarkMode, {
@@ -128,6 +129,56 @@ export function getUltimateUniverse() {
     } catch {
         return parseUltimateUniverse(DEFAULT_ULTIMATE_UNIVERSE);
     }
+}
+
+/**
+ * The face number (1–6) on the Marvel die that represents "M" (highest face, counts as 6,
+ * triggers Fantastic). Always equals the middle digit of the GM's configured `ultimateUniverse`
+ * setting (default 1 for Earth-616).
+ * @param {string|{code: string, digits: [number, number, number]}} [universe]
+ * @returns {number}
+ */
+export function getMarvelFantasticFace(universe) {
+    if (universe && typeof universe === 'object' && Array.isArray(universe.digits)) {
+        return universe.digits[1];
+    }
+    const parsed = universe !== undefined ? parseUltimateUniverse(universe) : getUltimateUniverse();
+    return parsed.digits[1];
+}
+
+/**
+ * Build the 6 face labels for the 3D Marvel die (`dm`), placing the Marvel logo on the middle
+ * digit of the configured universe (default face 1 for 616).
+ * @param {string} logoFace
+ * @param {number} [marvelFace]
+ * @returns {string[]}
+ */
+export function buildMarvelDieLabels(logoFace, marvelFace = getMarvelFantasticFace()) {
+    return [1, 2, 3, 4, 5, 6].map((n) => (n === marvelFace ? logoFace : String(n)));
+}
+
+/**
+ * Refresh the Dice So Nice `dm` preset when the GM changes `ultimateUniverse`.
+ * @param {unknown} [rawUniverse]
+ */
+export function updateDiceSoNiceMarvelLabels(rawUniverse) {
+    const dice3d = globalThis.game?.dice3d;
+    if (typeof dice3d?.addDicePreset !== 'function') return;
+    const logoFace = 'systems/marvel-multiverso-rpg/assets/ui/marvel-special-die-with-logo.png';
+    const marvelFace = getMarvelFantasticFace(rawUniverse);
+    const marvelLabels = buildMarvelDieLabels(logoFace, marvelFace);
+    dice3d.addDicePreset({
+        type: 'dm',
+        labels: marvelLabels,
+        colorset: 'marvel-special',
+        system: 'marvel-multiverso-rpg',
+    });
+    dice3d.addDicePreset({
+        type: 'dm',
+        labels: marvelLabels,
+        colorset: 'marvel-special',
+        system: 'standard',
+    });
 }
 
 /**
