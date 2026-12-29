@@ -4,45 +4,47 @@
     <div class="header-fields">
       <div class="flexrow -gap-md">
         <div class="flexcol -gap-sm -space-between">
-          {{!-- Portrait --}}
-          <div class="mm-hero-portrait-block">
-            <div class="mm-hero-portrait">
-              <img src="{{actor.img}}" data-action="editImage" data-edit="img" title="{{actor.name}}"/>
-            </div>
-            {{!-- Rank & Karma --}}
-            <div class="mm-rank-block">
-              <label class="mm-label" for="system.attributes.rank.value"><span>{{localize "MARVEL_MULTIVERSE.Sheet.Rank"}}</span></label>
-              <div class="mm-input">
-                <input type="number" name="system.attributes.rank.value" value="{{system.attributes.rank.value}}" data-dtype="Number"/>
+          {{!-- Portrait + Identity Toggle --}}
+          <div class="mm-portrait-stack">
+            <div class="mm-hero-portrait-block">
+              <div class="mm-hero-portrait">
+                <img src="{{actor.img}}" data-action="editImage" data-edit="img" title="{{actor.name}}"/>
+              </div>
+              {{!-- Rank & Karma --}}
+              <div class="mm-rank-block">
+                <label class="mm-label" for="system.attributes.rank.value"><span>{{localize "MARVEL_MULTIVERSE.Sheet.Rank"}}</span></label>
+                <div class="mm-input">
+                  <input type="number" name="system.attributes.rank.value" value="{{system.attributes.rank.value}}" data-dtype="Number"/>
+                </div>
+              </div>
+              <div class="mm-karma-block">
+                <label class="mm-label" for="system.karma.value"><span>{{localize "MARVEL_MULTIVERSE.Sheet.Karma"}}</span></label>
+                <div class="mm-input">
+                  <input type="number" name="system.karma.value" value="{{system.karma.value}}" data-dtype="Number" title="{{localize 'MARVEL_MULTIVERSE.Sheet.Karma'}} ({{system.karma.value}}/{{system.karma.max}})"/>
+                </div>
               </div>
             </div>
-            <div class="mm-karma-block">
-              <label class="mm-label" for="system.karma.value"><span>{{localize "MARVEL_MULTIVERSE.Sheet.Karma"}}</span></label>
-              <div class="mm-input">
-                <input type="number" name="system.karma.value" value="{{system.karma.value}}" data-dtype="Number" title="{{localize 'MARVEL_MULTIVERSE.Sheet.Karma'}} ({{system.karma.value}}/{{system.karma.max}})"/>
-              </div>
+            <div class="mm-identity-controls">
+              <button
+                type="button"
+                class="mm-identity-toggle {{#if isCivilian}}-civilian{{else}}-suit{{/if}}"
+                data-action="toggleIdentity"
+                aria-pressed="{{#if isCivilian}}true{{else}}false{{/if}}"
+                title="{{localize 'MARVEL_MULTIVERSE.Identity.ToggleHint'}}"
+              >
+                <i class="fas {{#if isCivilian}}fa-user{{else}}fa-mask{{/if}}" aria-hidden="true"></i>
+                <span>{{#if isCivilian}}{{localize "MARVEL_MULTIVERSE.Identity.Civilian"}}{{else}}{{localize "MARVEL_MULTIVERSE.Identity.Suit"}}{{/if}}</span>
+              </button>
+              <button
+                type="button"
+                class="mm-identity-config-btn"
+                data-action="configureIdentity"
+                title="{{localize 'MARVEL_MULTIVERSE.Identity.ConfigureHint'}}"
+                aria-label="{{localize 'MARVEL_MULTIVERSE.Identity.ConfigureHint'}}"
+              >
+                <i class="fas fa-images" aria-hidden="true"></i>
+              </button>
             </div>
-          </div>
-          {{!-- Identity Toggle (Suit <-> Civilian) --}}
-          <div class="mm-identity-controls">
-            <button
-              type="button"
-              class="mm-identity-toggle {{#if isCivilian}}-civilian{{else}}-suit{{/if}}"
-              data-action="toggleIdentity"
-              title="{{localize 'MARVEL_MULTIVERSE.Identity.ToggleHint'}}"
-            >
-              <i class="fas {{#if isCivilian}}fa-user{{else}}fa-mask{{/if}}"></i>
-              <span>{{#if isCivilian}}{{localize "MARVEL_MULTIVERSE.Identity.Civilian"}}{{else}}{{localize "MARVEL_MULTIVERSE.Identity.Suit"}}{{/if}}</span>
-            </button>
-            <button
-              type="button"
-              class="mm-identity-config-btn"
-              data-action="configureIdentity"
-              title="{{localize 'MARVEL_MULTIVERSE.Identity.ConfigureHint'}}"
-              aria-label="{{localize 'MARVEL_MULTIVERSE.Identity.ConfigureHint'}}"
-            >
-              <i class="fas fa-images"></i>
-            </button>
           </div>
           {{!-- Damage --}}
           <div class="mm-styled-container mm-damage-block">

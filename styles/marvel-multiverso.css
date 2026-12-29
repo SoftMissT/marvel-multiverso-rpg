@@ -1243,9 +1243,10 @@
     align-items: center;
     display: flex;
     flex: 0 0 auto;
-    height: 210px;
+    height: 224px;
     justify-content: center;
     position: relative;
+    width: 100%;
 }
 
 .marvel-multiverse.sheet.actor .mm-npc-portrait-block {
@@ -1255,29 +1256,42 @@
     height: 260px;
     justify-content: center;
     position: relative;
+    width: 100%;
 }
 
 .marvel-multiverse.sheet.actor .mm-hero-portrait {
     align-items: center;
     background: var(--mm-accent, #e41d18);
-    clip-path: polygon(0 0, 70% 0%, 100% 30%, 100% 100%, 100% 100%, 30% 100%, 0% 70%, 0 0);
+    clip-path: polygon(0 0, 74% 0%, 100% 22%, 100% 100%, 100% 100%, 26% 100%, 0% 78%, 0 0);
     display: flex;
-    height: 90%;
+    height: 100%;
     justify-content: center;
+    overflow: hidden;
+    padding: 3px;
     position: relative;
-    width: 90%;
+    width: 100%;
 }
 
 .marvel-multiverse.sheet.actor .mm-hero-portrait img {
+    background: linear-gradient(180deg, #1b1b26 0%, #0f0f17 100%);
     border-radius: 2px;
     border: none;
-    flex: 0 0 auto;
-    height: auto;
+    clip-path: polygon(0 0, 74% 0%, 100% 22%, 100% 100%, 100% 100%, 26% 100%, 0% 78%, 0 0);
+    cursor: pointer;
+    display: block;
+    flex: 1 1 auto;
+    height: 100%;
     margin: 0;
-    max-height: 100%;
-    max-width: 100%;
+    object-fit: cover;
+    object-position: top center;
     position: relative;
+    transition: filter 160ms ease;
+    width: 100%;
     z-index: 1;
+}
+
+.marvel-multiverse.sheet.actor .mm-hero-portrait img:hover {
+    filter: brightness(1.05);
 }
 
 .marvel-multiverse.sheet.actor .mm-karma-block {
@@ -2704,13 +2718,15 @@
 
 .marvel-multiverse.sheet.actor .mm-npc-top-row {
     display: grid;
-    grid-template-columns: 168px minmax(0, 1fr);
+    grid-template-columns: 184px minmax(0, 1fr);
     gap: 12px;
     align-items: start;
 }
 
 .marvel-multiverse.sheet.actor .mm-npc-portrait-compact {
-    margin: 0 auto;
+    height: 204px;
+    margin: 0;
+    width: 100%;
 }
 
 .marvel-multiverse.sheet.actor .mm-npc-header-right {
@@ -3211,19 +3227,56 @@
    Identity Toggle (Suit <-> Civilian) & 4-Slot Config Dialog
    ========================================================================== */
 
+.marvel-multiverse.sheet.actor .mm-portrait-stack {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 auto;
+  gap: 6px;
+  width: 100%;
+}
+
 .marvel-multiverse.sheet.actor .mm-npc-portrait-col {
   flex: 0 0 auto;
-  align-items: center;
+  align-items: stretch;
   gap: 6px;
+  width: 100%;
+}
+
+.marvel-multiverse.sheet.actor .mm-portrait-stack .mm-rank-block,
+.marvel-multiverse.sheet.actor .mm-npc-portrait-col .mm-rank-block {
+  flex: 0 0 54px;
+  height: 54px;
+  padding: 5px 4px 3px;
+  top: 2px;
+  width: 54px;
+}
+
+.marvel-multiverse.sheet.actor .mm-portrait-stack .mm-rank-block input,
+.marvel-multiverse.sheet.actor .mm-npc-portrait-col .mm-rank-block input {
+  font-size: 20px;
+}
+
+.marvel-multiverse.sheet.actor .mm-portrait-stack .mm-karma-block,
+.marvel-multiverse.sheet.actor .mm-npc-portrait-col .mm-karma-block {
+  bottom: -2px;
+  flex: 0 0 64px;
+  height: 54px;
+  padding: 4px 2px;
+  width: 64px;
+}
+
+.marvel-multiverse.sheet.actor .mm-portrait-stack .mm-karma-block input,
+.marvel-multiverse.sheet.actor .mm-npc-portrait-col .mm-karma-block input {
+  font-size: 20px;
 }
 
 .marvel-multiverse.sheet.actor .mm-identity-controls {
   display: flex;
-  align-items: center;
+  align-items: stretch;
   justify-content: center;
-  gap: 4px;
+  gap: 5px;
   width: 100%;
-  margin-top: 2px;
+  margin-top: 0;
 }
 
 .marvel-multiverse.sheet.actor .mm-identity-toggle {
@@ -3232,53 +3285,65 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
-  min-height: 28px;
+  min-height: 26px;
   padding: 3px 10px;
-  border: 2px solid var(--mm-accent-dark, #8a100d);
-  border-radius: 3px;
-  font-size: 0.78rem;
+  border: 1.5px solid var(--mm-accent-dark, #8a100d);
+  clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 7px 100%, 0 calc(100% - 7px));
+  font-family: 'Roboto Condensed', 'Roboto', sans-serif;
+  font-size: 0.76rem;
   font-weight: 800;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   cursor: pointer;
-  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease, filter 140ms ease;
 }
 
 .marvel-multiverse.sheet.actor .mm-identity-toggle.-suit {
-  background: var(--mm-accent, #e41d18);
+  background: linear-gradient(135deg, var(--mm-accent, #e41d18) 0%, var(--mm-accent-dark, #8a100d) 100%);
   color: var(--mm-on-accent, #ffffff);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
 
 .marvel-multiverse.sheet.actor .mm-identity-toggle.-civilian {
-  background: #f4f4f8;
-  color: #14141c;
+  background: #f1f5f9;
+  color: #0f172a;
   border-color: #475569;
+  box-shadow: inset 3px 0 0 var(--mm-accent, #e41d18);
 }
 
 .marvel-multiverse.sheet.actor .mm-identity-config-btn {
-  flex: 0 0 28px;
-  width: 28px;
-  height: 28px;
+  flex: 0 0 26px;
+  width: 26px;
+  height: 26px;
   padding: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 2px solid var(--mm-accent-dark, #8a100d);
-  border-radius: 3px;
+  border: 1.5px solid var(--mm-accent-dark, #8a100d);
+  clip-path: polygon(0 0, calc(100% - 5px) 0, 100% 5px, 100% 100%, 5px 100%, 0 calc(100% - 5px));
   background: #ffffff;
   color: #14141c;
   cursor: pointer;
+  transition: filter 140ms ease, background-color 140ms ease;
 }
 
 .marvel-multiverse.sheet.actor .mm-identity-config-btn:hover,
 .marvel-multiverse.sheet.actor .mm-identity-toggle:hover {
-  filter: brightness(1.06);
+  filter: brightness(1.08);
+}
+
+.marvel-multiverse.sheet.actor .mm-identity-toggle:focus-visible,
+.marvel-multiverse.sheet.actor .mm-identity-config-btn:focus-visible,
+.mm-id-icon-btn:focus-visible {
+  outline: 2px solid var(--mm-accent, #e41d18);
+  outline-offset: 2px;
 }
 
 .marvel-multiverse.sheet.mm-dark-mode .mm-identity-toggle.-civilian {
-  background: #232332;
-  color: #f4f4f8;
+  background: #1e2433;
+  color: #f8fafc;
   border-color: #64748b;
+  box-shadow: inset 3px 0 0 var(--mm-accent, #e41d18);
 }
 
 .marvel-multiverse.sheet.mm-dark-mode .mm-identity-config-btn {
@@ -3290,63 +3355,81 @@
 .mm-identity-dialog {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
 }
 
 .mm-identity-name-row {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 5px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: rgba(148, 163, 184, 0.1);
+  border: 1px solid rgba(148, 163, 184, 0.28);
 }
 
 .mm-identity-name-row label {
-  font-weight: 700;
-  font-size: 0.85rem;
+  font-family: 'Roboto Condensed', 'Roboto', sans-serif;
+  font-weight: 800;
+  font-size: 0.82rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
 }
 
 .mm-identity-hint {
   margin: 0;
   font-size: 0.78rem;
-  opacity: 0.82;
+  line-height: 1.35;
+  opacity: 0.85;
 }
 
 .mm-identity-dialog-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  gap: 12px;
 }
 
 .mm-identity-column {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
   margin: 0;
-  padding: 8px 10px;
-  border: 1px solid rgba(128, 128, 148, 0.45);
-  border-radius: 4px;
+  padding: 10px 12px 12px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  border-top: 3px solid var(--mm-accent, #e41d18);
+  border-radius: 6px;
+  background: rgba(15, 23, 42, 0.06);
+}
+
+.mm-identity-column.-civilian {
+  border-top-color: #475569;
 }
 
 .mm-identity-column legend {
+  font-family: 'Roboto Condensed', 'Roboto', sans-serif;
   font-weight: 800;
-  font-size: 0.85rem;
+  font-size: 0.84rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   padding: 0 6px;
 }
 
 .mm-identity-slot {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 5px;
 }
 
 .mm-identity-slot label {
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 700;
+  letter-spacing: 0.02em;
 }
 
 .mm-identity-slot-row {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
 }
 
 .mm-identity-slot-row input[type="text"] {
@@ -3356,26 +3439,40 @@
 }
 
 .mm-identity-thumb {
-  flex: 0 0 34px;
-  width: 34px;
-  height: 34px;
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
   object-fit: cover;
-  border: 1px solid rgba(128, 128, 148, 0.6);
-  border-radius: 3px;
-  background: rgba(0, 0, 0, 0.15);
+  object-position: top center;
+  border: 1.5px solid rgba(148, 163, 184, 0.55);
+  border-radius: 4px;
+  background: #14141e;
 }
 
 .mm-identity-thumb.-token {
   border-radius: 50%;
+  border-color: var(--mm-accent, #e41d18);
+}
+
+.mm-identity-column.-civilian .mm-identity-thumb.-token {
+  border-color: #64748b;
 }
 
 .mm-id-icon-btn {
-  flex: 0 0 26px;
-  width: 26px;
-  height: 26px;
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
   padding: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marvel-multiverse.sheet.actor .mm-hero-portrait img,
+  .marvel-multiverse.sheet.actor .mm-identity-toggle,
+  .marvel-multiverse.sheet.actor .mm-identity-config-btn {
+    transition: none;
+  }
 }
