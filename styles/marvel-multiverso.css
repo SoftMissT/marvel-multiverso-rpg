@@ -3205,3 +3205,177 @@
 .marvel-multiverse.sheet.mm-dark-mode .window-content prose-mirror :is(.editor-content, .ProseMirror) :is(p, span, li, strong, em, a, h1, h2, h3, h4, div, blockquote) {
   color: #f4f4f8;
 }
+
+
+/* ==========================================================================
+   Identity Toggle (Suit <-> Civilian) & 4-Slot Config Dialog
+   ========================================================================== */
+
+.marvel-multiverse.sheet.actor .mm-npc-portrait-col {
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 6px;
+}
+
+.marvel-multiverse.sheet.actor .mm-identity-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  margin-top: 2px;
+}
+
+.marvel-multiverse.sheet.actor .mm-identity-toggle {
+  flex: 1 1 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 3px 10px;
+  border: 2px solid var(--mm-accent-dark, #8a100d);
+  border-radius: 3px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.marvel-multiverse.sheet.actor .mm-identity-toggle.-suit {
+  background: var(--mm-accent, #e41d18);
+  color: var(--mm-on-accent, #ffffff);
+}
+
+.marvel-multiverse.sheet.actor .mm-identity-toggle.-civilian {
+  background: #f4f4f8;
+  color: #14141c;
+  border-color: #475569;
+}
+
+.marvel-multiverse.sheet.actor .mm-identity-config-btn {
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--mm-accent-dark, #8a100d);
+  border-radius: 3px;
+  background: #ffffff;
+  color: #14141c;
+  cursor: pointer;
+}
+
+.marvel-multiverse.sheet.actor .mm-identity-config-btn:hover,
+.marvel-multiverse.sheet.actor .mm-identity-toggle:hover {
+  filter: brightness(1.06);
+}
+
+.marvel-multiverse.sheet.mm-dark-mode .mm-identity-toggle.-civilian {
+  background: #232332;
+  color: #f4f4f8;
+  border-color: #64748b;
+}
+
+.marvel-multiverse.sheet.mm-dark-mode .mm-identity-config-btn {
+  background: #1b1b26;
+  color: #f4f4f8;
+  border-color: var(--mm-accent, #e41d18);
+}
+
+.mm-identity-dialog {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mm-identity-name-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mm-identity-name-row label {
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.mm-identity-hint {
+  margin: 0;
+  font-size: 0.78rem;
+  opacity: 0.82;
+}
+
+.mm-identity-dialog-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.mm-identity-column {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid rgba(128, 128, 148, 0.45);
+  border-radius: 4px;
+}
+
+.mm-identity-column legend {
+  font-weight: 800;
+  font-size: 0.85rem;
+  padding: 0 6px;
+}
+
+.mm-identity-slot {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mm-identity-slot label {
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.mm-identity-slot-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.mm-identity-slot-row input[type="text"] {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 0.78rem;
+}
+
+.mm-identity-thumb {
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  object-fit: cover;
+  border: 1px solid rgba(128, 128, 148, 0.6);
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.15);
+}
+
+.mm-identity-thumb.-token {
+  border-radius: 50%;
+}
+
+.mm-id-icon-btn {
+  flex: 0 0 26px;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}

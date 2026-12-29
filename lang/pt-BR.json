@@ -496,7 +496,24 @@
     "RollMode": "Modo de Rolagem",
     "Roll": "Rolar",
     "DamageMultiplier": "Multiplicador de Dano",
-    "Bonus": "bônus"
+    "Bonus": "bônus",
+    "Identity": {
+      "Suit": "Traje",
+      "Civilian": "Civil",
+      "ToggleHint": "Alternar entre imagem e token de Traje e Civil",
+      "ConfigureTitle": "Identidade (Traje e Civil) — {actor}",
+      "ConfigureHint": "Configurar imagens de Retrato e Token (Traje e Civil)",
+      "SuitPortrait": "Retrato (Traje)",
+      "SuitToken": "Token (Traje)",
+      "CivilianPortrait": "Retrato (Civil)",
+      "CivilianToken": "Token (Civil)",
+      "RealNameTokenHint": "No modo Traje o token exibe o Codinome ({codename}); no modo Civil exibe o Nome Real.",
+      "ImagePathPlaceholder": "Caminho da imagem...",
+      "Browse": "Escolher imagem",
+      "Clear": "Limpar",
+      "Save": "Salvar e Aplicar",
+      "Cancel": "Cancelar"
+    }
   },
   "InitiativeRoll": "Rolagem de Iniciativa",
   "TYPES": {

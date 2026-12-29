@@ -6,6 +6,11 @@ import {
     escapeText,
     runExclusive,
 } from '../helpers/roll-support.mjs';
+import {
+    groupTokenUpdatesByScene,
+    oppositeIdentityMode,
+    resolveIdentityTarget,
+} from '../helpers/identity.mjs';
 import { hasTeamManeuver } from '../helpers/team-maneuver.mjs';
 
 /**
@@ -385,5 +390,58 @@ export class MarvelMultiverseActor extends Actor {
                 await setStatus('demoralized', false);
             }
         }
+    }
+
+    /* -------------------------------------------- */
+
+    /**
+     * Switch this actor between Suit and Civilian identity (or apply updated 4-slot config),
+     * updating the Actor portrait, prototypeToken (image + name), and placed tokens in batch.
+     * @param {'suit'|'civilian'} mode
+     * @param {object|null} [overrides]  Optional explicit values from the 4-slot identity dialog
+     * @returns {Promise<object|null>}
+     */
+    setIdentityMode(mode, overrides = null) {
+        return runExclusive(actorLockKey(this), async () => {
+            if (!this.isOwner && !game.user?.isGM) return null;
+
+            const resolved = resolveIdentityTarget(this, mode, overrides);
+            await this.update(resolved.actorUpdate);
+
+            const hasTokenChanges = Object.keys(resolved.tokenUpdate).length > 0;
+            if (!hasTokenChanges) return resolved;
+
+            const canModify = (doc) =>
+                typeof doc?.canUserModify !== 'function' ||
+                doc.canUserModify(game.user, 'update');
+
+            if (this.isToken && this.token) {
+                if (canModify(this.token)) {
+                    await this.token.update(resolved.tokenUpdate);
+                }
+            } else {
+                const dependent =
+                    typeof this.getDependentTokens === 'function'
+                        ? this.getDependentTokens({ linked: true })
+                        : typeof this.getActiveTokens === 'function'
+                          ? this.getActiveTokens(true, true)
+                          : [];
+                const modifiable = dependent.filter(canModify);
+                const byScene = groupTokenUpdatesByScene(modifiable, resolved.tokenUpdate);
+                for (const [scene, batch] of byScene.entries()) {
+                    await scene.updateEmbeddedDocuments('Token', batch);
+                }
+            }
+
+            return resolved;
+        });
+    }
+
+    /**
+     * Toggle between Suit and Civilian identity.
+     * @returns {Promise<object|null>}
+     */
+    toggleIdentityMode() {
+        return this.setIdentityMode(oppositeIdentityMode(this.system?.identity?.mode));
     }
 }

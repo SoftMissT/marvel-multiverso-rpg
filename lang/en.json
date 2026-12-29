@@ -496,7 +496,24 @@
     "RollMode": "Roll Mode",
     "Roll": "Roll",
     "DamageMultiplier": "Damage Multiplier",
-    "Bonus": "bonus"
+    "Bonus": "bonus",
+    "Identity": {
+      "Suit": "Suit",
+      "Civilian": "Civilian",
+      "ToggleHint": "Toggle between Suit and Civilian portrait and token",
+      "ConfigureTitle": "Identity (Suit & Civilian) — {actor}",
+      "ConfigureHint": "Configure Portrait and Token images (Suit and Civilian)",
+      "SuitPortrait": "Portrait (Suit)",
+      "SuitToken": "Token (Suit)",
+      "CivilianPortrait": "Portrait (Civilian)",
+      "CivilianToken": "Token (Civilian)",
+      "RealNameTokenHint": "Suit mode displays Codename ({codename}) on the token; Civilian mode displays Real Name.",
+      "ImagePathPlaceholder": "Image path...",
+      "Browse": "Choose image",
+      "Clear": "Clear",
+      "Save": "Save & Apply",
+      "Cancel": "Cancel"
+    }
   },
   "InitiativeRoll": "Initiative Roll",
   "TYPES": {

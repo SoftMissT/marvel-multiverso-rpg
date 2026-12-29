@@ -23,6 +23,27 @@
               </div>
             </div>
           </div>
+          {{!-- Identity Toggle (Suit <-> Civilian) --}}
+          <div class="mm-identity-controls">
+            <button
+              type="button"
+              class="mm-identity-toggle {{#if isCivilian}}-civilian{{else}}-suit{{/if}}"
+              data-action="toggleIdentity"
+              title="{{localize 'MARVEL_MULTIVERSE.Identity.ToggleHint'}}"
+            >
+              <i class="fas {{#if isCivilian}}fa-user{{else}}fa-mask{{/if}}"></i>
+              <span>{{#if isCivilian}}{{localize "MARVEL_MULTIVERSE.Identity.Civilian"}}{{else}}{{localize "MARVEL_MULTIVERSE.Identity.Suit"}}{{/if}}</span>
+            </button>
+            <button
+              type="button"
+              class="mm-identity-config-btn"
+              data-action="configureIdentity"
+              title="{{localize 'MARVEL_MULTIVERSE.Identity.ConfigureHint'}}"
+              aria-label="{{localize 'MARVEL_MULTIVERSE.Identity.ConfigureHint'}}"
+            >
+              <i class="fas fa-images"></i>
+            </button>
+          </div>
           {{!-- Damage --}}
           <div class="mm-styled-container mm-damage-block">
             <h3>{{localize "MARVEL_MULTIVERSE.Sheet.Damage"}}</h3>

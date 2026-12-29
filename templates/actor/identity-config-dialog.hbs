@@ -1,0 +1,73 @@
+<div class="mm-identity-dialog">
+  <div class="mm-identity-name-row">
+    <label for="mm-id-realname">{{localize "MARVEL_MULTIVERSE.Sheet.RealName"}}</label>
+    <input id="mm-id-realname" type="text" name="realname" value="{{realname}}" placeholder="{{localize 'MARVEL_MULTIVERSE.Sheet.RealName'}}" />
+    <p class="mm-identity-hint">{{localize "MARVEL_MULTIVERSE.Identity.RealNameTokenHint" codename=codename}}</p>
+  </div>
+
+  <div class="mm-identity-dialog-grid">
+    <fieldset class="mm-identity-column">
+      <legend><i class="fas fa-mask"></i> {{localize "MARVEL_MULTIVERSE.Identity.Suit"}}</legend>
+
+      <div class="mm-identity-slot">
+        <label>{{localize "MARVEL_MULTIVERSE.Identity.SuitPortrait"}}</label>
+        <div class="mm-identity-slot-row">
+          <img class="mm-identity-thumb" data-preview-for="suitImg" src="{{#if suitImg}}{{suitImg}}{{else}}{{fallbackImg}}{{/if}}" alt="" />
+          <input type="text" name="suitImg" value="{{suitImg}}" placeholder="{{localize 'MARVEL_MULTIVERSE.Identity.ImagePathPlaceholder'}}" />
+          <button type="button" class="mm-id-icon-btn" data-pick-target="suitImg" title="{{localize 'MARVEL_MULTIVERSE.Identity.Browse'}}">
+            <i class="fas fa-file-image"></i>
+          </button>
+          <button type="button" class="mm-id-icon-btn" data-clear-target="suitImg" title="{{localize 'MARVEL_MULTIVERSE.Identity.Clear'}}">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="mm-identity-slot">
+        <label>{{localize "MARVEL_MULTIVERSE.Identity.SuitToken"}}</label>
+        <div class="mm-identity-slot-row">
+          <img class="mm-identity-thumb -token" data-preview-for="suitTokenImg" src="{{#if suitTokenImg}}{{suitTokenImg}}{{else}}{{fallbackTokenImg}}{{/if}}" alt="" />
+          <input type="text" name="suitTokenImg" value="{{suitTokenImg}}" placeholder="{{localize 'MARVEL_MULTIVERSE.Identity.ImagePathPlaceholder'}}" />
+          <button type="button" class="mm-id-icon-btn" data-pick-target="suitTokenImg" title="{{localize 'MARVEL_MULTIVERSE.Identity.Browse'}}">
+            <i class="fas fa-file-image"></i>
+          </button>
+          <button type="button" class="mm-id-icon-btn" data-clear-target="suitTokenImg" title="{{localize 'MARVEL_MULTIVERSE.Identity.Clear'}}">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset class="mm-identity-column">
+      <legend><i class="fas fa-user"></i> {{localize "MARVEL_MULTIVERSE.Identity.Civilian"}}</legend>
+
+      <div class="mm-identity-slot">
+        <label>{{localize "MARVEL_MULTIVERSE.Identity.CivilianPortrait"}}</label>
+        <div class="mm-identity-slot-row">
+          <img class="mm-identity-thumb" data-preview-for="civilianImg" src="{{#if civilianImg}}{{civilianImg}}{{else}}{{fallbackImg}}{{/if}}" alt="" />
+          <input type="text" name="civilianImg" value="{{civilianImg}}" placeholder="{{localize 'MARVEL_MULTIVERSE.Identity.ImagePathPlaceholder'}}" />
+          <button type="button" class="mm-id-icon-btn" data-pick-target="civilianImg" title="{{localize 'MARVEL_MULTIVERSE.Identity.Browse'}}">
+            <i class="fas fa-file-image"></i>
+          </button>
+          <button type="button" class="mm-id-icon-btn" data-clear-target="civilianImg" title="{{localize 'MARVEL_MULTIVERSE.Identity.Clear'}}">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="mm-identity-slot">
+        <label>{{localize "MARVEL_MULTIVERSE.Identity.CivilianToken"}}</label>
+        <div class="mm-identity-slot-row">
+          <img class="mm-identity-thumb -token" data-preview-for="civilianTokenImg" src="{{#if civilianTokenImg}}{{civilianTokenImg}}{{else}}{{fallbackTokenImg}}{{/if}}" alt="" />
+          <input type="text" name="civilianTokenImg" value="{{civilianTokenImg}}" placeholder="{{localize 'MARVEL_MULTIVERSE.Identity.ImagePathPlaceholder'}}" />
+          <button type="button" class="mm-id-icon-btn" data-pick-target="civilianTokenImg" title="{{localize 'MARVEL_MULTIVERSE.Identity.Browse'}}">
+            <i class="fas fa-file-image"></i>
+          </button>
+          <button type="button" class="mm-id-icon-btn" data-clear-target="civilianTokenImg" title="{{localize 'MARVEL_MULTIVERSE.Identity.Clear'}}">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+      </div>
+    </fieldset>
+  </div>
+</div>

@@ -11,7 +11,7 @@ function readJson(relPath) {
 
 function collectFiles(dir, exts, out = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (["node_modules", ".git", "packs", ".playwright-cli", "tests"].includes(entry.name)) {
+    if (["node_modules", ".git", "packs", ".playwright-cli", "tests", "referencia"].includes(entry.name)) {
       continue;
     }
     const full = path.join(dir, entry.name);

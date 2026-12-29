@@ -188,6 +188,37 @@ export default class MarvelMultiverseActorBase extends foundry.abstract
       required: true,
       initial: "#e41d18",
     });
+    schema.identity = new fields.SchemaField({
+      mode: new fields.StringField({
+        required: true,
+        initial: "suit",
+        choices: ["suit", "civilian"],
+      }),
+      suitImg: new fields.FilePathField({
+        categories: ["IMAGE"],
+        required: false,
+        blank: true,
+        initial: "",
+      }),
+      suitTokenImg: new fields.FilePathField({
+        categories: ["IMAGE"],
+        required: false,
+        blank: true,
+        initial: "",
+      }),
+      civilianImg: new fields.FilePathField({
+        categories: ["IMAGE"],
+        required: false,
+        blank: true,
+        initial: "",
+      }),
+      civilianTokenImg: new fields.FilePathField({
+        categories: ["IMAGE"],
+        required: false,
+        blank: true,
+        initial: "",
+      }),
+    });
 
     return schema;
   }

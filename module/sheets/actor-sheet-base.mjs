@@ -1,4 +1,9 @@
 import { onManageActiveEffect, prepareActiveEffectCategories } from '../helpers/effects.mjs';
+import {
+    activePortraitSlotField,
+    IDENTITY_MODES,
+    normalizeIdentityMode,
+} from '../helpers/identity.mjs';
 import { computeRestRecovery, performFullRestore, performRest } from '../helpers/rest.mjs';
 import { rollRecovery } from '../helpers/recovery.mjs';
 import { isSheetDarkMode, toggleSheetDarkMode } from '../helpers/settings.mjs';
@@ -103,6 +108,9 @@ export class MarvelMultiverseActorSheetBase extends HandlebarsApplicationMixin(A
       openWizard: MarvelMultiverseActorSheetBase.#onOpenWizard,
       setSheetColor: MarvelMultiverseActorSheetBase.#onSetSheetColor,
       toggleDarkMode: MarvelMultiverseActorSheetBase.#onToggleDarkMode,
+      editImage: MarvelMultiverseActorSheetBase.#onEditPortraitImage,
+      toggleIdentity: MarvelMultiverseActorSheetBase.#onToggleIdentity,
+      configureIdentity: MarvelMultiverseActorSheetBase.#onConfigureIdentity,
       restoreResources: MarvelMultiverseActorSheetBase.#onRestoreResources,
       spendKarma: MarvelMultiverseActorSheetBase.#onSpendKarma,
       activateTeamManeuver: MarvelMultiverseActorSheetBase.#onActivateTeamManeuver,
@@ -182,6 +190,10 @@ export class MarvelMultiverseActorSheetBase extends HandlebarsApplicationMixin(A
             label: game.i18n.localize(p.label),
             active: p.hex.toLowerCase() === activeColor,
         }));
+
+        const identityMode = normalizeIdentityMode(this.actor.system.identity?.mode);
+        context.identityMode = identityMode;
+        context.isCivilian = identityMode === IDENTITY_MODES.CIVILIAN;
 
         return context;
     }
@@ -520,6 +532,135 @@ export class MarvelMultiverseActorSheetBase extends HandlebarsApplicationMixin(A
                         const hours = Number(button.form?.elements?.hours?.value) || 1;
                         return performRest(actor, { mode, hours });
                     },
+                },
+            ],
+            rejectClose: false,
+        });
+    }
+
+    static async #onEditPortraitImage(event, target) {
+        if (!this.isEditable) return;
+        const field = target?.dataset?.edit || target?.dataset?.field || 'img';
+        const current = foundry.utils.getProperty(this.actor, field) || '';
+        const fp = new foundry.applications.apps.FilePicker({
+            type: 'image',
+            current,
+            callback: async (path) => {
+                const updates = { [field]: path };
+                if (field === 'img') {
+                    const slotField = activePortraitSlotField(this.actor.system?.identity?.mode);
+                    updates[slotField] = path;
+                }
+                await this.actor.update(updates);
+            },
+        });
+        fp.render(true);
+    }
+
+    static async #onToggleIdentity(event) {
+        event.preventDefault();
+        if (!this.isEditable) return;
+        await this.actor.toggleIdentityMode();
+    }
+
+    static async #onConfigureIdentity(event) {
+        event.preventDefault();
+        if (!this.isEditable) return;
+
+        const actor = this.actor;
+        const idData = actor.system?.identity ?? {};
+        const currentMode = normalizeIdentityMode(idData.mode);
+        const fallbackImg = actor.img || 'icons/svg/mystery-man.svg';
+        const fallbackTokenImg = actor.prototypeToken?.texture?.src || fallbackImg;
+
+        const content = await foundry.applications.handlebars.renderTemplate(
+            'systems/marvel-multiverso-rpg/templates/actor/identity-config-dialog.hbs',
+            {
+                codename: String(actor.system?.codename || actor.name || '').trim(),
+                realname: String(actor.system?.realname || '').trim(),
+                suitImg: String(idData.suitImg || '').trim(),
+                suitTokenImg: String(idData.suitTokenImg || '').trim(),
+                civilianImg: String(idData.civilianImg || '').trim(),
+                civilianTokenImg: String(idData.civilianTokenImg || '').trim(),
+                fallbackImg,
+                fallbackTokenImg,
+            }
+        );
+
+        await foundry.applications.api.DialogV2.wait({
+            window: {
+                title: game.i18n.format('MARVEL_MULTIVERSE.Identity.ConfigureTitle', {
+                    actor: actor.name,
+                }),
+            },
+            position: { width: 560 },
+            content,
+            render: (_ev, dialog) => {
+                const root = dialog?.element;
+                if (!root) return;
+
+                const updatePreview = (fieldName, value) => {
+                    const img = root.querySelector(`img[data-preview-for="${fieldName}"]`);
+                    if (!img) return;
+                    const isToken = fieldName.includes('Token');
+                    img.src = value || (isToken ? fallbackTokenImg : fallbackImg);
+                };
+
+                for (const btn of root.querySelectorAll('[data-pick-target]')) {
+                    btn.addEventListener('click', () => {
+                        const fieldName = btn.dataset.pickTarget;
+                        const input = root.querySelector(`input[name="${fieldName}"]`);
+                        if (!input) return;
+                        new foundry.applications.apps.FilePicker({
+                            type: 'image',
+                            current: input.value,
+                            callback: (path) => {
+                                input.value = path;
+                                updatePreview(fieldName, path);
+                            },
+                        }).render(true);
+                    });
+                }
+
+                for (const btn of root.querySelectorAll('[data-clear-target]')) {
+                    btn.addEventListener('click', () => {
+                        const fieldName = btn.dataset.clearTarget;
+                        const input = root.querySelector(`input[name="${fieldName}"]`);
+                        if (!input) return;
+                        input.value = '';
+                        updatePreview(fieldName, '');
+                    });
+                }
+
+                for (const fieldName of ['suitImg', 'suitTokenImg', 'civilianImg', 'civilianTokenImg']) {
+                    const input = root.querySelector(`input[name="${fieldName}"]`);
+                    input?.addEventListener('change', () =>
+                        updatePreview(fieldName, input.value.trim())
+                    );
+                }
+            },
+            buttons: [
+                {
+                    action: 'save',
+                    label: game.i18n.localize('MARVEL_MULTIVERSE.Identity.Save'),
+                    icon: 'fas fa-save',
+                    default: true,
+                    callback: (_ev, button) => {
+                        const el = button.form?.elements;
+                        return actor.setIdentityMode(currentMode, {
+                            suitImg: el?.suitImg?.value ?? '',
+                            suitTokenImg: el?.suitTokenImg?.value ?? '',
+                            civilianImg: el?.civilianImg?.value ?? '',
+                            civilianTokenImg: el?.civilianTokenImg?.value ?? '',
+                            realname: el?.realname?.value ?? '',
+                        });
+                    },
+                },
+                {
+                    action: 'cancel',
+                    label: game.i18n.localize('MARVEL_MULTIVERSE.Identity.Cancel'),
+                    icon: 'fas fa-times',
+                    callback: () => false,
                 },
             ],
             rejectClose: false,
