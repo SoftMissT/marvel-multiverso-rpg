@@ -316,10 +316,41 @@ export class MarvelMultiverseItem extends Item {
                 Hooks.callAll('marvel-multiverse.rollAttack', this, roll);
                 Hooks.callAll('marvel-multiverse.calcDamage', this, roll);
             }
+            if (this.type === 'power') {
+                this._emitUsePowerHook(roll);
+            }
             return roll;
         }
 
         await ChatMessage.create(descriptionData, { messageMode });
         await this._commitFocusCost(focusPlan);
+        if (this.type === 'power') {
+            this._emitUsePowerHook(null);
+        }
+    }
+
+    /**
+     * Emit the unified `marvel-multiverse.usePower` hook once from the triggering client
+     * for every power activation (both attack and non-attack powers, such as Teleportation).
+     * @param {Roll|null} roll
+     * @protected
+     */
+    _emitUsePowerHook(roll = null) {
+        const token =
+            this.actor?.getActiveTokens?.(true, false)?.[0] ??
+            globalThis.canvas?.tokens?.controlled?.find((t) => t.actor?.id === this.actor?.id) ??
+            null;
+        const targets = Array.from(globalThis.game?.user?.targets ?? []);
+        const element =
+            String(this.system?.element || '').trim() ||
+            (this.system?.isElemental ? String(this.actor?.system?.defaultElement || '').trim() : '');
+        Hooks.callAll('marvel-multiverse.usePower', {
+            actor: this.actor,
+            item: this,
+            token,
+            targets,
+            element,
+            roll,
+        });
     }
 }

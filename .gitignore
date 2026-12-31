@@ -24,3 +24,6 @@ docs/referencia/
 packs/**/LOCK
 packs/**/LOG*
 /.playwright-mcp
+/.gitnexus
+/.lgpd
+f

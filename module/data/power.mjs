@@ -43,6 +43,13 @@ export default class MarvelMultiversePower extends MarvelMultiverseItemBase {
       initial: false,
     })),
       (schema.element = new fields.StringField({ blank: true }));
+    schema.fxPreset = new fields.StringField({ required: false, blank: true, initial: "" });
+    schema.fxSfx = new fields.FilePathField({
+      categories: ["AUDIO"],
+      required: false,
+      blank: true,
+      initial: "",
+    });
 
     return schema;
   }

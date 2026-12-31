@@ -22,6 +22,14 @@ import {
 import { errorLogger, openErrorLog } from "./helpers/error-logger.mjs";
 import { onCombatTurnChange } from "./helpers/combat-turn.mjs";
 import { buildMarvelDieLabels, registerSystemSettings } from "./helpers/settings.mjs";
+import {
+  FX_PRESETS,
+  playPowerFx,
+  registerFxHooks,
+  resolveConditionFx,
+  resolvePowerFx,
+  syncConditionFx,
+} from "./fx/index.mjs";
 import { MARVEL_MULTIVERSE } from "./config.mjs";
 // Import DataModel classes
 import * as models from './data/_module.mjs';
@@ -50,6 +58,13 @@ globalThis.MarvelMultiverse = {
   errorLogger,
   openErrorLog,
   ChatMessageMarvel,
+  fx: {
+    presets: FX_PRESETS,
+    resolvePowerFx,
+    resolveConditionFx,
+    playPowerFx,
+    syncConditionFx,
+  },
 };
 
 Hooks.on('renderItemDirectory', (_app, html) => {
@@ -115,6 +130,7 @@ Hooks.once('init', () => {
 
     // World settings (Karma recovery mode, p. 36).
     registerSystemSettings();
+    registerFxHooks();
     CONFIG.Item.dataModels = {
         item: models.MarvelMultiverseItem,
         weapon: models.MarvelMultiverseWeapon,

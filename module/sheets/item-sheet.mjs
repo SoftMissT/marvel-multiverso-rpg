@@ -3,6 +3,7 @@ import {
   prepareActiveEffectCategories,
 } from "../helpers/effects.mjs";
 import { isSheetDarkMode } from "../helpers/settings.mjs";
+import { getFxPresetSelectOptions } from "../fx/index.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ItemSheetV2 } = foundry.applications.sheets;
@@ -77,6 +78,9 @@ export class MarvelMultiverseItemSheet extends HandlebarsApplicationMixin(
         ])
       );
       context.selectedElement = context.system.element;
+      if (this.item.type === "power") {
+        context.fxPresetOptions = getFxPresetSelectOptions();
+      }
 
       context.damageTypes = {
         health: {

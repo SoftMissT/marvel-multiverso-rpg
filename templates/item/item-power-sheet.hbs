@@ -126,6 +126,14 @@
           </select>
         </div>
       </div>
+      <div class="mm-styled-field -fill">
+        <label class="mm-styled-label -align-left"><span>{{localize "MARVEL_MULTIVERSE.FX.PresetLabel"}}</span></label>
+        <div class="mm-styled-input">
+          <select name="system.fxPreset">
+            {{selectOptions fxPresetOptions selected=system.fxPreset}}
+          </select>
+        </div>
+      </div>
     </div>
     <div class="tab power-effects" data-group="primary" data-tab="effects">
        {{> "systems/marvel-multiverso-rpg/templates/item/parts/item-effects.hbs"}}

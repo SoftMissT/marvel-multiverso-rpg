@@ -325,6 +325,14 @@
       "SheetDarkMode": {
         "Name": "Sheet Dark Mode",
         "Hint": "Applies high-contrast dark surfaces across all Character, NPC, and Item sheets for this player."
+      },
+      "TokenFxEnabled": {
+        "Name": "Token Visual Effects (FX)",
+        "Hint": "Plays Teleport, Elemental, Power, and Condition effects on tokens (uses Sequencer/JB2A/Token Magic FX when installed, or built-in PIXI engine)."
+      },
+      "TokenFxSfxEnabled": {
+        "Name": "Power Sound Effects (SFX)",
+        "Hint": "Plays optional audio when a power or preset defines a sound file."
       }
     },
     "RollOutcome": {
@@ -513,6 +521,19 @@
       "Clear": "Clear",
       "Save": "Save & Apply",
       "Cancel": "Cancel"
+    },
+    "FX": {
+      "PresetLabel": "Token Visual Effect (FX)",
+      "ModeAuto": "Automatic (by power/element)",
+      "ModeDisabled": "Disabled",
+      "TeleportPickHint": "Teleport: click a destination on the map (right-click or ESC to cancel).",
+      "NativeFallbackNotice": "Marvel Multiverso FX: running built-in PIXI engine (install Sequencer + JB2A / Token Magic FX for extra assets).",
+      "Preset": {
+        "teleport": "Teleport (BAMF)",
+        "portalDimensional": "Dimensional Portal",
+        "portalTime": "Time Portal",
+        "generic": "Generic Impact"
+      }
     }
   },
   "InitiativeRoll": "Initiative Roll",

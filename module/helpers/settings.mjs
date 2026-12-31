@@ -11,6 +11,8 @@ export const SETTING_KEYS = Object.freeze({
     karmaRecoveryMode: 'karmaRecoveryMode',
     ultimateUniverse: 'ultimateUniverse',
     sheetDarkMode: 'sheetDarkMode',
+    tokenFxEnabled: 'tokenFxEnabled',
+    tokenFxSfxEnabled: 'tokenFxSfxEnabled',
 });
 
 export const DEFAULT_ULTIMATE_UNIVERSE = '616';
@@ -56,6 +58,48 @@ export function registerSystemSettings() {
         default: false,
         onChange: (value) => applyDarkModeToOpenSheets(Boolean(value)),
     });
+
+    game.settings.register(SYSTEM_ID, SETTING_KEYS.tokenFxEnabled, {
+        name: 'MARVEL_MULTIVERSE.Settings.TokenFxEnabled.Name',
+        hint: 'MARVEL_MULTIVERSE.Settings.TokenFxEnabled.Hint',
+        scope: 'client',
+        config: true,
+        type: Boolean,
+        default: true,
+    });
+
+    game.settings.register(SYSTEM_ID, SETTING_KEYS.tokenFxSfxEnabled, {
+        name: 'MARVEL_MULTIVERSE.Settings.TokenFxSfxEnabled.Name',
+        hint: 'MARVEL_MULTIVERSE.Settings.TokenFxSfxEnabled.Hint',
+        scope: 'client',
+        config: true,
+        type: Boolean,
+        default: true,
+    });
+}
+
+/**
+ * Whether visual token effects are enabled for this client.
+ * @returns {boolean}
+ */
+export function isTokenFxEnabled() {
+    try {
+        return Boolean(game.settings.get(SYSTEM_ID, SETTING_KEYS.tokenFxEnabled));
+    } catch {
+        return true;
+    }
+}
+
+/**
+ * Whether optional SFX playback for token effects is enabled for this client.
+ * @returns {boolean}
+ */
+export function isTokenFxSfxEnabled() {
+    try {
+        return Boolean(game.settings.get(SYSTEM_ID, SETTING_KEYS.tokenFxSfxEnabled));
+    } catch {
+        return true;
+    }
 }
 
 /**

@@ -325,6 +325,14 @@
       "SheetDarkMode": {
         "Name": "Modo Escuro nas Fichas",
         "Hint": "Aplica superfícies escuras de alto contraste em todas as fichas de Personagem, NPC e Item para este jogador."
+      },
+      "TokenFxEnabled": {
+        "Name": "Efeitos Visuais nos Tokens (FX)",
+        "Hint": "Reproduz animações de Teleporte, Elementos, Poderes e Condições nos tokens (usa Sequencer/JB2A/Token Magic FX quando instalados, ou motor PIXI nativo)."
+      },
+      "TokenFxSfxEnabled": {
+        "Name": "Efeitos Sonoros nos Poderes (SFX)",
+        "Hint": "Reproduz áudio opcional quando um poder ou preset possuir arquivo de som configurado."
       }
     },
     "RollOutcome": {
@@ -513,6 +521,19 @@
       "Clear": "Limpar",
       "Save": "Salvar e Aplicar",
       "Cancel": "Cancelar"
+    },
+    "FX": {
+      "PresetLabel": "Efeito Visual no Token (FX)",
+      "ModeAuto": "Automático (pelo poder/elemento)",
+      "ModeDisabled": "Desativado",
+      "TeleportPickHint": "Teleporte: clique no destino no mapa (botão direito ou ESC para cancelar).",
+      "NativeFallbackNotice": "Marvel Multiverso FX: rodando com motor PIXI nativo (instale Sequencer + JB2A / Token Magic FX para assets extras).",
+      "Preset": {
+        "teleport": "Teleporte (BAMF)",
+        "portalDimensional": "Portal Dimensional",
+        "portalTime": "Portal Temporal",
+        "generic": "Impacto Genérico"
+      }
     }
   },
   "InitiativeRoll": "Rolagem de Iniciativa",
