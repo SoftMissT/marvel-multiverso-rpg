@@ -534,6 +534,10 @@
         "portalTime": "Portal Temporal",
         "generic": "Impacto Genérico"
       }
+    },
+    "Book": {
+      "KeybindingName": "Abrir Livro do Sistema (J)",
+      "KeybindingHint": "Abre ou fecha o livro interativo bilíngue (PT-BR / EN) de regras e compêndios do Marvel Multiverso RPG."
     }
   },
   "InitiativeRoll": "Rolagem de Iniciativa",

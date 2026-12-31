@@ -1,0 +1,157 @@
+<div class="mm-book-backdrop">
+  <section class="mm-book-shell" style="--mm-book-font-size: {{fontSize}}px;" role="dialog" aria-label="{{ui.title}}">
+    {{!-- Top Marvel Omnibus Masthead Bar --}}
+    <header class="mm-book-bar">
+      <div class="mm-book-bar-left">
+        <div class="mm-book-masthead" aria-hidden="true">
+          <span class="mm-book-brand">{{ui.brand}}</span>
+          <span class="mm-book-issue">{{ui.issueBadge}}</span>
+        </div>
+        <button type="button" class="mm-book-btn -primary" data-action="toggleToc">
+          <i class="fas {{#if tocOpen}}fa-book-open{{else}}fa-list-ul{{/if}}" aria-hidden="true"></i>
+          <span>{{#if tocOpen}}{{ui.backToBook}}{{else}}{{ui.toc}}{{/if}}</span>
+        </button>
+        <div class="mm-book-nav-group">
+          <button type="button" class="mm-book-btn" data-action="prevSpread" {{#unless canPrev}}disabled{{/unless}} aria-label="{{ui.prev}}">
+            <i class="fas fa-chevron-left" aria-hidden="true"></i>
+          </button>
+          <span class="mm-book-pos" aria-live="polite">{{ui.spreadLabel}} · {{ui.pagesLabel}}</span>
+          <button type="button" class="mm-book-btn" data-action="nextSpread" {{#unless canNext}}disabled{{/unless}} aria-label="{{ui.next}}">
+            <i class="fas fa-chevron-right" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="mm-book-bar-center">
+        <div class="mm-book-search-wrap">
+          <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+          <input
+            type="search"
+            class="mm-book-search"
+            value="{{searchQuery}}"
+            placeholder="{{ui.searchPlaceholder}}"
+            aria-label="{{ui.searchPlaceholder}}"
+          />
+        </div>
+      </div>
+
+      <div class="mm-book-bar-right">
+        <div class="mm-book-lang-switch" role="group" aria-label="Language">
+          <button type="button" class="mm-book-lang-btn {{#if isPt}}active{{/if}}" data-action="setLang" data-lang="pt-BR">PT-BR</button>
+          <button type="button" class="mm-book-lang-btn {{#if isEn}}active{{/if}}" data-action="setLang" data-lang="en">EN</button>
+        </div>
+        <button type="button" class="mm-book-btn" data-action="fontSmaller" title="A−">A−</button>
+        <button type="button" class="mm-book-btn" data-action="fontLarger" title="A+">A+</button>
+        {{#if isGM}}
+          <button type="button" class="mm-book-btn -gm" data-action="openErrorLog" title="{{ui.errorLog}}">
+            <i class="fas fa-bug" aria-hidden="true"></i>
+          </button>
+        {{/if}}
+        <button type="button" class="mm-book-btn -close" data-action="closeBook" title="{{ui.close}}" aria-label="{{ui.close}}">
+          <i class="fas fa-times" aria-hidden="true"></i>
+        </button>
+      </div>
+    </header>
+
+    {{!-- Book Stage: Classic Dark Cover + Cream Two-Page Spread OR Columnar TOC --}}
+    <div class="mm-book-stage">
+      {{#if tocOpen}}
+        <section class="mm-book-toc" aria-label="{{ui.toc}}">
+          <div class="mm-book-toc-header">
+            <h1 class="mm-book-toc-title">{{ui.title}}</h1>
+            <p class="mm-book-toc-sub">{{ui.openSheetHint}}</p>
+          </div>
+
+          {{#if hasResults}}
+            <div class="mm-book-toc-grid">
+              {{#each tocChapters as |ch|}}
+                <div class="mm-book-toc-chapter">
+                  <div class="mm-book-toc-ch-head">
+                    <span class="mm-book-toc-roman">{{ch.roman}}</span>
+                    <div>
+                      <h2>{{ch.title}}</h2>
+                      {{#if ch.subtitle}}<p>{{ch.subtitle}}</p>{{/if}}
+                    </div>
+                  </div>
+                  <ul class="mm-book-toc-list">
+                    {{#each ch.pages as |pg|}}
+                      <li>
+                        <button type="button" class="mm-book-toc-item" data-action="openPage" data-page-number="{{pg.pageNumber}}">
+                          <span class="mm-book-toc-item-name">{{pg.title}}</span>
+                          <span class="mm-book-toc-dots"></span>
+                          <span class="mm-book-toc-num">{{pg.pageNumber}}</span>
+                        </button>
+                      </li>
+                    {{/each}}
+                  </ul>
+                </div>
+              {{/each}}
+            </div>
+          {{else}}
+            <p class="mm-book-empty-toc">{{ui.noResults}}</p>
+          {{/if}}
+        </section>
+      {{else}}
+        <div class="mm-book-spread">
+          {{!-- Left Cream Page --}}
+          <article class="mm-book-page -left">
+            {{#if leftPage}}
+              <header class="mm-book-page-head">
+                <span class="mm-book-page-kicker">{{leftPage.chapterRoman}} · {{leftPage.chapterTitle}}</span>
+                <h2>{{leftPage.title}}</h2>
+              </header>
+              <div class="mm-book-page-body">
+                {{{leftPage.html}}}
+              </div>
+              <footer class="mm-book-page-foot">
+                <span>{{leftPage.pageNumber}}</span>
+              </footer>
+            {{/if}}
+            {{#if canPrev}}
+              <button
+                type="button"
+                class="mm-book-corner -prev"
+                data-action="prevSpread"
+                title="{{ui.prev}}"
+                aria-label="{{ui.prev}}"
+              >
+                <span class="mm-book-corner-fold" aria-hidden="true"></span>
+                <i class="fas fa-chevron-left" aria-hidden="true"></i>
+              </button>
+            {{/if}}
+          </article>
+
+          <div class="mm-book-spine" aria-hidden="true"></div>
+
+          {{!-- Right Cream Page --}}
+          <article class="mm-book-page -right">
+            {{#if rightPage}}
+              <header class="mm-book-page-head">
+                <span class="mm-book-page-kicker">{{rightPage.chapterRoman}} · {{rightPage.chapterTitle}}</span>
+                <h2>{{rightPage.title}}</h2>
+              </header>
+              <div class="mm-book-page-body">
+                {{{rightPage.html}}}
+              </div>
+              <footer class="mm-book-page-foot">
+                <span>{{rightPage.pageNumber}}</span>
+              </footer>
+            {{/if}}
+            {{#if canNext}}
+              <button
+                type="button"
+                class="mm-book-corner -next"
+                data-action="nextSpread"
+                title="{{ui.next}}"
+                aria-label="{{ui.next}}"
+              >
+                <span class="mm-book-corner-fold" aria-hidden="true"></span>
+                <i class="fas fa-chevron-right" aria-hidden="true"></i>
+              </button>
+            {{/if}}
+          </article>
+        </div>
+      {{/if}}
+    </div>
+  </section>
+</div>

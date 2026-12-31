@@ -9,6 +9,7 @@ import { MarvelMultiverseNPCSheet } from './sheets/npc-sheet.mjs';
 import { MarvelMultiverseItemSheet } from './sheets/item-sheet.mjs';
 import { MarvelMultiverseItemForge } from './sheets/item-forge.mjs';
 import { MarvelMultiverseCharacterWizard } from './sheets/character-wizard.mjs';
+import { MarvelBookApp, toggleMarvelBook } from './book/marvel-book-app.mjs';
 // Import helper/utility classes and constants.
 import { preloadHandlebarsTemplates } from './helpers/templates.mjs';
 import {
@@ -47,6 +48,8 @@ globalThis.MarvelMultiverse = {
   MarvelMultiverseItemSheet,
   MarvelMultiverseItemForge,
   MarvelMultiverseCharacterWizard,
+  MarvelBookApp,
+  openBook: toggleMarvelBook,
   openItemForge: (options = {}) =>
     new MarvelMultiverseItemForge(options).render(true),
   openObjectsTable,
@@ -131,6 +134,17 @@ Hooks.once('init', () => {
     // World settings (Karma recovery mode, p. 36).
     registerSystemSettings();
     registerFxHooks();
+    game.keybindings.register('marvel-multiverso-rpg', 'openBook', {
+        name: 'MARVEL_MULTIVERSE.Book.KeybindingName',
+        hint: 'MARVEL_MULTIVERSE.Book.KeybindingHint',
+        editable: [{ key: 'KeyJ' }],
+        onDown: () => {
+            void toggleMarvelBook();
+            return true;
+        },
+        restricted: false,
+        precedence: CONST.KEYBINDING_PRECEDENCE.NORMAL,
+    });
     CONFIG.Item.dataModels = {
         item: models.MarvelMultiverseItem,
         weapon: models.MarvelMultiverseWeapon,
@@ -493,5 +507,7 @@ export {
     MarvelMultiverseItemSheet,
     MarvelMultiverseItemForge,
     MarvelMultiverseCharacterWizard,
+    MarvelBookApp,
+    toggleMarvelBook,
     ChatMessageMarvel,
 };

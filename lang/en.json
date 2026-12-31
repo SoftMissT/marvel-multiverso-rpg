@@ -534,6 +534,10 @@
         "portalTime": "Time Portal",
         "generic": "Generic Impact"
       }
+    },
+    "Book": {
+      "KeybindingName": "Open System Book (J)",
+      "KeybindingHint": "Opens or closes the interactive bilingual (PT-BR / EN) Marvel Multiverse RPG rules and compendium book."
     }
   },
   "InitiativeRoll": "Initiative Roll",
